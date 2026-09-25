@@ -121,7 +121,7 @@ export const amberShikiTheme: ThemeRegistrationRaw = {
   fg: tokens.text2,
   bg: "transparent",
   colors: {
-    "editor.background": "#00000000",
+    "editor.background": tokens.transparent,
     "editor.foreground": tokens.text2,
   },
   settings: RULES,

@@ -33,9 +33,8 @@ export default function WorkPage() {
       </div>
 
       <p className="text-meta text-ink-3 mt-10 max-w-[68ch]">
-        Some live demos run on free tiers and sleep when idle. The first open
-        can take 20 to 30 seconds to wake, which the card notes where it
-        applies.
+        Some live demos sleep when idle and can take 20 to 30 seconds to wake on
+        the first open. The card notes which ones.
       </p>
 
       <div className="mt-10">

@@ -27,7 +27,7 @@ I also decided early on to keep the project fully open source under an MIT Licen
 
 With the plan ready, I started writing.
 
-### The Core Idea: Use What Already Exists
+## The Core Idea: Use What Already Exists
 
 The hardest part of building a GitHub tool is usually auth. OAuth flows, token storage, session management. It is a lot of work that has nothing to do with what the tool is actually trying to do.
 
@@ -67,7 +67,7 @@ def run_command(
 
 Everything else in the project calls this function. It runs `gh repo create`, `git init`, `git push`, and anything else the tool needs, without touching the GitHub API directly.
 
-### Making It Feel Good to Use
+## Making It Feel Good to Use
 
 For the CLI itself, I used `click` to handle commands and `questionary` for the interactive prompts.
 
@@ -96,7 +96,7 @@ When you type `repo` in your terminal, it runs through each step and tells you e
 5. **Initializing the local git repository** and making the initial commit.
 6. **Pushing to the remote**.
 
-### Project Templates
+## Project Templates
 
 Creating the repo is only half the work. You still need the starting files. A Flask app needs `app.py` and `requirements.txt`. A React project needs a different set of files. I was writing these by hand every time.
 
@@ -113,7 +113,7 @@ def render_template_content(content: str, variables: Dict[str, str]) -> str:
 
 If the built-in templates do not cover your use case, you can point the config to your own folder of templates.
 
-### Config File
+## Config File
 
 I mentioned earlier that I wanted a config file. Here is why it matters in practice.
 
@@ -121,7 +121,7 @@ The tool stores your defaults at `~/.ghinit.toml`. Preferred visibility, default
 
 Using Python's `tomllib` to read the config kept things simple. No extra libraries, no overhead.
 
-### Shipping It
+## Shipping It
 
 Writing the code was the easy part. Getting it onto PyPI was where I had to actually learn things.
 
@@ -146,7 +146,7 @@ I also set up GitHub Actions to handle releases. Push a version tag, and the wor
 
 Getting this right took some trial and error, but once it worked, it was satisfying in a way that the code itself was not. The code solves the problem. The pipeline means you never have to think about the release process again.
 
-### Wrapping Up
+## Wrapping Up
 
 This was a good project. Small enough to finish in a weekend, useful enough to keep using. It fixed a real annoyance in my daily work and taught me how to properly ship a Python package.
 

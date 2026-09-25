@@ -14,7 +14,9 @@ import { SkipLink } from "@/components/layout/SkipLink";
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  // Only the three weights the UI actually uses. A weight nothing renders is a
+  // font file the browser may still fetch.
+  weight: ["400", "500", "600"],
   display: "swap",
 });
 

@@ -7,3 +7,71 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+# prtkfolio-revamp
+
+A dot-matrix portfolio. Dark only, one font (Geist Mono), one accent (amber),
+one radius (2px), no shadows.
+
+## Commands
+
+```bash
+pnpm dev          # dev server
+pnpm build        # production build
+pnpm start        # serve the production build
+pnpm lint         # eslint
+pnpm typecheck    # tsc --noEmit
+pnpm format       # prettier
+pnpm check        # lint + typecheck + build
+```
+
+There is no test runner. Verification is `pnpm check` plus the checks in
+`docs/PLAN.md` (responsive sweep, Lighthouse, reduced motion, heading order).
+Lighthouse must run against `pnpm start`, never `pnpm dev`.
+
+## Architecture in one screen
+
+| Path                    | Responsibility                                                                             |
+| ----------------------- | ------------------------------------------------------------------------------------------ |
+| `app/globals.css`       | Every colour, the dot lattice, prose, and all keyframes.                                   |
+| `lib/tokens.ts`         | JS mirror of the colours, only for `theme-color`, Shiki, and `next/og`.                    |
+| `lib/content.ts`        | Zod-validated MDX loaders. The single entry point for posts and projects.                  |
+| `lib/dotfont.ts`        | The 5x7 bitmap font.                                                                       |
+| `lib/headings.ts`       | Heading extraction for the table of contents. Must stay in slug parity with `rehype-slug`. |
+| `lib/github.ts`         | Contribution data with a committed fallback snapshot.                                      |
+| `lib/og.tsx`            | Shared `next/og` renderer.                                                                 |
+| `components/dotmatrix/` | The visual system. Start here before making anything new.                                  |
+| `components/home/`      | The ten home sections, in order.                                                           |
+| `/styleguide`           | Every primitive in every state. Public, unlinked, `noindex`.                               |
+
+## Rules that are easy to break
+
+1. **Colour lives in two files.** `app/globals.css` for the UI, `lib/tokens.ts`
+   for the three consumers that cannot read CSS variables. A hex anywhere else
+   is a bug.
+2. **One accent.** Amber and its ramp, plus `--danger` for real error states.
+   Tech logos are monochrome masks for exactly this reason.
+3. **Dot-matrix glyphs appear in five places only:** the logo, the hero, section
+   markers, project outcome readouts, and the 404.
+4. **Every dot-matrix visual is `aria-hidden`** and paired with the same string
+   as real text. Never let a `DotText` be the only representation of a value.
+5. **Animation only exists inside `@media (prefers-reduced-motion: no-preference)`.**
+   The default state of every component is its final, visible state.
+6. **The prose block is unlayered on purpose.** The typography plugin ships in
+   Tailwind's `utilities` layer, and layer order beats selector specificity, so a
+   `@layer components` override loses. Do not move those rules into a layer.
+7. **`pre` in the MDX component map is `CodeBlock`.** Block code and inline code
+   share the `data-rehype-pretty-code-figure` attribute but inline code carries it
+   on a `span`. Keep the inline guard in `globals.css`.
+8. **No `window.addEventListener("scroll")`.** Use `useScroll` from `motion/react`.
+9. **Sentence case** for headings and buttons. No em-dashes anywhere in
+   `app/`, `components/`, `lib/`, or `content/`.
+
+## Adding content
+
+A post is `content/blogs/<slug>.mdx` with `title`, `date` (YYYY-MM-DD),
+`description`, `tags`. A project is `content/projects/<slug>.mdx` with those plus
+`image`, `techStack` (3+), `outcomes` (1+), and optional `github`, `live`,
+`featured`, `order`, `coldStart`. `draft: true` hides it from a production build.
+
+Bad frontmatter fails the build and names the file, the field, and the reason.

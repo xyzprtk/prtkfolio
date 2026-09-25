@@ -18,25 +18,45 @@ A dot-matrix rebuild of [prtx.xyz](https://prtx.xyz). Dark only, one font, one a
 pnpm install
 pnpm dev          # dev server
 pnpm build        # production build
+pnpm start        # serve the production build
 pnpm lint         # eslint
 pnpm typecheck    # tsc --noEmit
 pnpm format       # prettier
 pnpm check        # lint + typecheck + build
 ```
 
+## Measured quality
+
+Lighthouse against `pnpm start` (never `pnpm dev`):
+
+| Route                         | Preset  | Performance | Accessibility | Best practices | SEO | LCP    |
+| ----------------------------- | ------- | ----------- | ------------- | -------------- | --- | ------ |
+| `/`                           | desktop | 100         | 100           | 100            | 100 | 766 ms |
+| `/`                           | mobile  | 97          | 100           | 100            | 100 | 2.39 s |
+| `/blog`                       | desktop | 100         | 100           | 100            | 100 | 526 ms |
+| `/blog`                       | mobile  | 98          | 100           | 100            | 100 | 2.19 s |
+| `/blog/scorecard-learnings`   | desktop | 100         | 100           | 100            | 100 | 607 ms |
+| `/blog/scorecard-learnings`   | mobile  | 97          | 100           | 100            | 100 | 2.48 s |
+| `/work/credit-risk-scorecard` | desktop | 100         | 100           | 100            | 100 | 605 ms |
+| `/work/credit-risk-scorecard` | mobile  | 99          | 100           | 100            | 100 | 2.04 s |
+
+Also verified: zero horizontal scroll on 15 routes at 375 / 390 / 768 / 1024 /
+1440, one `h1` per page with no heading-level skips, and zero animated elements
+under `prefers-reduced-motion: reduce`.
+
 ## Where things live
 
-| Path | Purpose |
-|---|---|
-| `app/globals.css` | The only place color is defined for the UI. Tokens, lattice, prose. |
-| `lib/tokens.ts` | JS mirror of the color tokens, for `theme-color`, Shiki, and `next/og`. |
-| `lib/site.ts` | Person tokens: name, links, tagline, resume, socials. |
-| `lib/constants.ts` | z-index scale, nav height, container widths. |
-| `lib/dotfont.ts` | The 5x7 bitmap font that powers every dot-matrix glyph. |
-| `components/dotmatrix/` | Dot-matrix primitives. The visual system. |
-| `components/layout/` | Nav, footer, shell, container, skip link. |
-| `content/` | MDX for blog posts and project case studies. |
-| `/styleguide` | Every primitive in every state. Public but unlinked. |
+| Path                    | Purpose                                                                 |
+| ----------------------- | ----------------------------------------------------------------------- |
+| `app/globals.css`       | The only place color is defined for the UI. Tokens, lattice, prose.     |
+| `lib/tokens.ts`         | JS mirror of the color tokens, for `theme-color`, Shiki, and `next/og`. |
+| `lib/site.ts`           | Person tokens: name, links, tagline, resume, socials.                   |
+| `lib/constants.ts`      | z-index scale, nav height, container widths.                            |
+| `lib/dotfont.ts`        | The 5x7 bitmap font that powers every dot-matrix glyph.                 |
+| `components/dotmatrix/` | Dot-matrix primitives. The visual system.                               |
+| `components/layout/`    | Nav, footer, shell, container, skip link.                               |
+| `content/`              | MDX for blog posts and project case studies.                            |
+| `/styleguide`           | Every primitive in every state. Public but unlinked.                    |
 
 ## Project imagery
 
@@ -70,6 +90,8 @@ the moment the swap happens.
 7. No `window.addEventListener("scroll")`. Continuous values use `useScroll`.
 8. A hex value may appear in exactly two files: `app/globals.css` and
    `lib/tokens.ts`. Anywhere else is a bug.
+9. There is no test runner. `pnpm check` plus a Lighthouse run against
+   `pnpm start` is the verification loop.
 
 ## Adding content
 

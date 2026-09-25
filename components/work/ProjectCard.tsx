@@ -48,14 +48,15 @@ export function ProjectCard({ project }: { project: Project }) {
 
       <div className="flex flex-1 flex-col gap-4 p-5">
         <div>
-          <h3 className="text-h3 text-ink">
+          {/* h2, not h3: on this page the h1 is followed directly by card titles. */}
+          <h2 className="text-h3 text-ink">
             <Link
               href={`/work/${project.slug}`}
               className="dot-link group-hover:text-amber transition-colors"
             >
               {project.title}
             </Link>
-          </h3>
+          </h2>
 
           <p className="text-ink-2 mt-3 text-sm">{project.description}</p>
         </div>

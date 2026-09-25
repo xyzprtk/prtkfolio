@@ -13,7 +13,7 @@ That was wrong.
 
 A few months later I tried Hyprland. I am still on it.
 
-### Why GNOME Was Not Enough
+## Why GNOME Was Not Enough
 
 GNOME is a good desktop. It is clean, it works out of the box, and for most people it is exactly what they need. But the more I used it, the more I noticed the friction.
 
@@ -21,7 +21,7 @@ Every time I switched tasks, I was either reaching for the mouse, clicking throu
 
 I wanted every window to have a fixed, predictable spot. I wanted to move between them without looking away from the keyboard. GNOME was not built for that.
 
-### The First Week on Hyprland
+## The First Week on Hyprland
 
 Hyprland is a tiling window manager. Windows do not float around freely. They are arranged in a grid, and every window gets its own space on screen. Nothing overlaps unless you tell it to.
 
@@ -29,7 +29,7 @@ The first week was an adjustment. My muscle memory kept reaching for the mouse. 
 
 The difference from i3 was the config format. Hyprland uses its own config language that reads closer to plain text than to a programming language. I could open `~/.config/hypr/hyprland.conf` and understand what every line was doing on the first read. That mattered. i3 had defeated me partly because the config felt like a wall. Hyprland's config felt like a conversation.
 
-### Window Management Without the Clutter
+## Window Management Without the Clutter
 
 The biggest change to my workflow was workspaces.
 
@@ -53,7 +53,7 @@ bind = $mainMod SHIFT, 2, movetoworkspace, 2
 
 The `movetoworkspace` binds are equally useful. If I open something on the wrong workspace, `Super + Shift + [number]` moves it where it belongs. Two keys. Done.
 
-### The Config Is the Point
+## The Config Is the Point
 
 Hyprland is configured entirely through a single text file. There is no settings GUI. No toggle buried three menus deep. Everything lives in `hyprland.conf`, and everything is intentional.
 
@@ -70,7 +70,7 @@ windowrulev2 = workspace 1, class:^(kitty)$
 
 Now when I boot up and open Firefox, it goes straight to workspace 2. VS Code goes to 3. The terminal goes to 1. My environment assembles itself.
 
-### Animations That Do Not Get in the Way
+## Animations That Do Not Get in the Way
 
 I was skeptical about animations. They felt like a cosmetic feature, the kind of thing that looks good in a screenshot but slows you down in practice.
 
@@ -91,7 +91,7 @@ animations {
 
 If you want no animations at all, one line turns them off. The point is that it is your call.
 
-### Fully Modular by Design
+## Fully Modular by Design
 
 One of the things I appreciate most about Hyprland is that it does not try to be everything. It manages windows. That is its job.
 
@@ -101,7 +101,7 @@ My current setup uses **Waybar** for the status bar, **notify-send** for notific
 
 This is the part of Hyprland that took the most time to set up, but it also means the final setup is exactly what I want. Nothing more, nothing less.
 
-### Living Without the Mouse
+## Living Without the Mouse
 
 After a few weeks on Hyprland, I noticed I was barely touching the mouse.
 
@@ -109,13 +109,13 @@ Switching workspaces: keyboard. Moving windows: keyboard. Resizing splits: keybo
 
 The mouse is still there for the browser and for anything that genuinely needs it. But it is no longer the default tool for navigating the desktop. That shift alone made the whole setup feel faster, not because the computer got faster, but because there is less switching between input devices.
 
-### The Dotfiles
+## The Dotfiles
 
 All of my config lives in a public repo. If you want to see the full setup or use any part of it as a starting point, it is at [github.com/xyzprtk/dotfiles](https://github.com/xyzprtk/dotfiles).
 
 The repo includes the full `hyprland.conf`, the Waybar config, the Wofi config, and the rest of the tools in the setup. Everything is organized by app, so you can take just the piece you need without having to dig through everything else.
 
-### Is It Worth the Setup Time
+## Is It Worth the Setup Time
 
 Honest answer: yes, but only if you are willing to spend a few days getting it right.
 

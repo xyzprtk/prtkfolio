@@ -33,7 +33,7 @@ I didn't just see "Male" and "Female." I saw:
 
 If I had blindly tossed this into a machine learning model, the algorithm would have treated "Male" and "male" as two completely different genders. It would have seen "Guy (-ish)" as a statistical outlier rather than a human being.
 
-I had to write a custom normalization loop. I created lists of strings that mapped to standard categories—Male, Female, and Trans. I had to make judgment calls on how to group them.
+I had to write a custom normalization loop. I created lists of strings that mapped to standard categories: Male, Female, and Trans. I had to make judgment calls on how to group them.
 
 **The Lesson:** Algorithms are stupid. They don't understand context. If you don't get your hands dirty and read the actual rows of data, your fancy Random Forest model is going to output nonsense. You cannot automate understanding the humans behind the data.
 
@@ -54,7 +54,7 @@ I realized that an "Order" is different from an "Order Item." One order ID can h
 I ended up chaining multiple Pandas merges:
 `Orders` -> `Order Items` -> `Products` -> `Sellers` -> `Geolocation`.
 
-**The Lesson:** You can be a wizard at Python, but if you don't understand data modeling—how tables relate to one another—you will calculate the wrong numbers. SQL thinking is required even when you are using Pandas.
+**The Lesson:** You can be a wizard at Python, but if you don't understand data modeling (how tables relate to one another), you will calculate the wrong numbers. SQL thinking is required even when you are using Pandas.
 
 ## 3. Feature Engineering is Where You Create Value
 
@@ -66,7 +66,7 @@ I decided to create a new feature called `delivery_days`. I subtracted the purch
 
 When I plotted this new metric against review scores, the correlation was undeniable. As soon as `delivery_days` went up, the 5-star reviews vanished.
 
-I did the same thing in the Mental Health project. I didn't just use the raw columns. I looked at the `work_interfere` column, which asks if mental health interferes with work. I found that this specific feature was the strongest predictor of whether someone sought help—far more than age or gender.
+I did the same thing in the Mental Health project. I didn't just use the raw columns. I looked at the `work_interfere` column, which asks if mental health interferes with work. I found that this specific feature was the strongest predictor of whether someone sought help, far more than age or gender.
 
 **The Lesson:** The best data isn't in the file. It is the data you create *from* the file. Transforming raw inputs into meaningful ratios or time-spans is what separates a data analyst from a person who just knows how to make a bar chart.
 

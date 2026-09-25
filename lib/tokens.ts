@@ -23,6 +23,8 @@ export const tokens = {
   amberBright: "#FFD070",
   amberDeep: "#C77F00",
   danger: "#FF6B6B",
+  /** Used by the Shiki theme, which needs an explicit transparent background. */
+  transparent: "#00000000",
 } as const;
 
 export type Tokens = typeof tokens;

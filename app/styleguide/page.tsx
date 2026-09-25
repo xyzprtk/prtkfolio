@@ -196,7 +196,7 @@ export default function StyleguidePage() {
 
       <Section
         title="Palette"
-        note="Contrast is measured against --bg (#08080A), not asserted. Any pair that fails AA is a bug in the tokens, not in the page."
+        note={`Contrast is measured against --bg (${tokens.bg}), not asserted. Any pair that fails AA is a bug in the tokens, not in the page.`}
       >
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {OPAQUE_TOKENS.map((token) => {
@@ -496,7 +496,7 @@ export default function StyleguidePage() {
               <input
                 id="sg-input"
                 placeholder="you@example.com"
-                className="rounded-panel border-line bg-surface-2 text-ink placeholder:text-ink-3 focus:border-amber h-11 w-full border px-3 text-sm focus:outline-none"
+                className="rounded-panel border-line bg-surface-2 text-ink placeholder:text-ink-3 focus:border-amber h-11 w-full border px-3 text-sm"
               />
               <p className="text-micro text-ink-3">
                 Helper text below. No forms ship on this site yet, so this is
@@ -512,7 +512,7 @@ export default function StyleguidePage() {
                 aria-invalid="true"
                 aria-describedby="sg-input-error-msg"
                 defaultValue="not an address"
-                className="rounded-panel border-danger bg-surface-2 text-ink h-11 w-full border px-3 text-sm focus:outline-none"
+                className="rounded-panel border-danger bg-surface-2 text-ink h-11 w-full border px-3 text-sm"
               />
               <p id="sg-input-error-msg" className="text-micro text-danger">
                 Error text below the field, always.

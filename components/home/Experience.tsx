@@ -9,12 +9,13 @@ export function Experience() {
           <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
             <div className="flex min-w-0 items-center gap-4">
               <span className="border-line bg-surface-2 rounded-panel flex size-10 shrink-0 items-center justify-center overflow-hidden border">
+                {/* The D&B mark is 39.2x53, so it is height-driven to keep its ratio. */}
                 <Image
                   src={item.logo}
                   alt=""
-                  width={22}
-                  height={22}
-                  className="object-contain"
+                  width={21}
+                  height={28}
+                  className="h-7 w-auto object-contain"
                 />
               </span>
 
