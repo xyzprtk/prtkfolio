@@ -121,12 +121,12 @@ export default function RootLayout({
         <SkipLink />
 
         <div
-          className="relative flex min-h-[100dvh] flex-col"
+          className="xl:max-w-frame xl:border-line relative mx-auto flex min-h-[100dvh] w-full flex-col xl:border-x"
           style={{ zIndex: z.content }}
         >
           <Nav />
-          {/* Nav is fixed and 64px tall; the shell reserves that space. */}
-          <main id="main" className="flex-1 pt-16">
+          {/* The nav is sticky and in flow, so it reserves its own height. */}
+          <main id="main" className="flex-1">
             {children}
           </main>
           <Footer />

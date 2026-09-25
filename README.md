@@ -54,7 +54,7 @@ under `prefers-reduced-motion: reduce`.
 | `lib/constants.ts`      | z-index scale, nav height, container widths.                            |
 | `lib/dotfont.ts`        | The 5x7 bitmap font that powers every dot-matrix glyph.                 |
 | `components/dotmatrix/` | Dot-matrix primitives. The visual system.                               |
-| `components/layout/`    | Nav, footer, shell, container, skip link.                               |
+| `components/layout/`    | The centered device frame, nav, footer, container, and skip link.       |
 | `content/`              | MDX for blog posts and project case studies.                            |
 | `/styleguide`           | Every primitive in every state. Public but unlinked.                    |
 

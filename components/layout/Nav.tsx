@@ -7,20 +7,27 @@ import { Container } from "./Container";
 /**
  * Sticky top navigation.
  *
+ * Sticky rather than fixed, so it can never overhang the centered frame: it is
+ * laid out in flow inside the shell and therefore matches the frame width at
+ * every breakpoint, including the ones below `xl` where there is no frame.
+ *
+ * Fully opaque, with no backdrop blur. A translucent bar let bright page text
+ * scroll through at full sharpness and collide with the wordmark, and the blur
+ * was measurably a no-op, so it only cost a compositing layer. The lattice dots
+ * are 5.5% white and were never visible through the bar anyway, so nothing is
+ * lost by making it solid.
+ *
  * Single row at every width by design: three short links plus the resume
  * affordance fit inside a 375px viewport, so there is no hamburger to forget
- * and no link is ever hidden. Active-route state arrives with the dot-matrix
- * primitives.
+ * and no link is ever hidden.
  */
 export function Nav() {
   return (
     <header
-      className="border-line bg-bg/85 fixed inset-x-0 top-0 border-b"
+      className="border-line bg-bg sticky top-0 border-b"
       style={{
         zIndex: z.nav,
         height: NAV_HEIGHT,
-        backdropFilter: "blur(12px)",
-        WebkitBackdropFilter: "blur(12px)",
       }}
     >
       <Container className="flex h-full items-center justify-between gap-4">

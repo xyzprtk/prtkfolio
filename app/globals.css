@@ -42,6 +42,15 @@
 
   /* Functional only. Never decorative. --------------------------------------- */
   --danger: #ff6b6b;
+
+  /* Layout -------------------------------------------------------------------
+     The whole site lives inside one centered frame. The inner content measures
+     are unchanged; this is the outer device width, and it is the single source
+     of truth for the shell, the lattice, and the reading progress track.
+     The rails and the bounded lattice only switch on at the `xl` breakpoint,
+     which is wider than the frame, so the bezel never appears flush against the
+     edge of a tablet screen. */
+  --frame-max: 1240px;
 }
 
 @theme inline {
@@ -91,6 +100,9 @@
   /* One radius scale, sharp. Hardware, not SaaS.
      rounded-panel -> 2px. Nothing else is allowed. */
   --radius-panel: 2px;
+
+  /* max-w-frame -> var(--frame-max). The outer device width. */
+  --container-frame: var(--frame-max);
 }
 
 @layer base {

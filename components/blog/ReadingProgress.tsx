@@ -11,6 +11,9 @@ import { z } from "@/lib/constants";
  * the React render cycle, and only the clip path changes.
  *
  * Decorative: the page already reports position through the scrollbar.
+ *
+ * Fixed and viewport-centered, but clamped to the frame width from `xl` up so
+ * the track starts and ends at the rails rather than the screen edges.
  */
 export function ReadingProgress() {
   const { scrollYProgress } = useScroll();
@@ -23,7 +26,7 @@ export function ReadingProgress() {
   return (
     <div
       aria-hidden="true"
-      className="fixed inset-x-0 top-0 h-[3px] overflow-hidden"
+      className="xl:max-w-frame fixed top-0 left-1/2 h-[3px] w-full -translate-x-1/2 overflow-hidden"
       style={{ zIndex: z.progress }}
     >
       <div className="dot-rule absolute inset-0 opacity-25" />

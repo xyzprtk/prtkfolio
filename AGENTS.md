@@ -34,6 +34,7 @@ Lighthouse must run against `pnpm start`, never `pnpm dev`.
 | Path                    | Responsibility                                                                             |
 | ----------------------- | ------------------------------------------------------------------------------------------ |
 | `app/globals.css`       | Every colour, the dot lattice, prose, and all keyframes.                                   |
+| `app/layout.tsx`        | The centered device frame. `--frame-max` (1240px) is the outer width.                      |
 | `lib/tokens.ts`         | JS mirror of the colours, only for `theme-color`, Shiki, and `next/og`.                    |
 | `lib/content.ts`        | Zod-validated MDX loaders. The single entry point for posts and projects.                  |
 | `lib/dotfont.ts`        | The 5x7 bitmap font.                                                                       |
@@ -66,6 +67,13 @@ Lighthouse must run against `pnpm start`, never `pnpm dev`.
 8. **No `window.addEventListener("scroll")`.** Use `useScroll` from `motion/react`.
 9. **Sentence case** for headings and buttons. No em-dashes anywhere in
    `app/`, `components/`, `lib/`, or `content/`.
+10. **The whole site lives in one centered frame.** `--frame-max` in
+    `globals.css` is the only place that width is written. The shell, the fixed
+    lattice, and the fixed reading-progress track all read it, so they cannot
+    drift apart. The frame's rails and the clamped lattice switch on at `xl`,
+    which is wider than the frame, so the bezel never lands flush with a tablet
+    screen edge. The nav is `sticky`, never `fixed`, so it cannot overhang the
+    frame. Never add a full-bleed surface: put it inside the shell.
 
 ## Adding content
 
