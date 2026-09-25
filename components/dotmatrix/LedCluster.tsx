@@ -1,6 +1,7 @@
 import { cn } from "@/lib/utils";
 
-type ClusterTone = "amber" | "amber-bright" | "text" | "ink-3" | "off" | "danger";
+type ClusterTone =
+  "amber" | "amber-bright" | "text" | "ink-3" | "off" | "danger";
 
 const TONE_CLASS: Record<ClusterTone, string> = {
   amber: "bg-amber",

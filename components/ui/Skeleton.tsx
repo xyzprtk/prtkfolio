@@ -9,7 +9,7 @@ export function Skeleton({ className, ...props }: ComponentProps<"div">) {
   return (
     <div
       aria-hidden="true"
-      className={cn("animate-pulse rounded-panel bg-surface-2", className)}
+      className={cn("rounded-panel bg-surface-2 animate-pulse", className)}
       {...props}
     />
   );

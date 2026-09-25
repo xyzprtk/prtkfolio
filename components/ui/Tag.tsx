@@ -6,7 +6,7 @@ export function Tag({ className, ...props }: ComponentProps<"span">) {
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-panel border border-line bg-surface-2 px-2 py-0.5 text-micro uppercase text-ink-3",
+        "rounded-panel border-line bg-surface-2 text-micro text-ink-3 inline-flex items-center border px-2 py-0.5 uppercase",
         className,
       )}
       {...props}

@@ -25,7 +25,7 @@ export function StatusLine({
   return (
     <p
       className={cn(
-        "flex flex-wrap items-center gap-2 text-micro uppercase text-ink-3",
+        "text-micro text-ink-3 flex flex-wrap items-center gap-2 uppercase",
         className,
       )}
     >

@@ -30,12 +30,12 @@ export function BracketFrame({
     <div className={cn("relative", className)}>
       <span
         aria-hidden="true"
-        className={cn(bracket, "left-0 top-0 border-l border-t")}
+        className={cn(bracket, "top-0 left-0 border-t border-l")}
         style={{ width: arm, height: arm }}
       />
       <span
         aria-hidden="true"
-        className={cn(bracket, "right-0 top-0 border-r border-t")}
+        className={cn(bracket, "top-0 right-0 border-t border-r")}
         style={{ width: arm, height: arm }}
       />
       <span
@@ -45,7 +45,7 @@ export function BracketFrame({
       />
       <span
         aria-hidden="true"
-        className={cn(bracket, "bottom-0 right-0 border-b border-r")}
+        className={cn(bracket, "right-0 bottom-0 border-r border-b")}
         style={{ width: arm, height: arm }}
       />
       {children}

@@ -46,7 +46,9 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
     types: {
-      "application/rss+xml": [{ url: "/rss.xml", title: `${site.name} - Blog` }],
+      "application/rss+xml": [
+        { url: "/rss.xml", title: `${site.name} - Blog` },
+      ],
     },
   },
   openGraph: {
@@ -116,7 +118,10 @@ export default function RootLayout({
         <DotLattice />
         <SkipLink />
 
-        <div className="relative flex min-h-[100dvh] flex-col" style={{ zIndex: z.content }}>
+        <div
+          className="relative flex min-h-[100dvh] flex-col"
+          style={{ zIndex: z.content }}
+        >
           <Nav />
           {/* Nav is fixed and 64px tall; the shell reserves that space. */}
           <main id="main" className="flex-1 pt-16">

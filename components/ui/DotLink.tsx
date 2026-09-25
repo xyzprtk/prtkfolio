@@ -10,7 +10,7 @@ export function DotLink({ className, ...props }: ComponentProps<typeof Link>) {
   return (
     <Link
       className={cn(
-        "dot-link text-amber transition-colors hover:text-amber-bright",
+        "dot-link text-amber hover:text-amber-bright transition-colors",
         className,
       )}
       {...props}
@@ -19,16 +19,13 @@ export function DotLink({ className, ...props }: ComponentProps<typeof Link>) {
 }
 
 /** The same treatment for outbound links, which need the safety attributes. */
-export function DotExternalLink({
-  className,
-  ...props
-}: ComponentProps<"a">) {
+export function DotExternalLink({ className, ...props }: ComponentProps<"a">) {
   return (
     <a
       target="_blank"
       rel="noopener noreferrer"
       className={cn(
-        "dot-link text-amber transition-colors hover:text-amber-bright",
+        "dot-link text-amber hover:text-amber-bright transition-colors",
         className,
       )}
       {...props}

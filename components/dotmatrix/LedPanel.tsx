@@ -25,7 +25,7 @@ export function LedPanel({
   return (
     <div
       className={cn(
-        "relative overflow-hidden rounded-panel border border-line bg-surface",
+        "rounded-panel border-line bg-surface relative overflow-hidden border",
         scan && "dot-scan",
         className,
       )}

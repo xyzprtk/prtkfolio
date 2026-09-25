@@ -36,10 +36,12 @@ export function MotionDemo() {
         <DotText boot dim text="BOOT REVEAL" dot={6} gap={3} />
       </div>
 
-      <p className="max-w-[62ch] text-meta text-ink-3">
+      <p className="text-meta text-ink-3 max-w-[62ch]">
         Under <code className="text-amber">reduce</code>, the panel renders in
         its final state immediately: the reveal is authored inside a{" "}
-        <code className="text-amber">prefers-reduced-motion: no-preference</code>{" "}
+        <code className="text-amber">
+          prefers-reduced-motion: no-preference
+        </code>{" "}
         query, so no animation exists to disable. The same rule applies to the
         idle sweep, the cursor blink, and every scroll reveal.
       </p>

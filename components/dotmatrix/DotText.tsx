@@ -52,7 +52,8 @@ export function DotText({
 
   const lineHeight = (GLYPH_H - 1) * pitch + dot;
   const linePitch = lineHeight + lineGap;
-  const width = (maxChars - 1) * (GLYPH_W + CHAR_GAP) * pitch + (GLYPH_W - 1) * pitch + dot;
+  const width =
+    (maxChars - 1) * (GLYPH_W + CHAR_GAP) * pitch + (GLYPH_W - 1) * pitch + dot;
   const height = (lines.length - 1) * linePitch + lineHeight;
   const half = dot / 2;
 
@@ -116,7 +117,13 @@ export function DotText({
               />
             </pattern>
           </defs>
-          <rect x={0} y={0} width={width} height={height} fill={`url(#${patternId})`} />
+          <rect
+            x={0}
+            y={0}
+            width={width}
+            height={height}
+            fill={`url(#${patternId})`}
+          />
         </>
       ) : null}
 

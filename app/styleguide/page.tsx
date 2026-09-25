@@ -36,16 +36,56 @@ const OPAQUE_TOKENS: {
   kind: "text" | "surface";
 }[] = [
   { name: "--bg", value: tokens.bg, role: "Page void", kind: "surface" },
-  { name: "--surface", value: tokens.surface, role: "Raised panels", kind: "surface" },
-  { name: "--surface-2", value: tokens.surface2, role: "Inset strips", kind: "surface" },
+  {
+    name: "--surface",
+    value: tokens.surface,
+    role: "Raised panels",
+    kind: "surface",
+  },
+  {
+    name: "--surface-2",
+    value: tokens.surface2,
+    role: "Inset strips",
+    kind: "surface",
+  },
   { name: "--text", value: tokens.text, role: "Primary text", kind: "text" },
   { name: "--text-2", value: tokens.text2, role: "Body copy", kind: "text" },
-  { name: "--text-3", value: tokens.text3, role: "Meta, at 13px and up", kind: "text" },
-  { name: "--dot-off", value: tokens.dotOff, role: "Unlit dot", kind: "surface" },
-  { name: "--amber", value: tokens.amber, role: "The only accent", kind: "text" },
-  { name: "--amber-bright", value: tokens.amberBright, role: "Reveal peak", kind: "text" },
-  { name: "--amber-deep", value: tokens.amberDeep, role: "Ramp low end, graphics only", kind: "surface" },
-  { name: "--danger", value: tokens.danger, role: "Functional only", kind: "text" },
+  {
+    name: "--text-3",
+    value: tokens.text3,
+    role: "Meta, at 13px and up",
+    kind: "text",
+  },
+  {
+    name: "--dot-off",
+    value: tokens.dotOff,
+    role: "Unlit dot",
+    kind: "surface",
+  },
+  {
+    name: "--amber",
+    value: tokens.amber,
+    role: "The only accent",
+    kind: "text",
+  },
+  {
+    name: "--amber-bright",
+    value: tokens.amberBright,
+    role: "Reveal peak",
+    kind: "text",
+  },
+  {
+    name: "--amber-deep",
+    value: tokens.amberDeep,
+    role: "Ramp low end, graphics only",
+    kind: "surface",
+  },
+  {
+    name: "--danger",
+    value: tokens.danger,
+    role: "Functional only",
+    kind: "text",
+  },
 ];
 
 const STRUCTURAL_TOKENS = [
@@ -125,8 +165,10 @@ function Section({
   return (
     <section className="flex flex-col gap-6 py-12">
       <div className="flex flex-col gap-2">
-        <h2 className="text-h2 font-semibold text-ink">{title}</h2>
-        {note ? <p className="max-w-[70ch] text-meta text-ink-3">{note}</p> : null}
+        <h2 className="text-h2 text-ink font-semibold">{title}</h2>
+        {note ? (
+          <p className="text-meta text-ink-3 max-w-[70ch]">{note}</p>
+        ) : null}
         <DotDivider className="mt-2" />
       </div>
       {children}
@@ -138,11 +180,11 @@ export default function StyleguidePage() {
   return (
     <Container className="pb-24">
       <header className="flex flex-col gap-5 pt-14">
-        <p className="text-micro uppercase text-amber">
+        <p className="text-micro text-amber uppercase">
           Internal reference / not indexed
         </p>
         <DotHeading level={1} text="STYLEGUIDE" dot={6} gap={3} tone="text" />
-        <p className="max-w-[70ch] text-ink-2">
+        <p className="text-ink-2 max-w-[70ch]">
           Every token, primitive, and interaction state in the system, rendered
           from the same source the site uses. If something here looks wrong, it
           is wrong everywhere.
@@ -164,17 +206,19 @@ export default function StyleguidePage() {
             return (
               <div
                 key={token.name}
-                className="flex items-center gap-4 rounded-panel border border-line bg-surface p-4"
+                className="rounded-panel border-line bg-surface flex items-center gap-4 border p-4"
               >
                 <span
                   aria-hidden="true"
-                  className="h-12 w-12 shrink-0 rounded-panel border border-line"
+                  className="rounded-panel border-line h-12 w-12 shrink-0 border"
                   style={{ backgroundColor: token.value }}
                 />
                 <div className="min-w-0">
-                  <p className="truncate text-meta text-ink">{token.name}</p>
-                  <p className="text-micro uppercase text-ink-3">{token.value}</p>
-                  <p className="mt-1 text-micro text-ink-3">
+                  <p className="text-meta text-ink truncate">{token.name}</p>
+                  <p className="text-micro text-ink-3 uppercase">
+                    {token.value}
+                  </p>
+                  <p className="text-micro text-ink-3 mt-1">
                     {token.kind === "text" ? (
                       <>
                         {token.role} / bg {formatRatio(onBg)} / surface{" "}
@@ -201,17 +245,17 @@ export default function StyleguidePage() {
           {STRUCTURAL_TOKENS.map((token) => (
             <div
               key={token.name}
-              className="flex items-center gap-4 rounded-panel border border-line bg-surface p-4"
+              className="rounded-panel border-line bg-surface flex items-center gap-4 border p-4"
             >
               <span
                 aria-hidden="true"
-                className="h-12 w-12 shrink-0 rounded-panel"
+                className="rounded-panel h-12 w-12 shrink-0"
                 style={{ backgroundColor: token.value }}
               />
               <div className="min-w-0">
-                <p className="truncate text-meta text-ink">{token.name}</p>
-                <p className="text-micro uppercase text-ink-3">{token.value}</p>
-                <p className="mt-1 text-micro text-ink-3">
+                <p className="text-meta text-ink truncate">{token.name}</p>
+                <p className="text-micro text-ink-3 uppercase">{token.value}</p>
+                <p className="text-micro text-ink-3 mt-1">
                   {token.role} / structural, not used for text
                 </p>
               </div>
@@ -224,7 +268,7 @@ export default function StyleguidePage() {
         title="Type scale"
         note="Geist Mono at four weights. Numbers are always tabular. Headings never rely on weight alone."
       >
-        <div className="flex flex-col divide-y divide-line">
+        <div className="divide-line flex flex-col divide-y">
           {TYPE_SCALE.map((item) => (
             <div
               key={item.token}
@@ -244,9 +288,15 @@ export default function StyleguidePage() {
         title="Glyph sheet"
         note={`${GLYPH_W}x${GLYPH_H} bitmap font, ${GLYPH_ORDER.length} glyphs. Uppercase only. This sheet is the visual check for a bad bitmap.`}
       >
-        <div className="flex flex-wrap gap-2 text-meta">
+        <div className="text-meta flex flex-wrap gap-2">
           <Tag>renderable check</Tag>
-          <Tag className={isRenderable("PRATHEEK NISTALA 0123456789") ? "text-amber" : "text-danger"}>
+          <Tag
+            className={
+              isRenderable("PRATHEEK NISTALA 0123456789")
+                ? "text-amber"
+                : "text-danger"
+            }
+          >
             {isRenderable("PRATHEEK NISTALA 0123456789")
               ? "sample passes"
               : "sample has a missing glyph"}
@@ -255,12 +305,12 @@ export default function StyleguidePage() {
 
         {GLYPH_GROUPS.map((group) => (
           <div key={group.label} className="flex flex-col gap-3">
-            <p className="text-micro uppercase text-ink-3">{group.label}</p>
+            <p className="text-micro text-ink-3 uppercase">{group.label}</p>
             <div className="grid grid-cols-6 gap-2 sm:grid-cols-9 lg:grid-cols-13">
               {group.chars.map((char) => (
                 <div
                   key={`${group.label}-${char}`}
-                  className="flex flex-col items-center gap-2 rounded-panel border border-line bg-surface p-3"
+                  className="rounded-panel border-line bg-surface flex flex-col items-center gap-2 border p-3"
                 >
                   <DotText text={char} dot={3} gap={2} tone="text" />
                   <span className="text-micro text-ink-3">
@@ -278,39 +328,43 @@ export default function StyleguidePage() {
         note="DotText is always decorative and always paired with a real text equivalent. Nothing here carries meaning on its own."
       >
         <div className="grid gap-6 lg:grid-cols-2">
-          <div className="flex flex-col gap-4 rounded-panel border border-line bg-surface p-5">
-            <p className="text-micro uppercase text-ink-3">DotText / tones</p>
+          <div className="rounded-panel border-line bg-surface flex flex-col gap-4 border p-5">
+            <p className="text-micro text-ink-3 uppercase">DotText / tones</p>
             <DotText text="AMBER" dot={4} gap={2} tone="amber" />
             <DotText text="TEXT" dot={4} gap={2} tone="text" />
             <DotText text="INK 2" dot={4} gap={2} tone="ink-2" />
             <DotText text="INK 3" dot={4} gap={2} tone="ink-3" />
           </div>
 
-          <div className="flex flex-col gap-4 rounded-panel border border-line bg-surface p-5">
-            <p className="text-micro uppercase text-ink-3">DotText / dim lattice</p>
+          <div className="rounded-panel border-line bg-surface flex flex-col gap-4 border p-5">
+            <p className="text-micro text-ink-3 uppercase">
+              DotText / dim lattice
+            </p>
             <DotText text="DIM ON" dot={4} gap={2} dim tone="amber" />
             <DotText text="DIM OFF" dot={4} gap={2} tone="amber" />
           </div>
 
-          <div className="flex flex-col gap-4 rounded-panel border border-line bg-surface p-5">
-            <p className="text-micro uppercase text-ink-3">
+          <div className="rounded-panel border-line bg-surface flex flex-col gap-4 border p-5">
+            <p className="text-micro text-ink-3 uppercase">
               DotText / multiline + sizes
             </p>
             <DotText text={"SMALL\nDOTS"} dot={3} gap={2} tone="text" />
             <DotText text={"LARGE\nDOTS"} dot={7} gap={4} tone="text" />
           </div>
 
-          <div className="flex flex-col gap-4 rounded-panel border border-line bg-surface p-5">
-            <p className="text-micro uppercase text-ink-3">DotHeading (level 2)</p>
+          <div className="rounded-panel border-line bg-surface flex flex-col gap-4 border p-5">
+            <p className="text-micro text-ink-3 uppercase">
+              DotHeading (level 2)
+            </p>
             <DotHeading level={2} text="REAL HEADING" dot={4} gap={2} />
             <p className="text-meta text-ink-3">
-              The visible panel is aria-hidden. A real h2 with the same string is
-              in the accessibility tree.
+              The visible panel is aria-hidden. A real h2 with the same string
+              is in the accessibility tree.
             </p>
           </div>
 
-          <div className="flex flex-col gap-4 rounded-panel border border-line bg-surface p-5">
-            <p className="text-micro uppercase text-ink-3">LedPanel</p>
+          <div className="rounded-panel border-line bg-surface flex flex-col gap-4 border p-5">
+            <p className="text-micro text-ink-3 uppercase">LedPanel</p>
             <LedPanel>
               <StatusLine cluster>panel / plain</StatusLine>
             </LedPanel>
@@ -321,8 +375,8 @@ export default function StyleguidePage() {
             </LedPanel>
           </div>
 
-          <div className="flex flex-col gap-5 rounded-panel border border-line bg-surface p-5">
-            <p className="text-micro uppercase text-ink-3">
+          <div className="rounded-panel border-line bg-surface flex flex-col gap-5 border p-5">
+            <p className="text-micro text-ink-3 uppercase">
               LedCluster / StatusLine / Cursor
             </p>
             <div className="flex flex-wrap items-center gap-4">
@@ -330,20 +384,24 @@ export default function StyleguidePage() {
               <LedCluster count={3} tone="text" />
               <LedCluster count={3} tone="ink-3" />
               <LedCluster count={3} tone="off" />
-              <LedCluster count={5} tone="danger" label="five dots, danger tone" />
+              <LedCluster
+                count={5}
+                tone="danger"
+                label="five dots, danger tone"
+              />
             </div>
             <StatusLine>status without a cluster</StatusLine>
             <StatusLine cluster>status with a cluster</StatusLine>
             <StatusLine cluster cursor>
               status with a cursor
             </StatusLine>
-            <p className="flex items-center gap-2 text-meta text-ink-2">
+            <p className="text-meta text-ink-2 flex items-center gap-2">
               standalone cursor <Cursor />
             </p>
           </div>
 
-          <div className="flex flex-col gap-4 rounded-panel border border-line bg-surface p-5">
-            <p className="text-micro uppercase text-ink-3">BracketFrame</p>
+          <div className="rounded-panel border-line bg-surface flex flex-col gap-4 border p-5">
+            <p className="text-micro text-ink-3 uppercase">BracketFrame</p>
             <BracketFrame className="w-fit p-6">
               <span className="text-meta text-ink-2">framed content</span>
             </BracketFrame>
@@ -358,8 +416,10 @@ export default function StyleguidePage() {
             </BracketFrame>
           </div>
 
-          <div className="flex flex-col gap-5 rounded-panel border border-line bg-surface p-5">
-            <p className="text-micro uppercase text-ink-3">DotDivider / DotProgress</p>
+          <div className="rounded-panel border-line bg-surface flex flex-col gap-5 border p-5">
+            <p className="text-micro text-ink-3 uppercase">
+              DotDivider / DotProgress
+            </p>
             <DotDivider />
             <DotProgress value={0} label="progress at 0 percent" />
             <DotProgress value={0.25} label="progress at 25 percent" />
@@ -375,8 +435,8 @@ export default function StyleguidePage() {
         note="One treatment per component, defined once and reused. Buttons never wrap, never glow, and always show a pressed state."
       >
         <div className="grid gap-6 lg:grid-cols-2">
-          <div className="flex flex-col gap-5 rounded-panel border border-line bg-surface p-5">
-            <p className="text-micro uppercase text-ink-3">Button</p>
+          <div className="rounded-panel border-line bg-surface flex flex-col gap-5 border p-5">
+            <p className="text-micro text-ink-3 uppercase">Button</p>
             <div className="flex flex-wrap items-center gap-3">
               <Button variant="primary">Primary action</Button>
               <Button variant="secondary">Secondary</Button>
@@ -403,8 +463,8 @@ export default function StyleguidePage() {
             </p>
           </div>
 
-          <div className="flex flex-col gap-5 rounded-panel border border-line bg-surface p-5">
-            <p className="text-micro uppercase text-ink-3">Links and tags</p>
+          <div className="rounded-panel border-line bg-surface flex flex-col gap-5 border p-5">
+            <p className="text-micro text-ink-3 uppercase">Links and tags</p>
             <div className="flex flex-wrap items-center gap-5 text-sm">
               <DotLink href="/styleguide">Internal dot link</DotLink>
               <DotExternalLink href="https://github.com/xyzprtk">
@@ -412,7 +472,7 @@ export default function StyleguidePage() {
               </DotExternalLink>
               <a
                 href="/styleguide"
-                className="text-ink-2 underline decoration-line-strong underline-offset-4 transition-colors hover:text-amber"
+                className="text-ink-2 decoration-line-strong hover:text-amber underline underline-offset-4 transition-colors"
               >
                 Plain underlined link
               </a>
@@ -425,8 +485,8 @@ export default function StyleguidePage() {
             </div>
           </div>
 
-          <div className="flex flex-col gap-4 rounded-panel border border-line bg-surface p-5">
-            <p className="text-micro uppercase text-ink-3">
+          <div className="rounded-panel border-line bg-surface flex flex-col gap-4 border p-5">
+            <p className="text-micro text-ink-3 uppercase">
               Input pattern (reserved)
             </p>
             <div className="flex flex-col gap-2">
@@ -436,11 +496,11 @@ export default function StyleguidePage() {
               <input
                 id="sg-input"
                 placeholder="you@example.com"
-                className="h-11 w-full rounded-panel border border-line bg-surface-2 px-3 text-sm text-ink placeholder:text-ink-3 focus:border-amber focus:outline-none"
+                className="rounded-panel border-line bg-surface-2 text-ink placeholder:text-ink-3 focus:border-amber h-11 w-full border px-3 text-sm focus:outline-none"
               />
               <p className="text-micro text-ink-3">
-                Helper text below. No forms ship on this site yet, so this is the
-                documented pattern rather than a live field.
+                Helper text below. No forms ship on this site yet, so this is
+                the documented pattern rather than a live field.
               </p>
             </div>
             <div className="flex flex-col gap-2">
@@ -452,7 +512,7 @@ export default function StyleguidePage() {
                 aria-invalid="true"
                 aria-describedby="sg-input-error-msg"
                 defaultValue="not an address"
-                className="h-11 w-full rounded-panel border border-danger bg-surface-2 px-3 text-sm text-ink focus:outline-none"
+                className="rounded-panel border-danger bg-surface-2 text-ink h-11 w-full border px-3 text-sm focus:outline-none"
               />
               <p id="sg-input-error-msg" className="text-micro text-danger">
                 Error text below the field, always.
@@ -460,8 +520,8 @@ export default function StyleguidePage() {
             </div>
           </div>
 
-          <div className="flex flex-col gap-4 rounded-panel border border-line bg-surface p-5">
-            <p className="text-micro uppercase text-ink-3">Skeleton</p>
+          <div className="rounded-panel border-line bg-surface flex flex-col gap-4 border p-5">
+            <p className="text-micro text-ink-3 uppercase">Skeleton</p>
             <Skeleton className="h-6 w-2/3" />
             <Skeleton className="h-4 w-full" />
             <Skeleton className="h-4 w-5/6" />
@@ -488,11 +548,12 @@ export default function StyleguidePage() {
         title="Accessibility"
         note="Checks that are easy to break and expensive to notice."
       >
-        <ul className="flex max-w-[70ch] flex-col gap-3 text-meta text-ink-2">
+        <ul className="text-meta text-ink-2 flex max-w-[70ch] flex-col gap-3">
           <li>
-            Every dot-matrix visual is <code className="text-amber">aria-hidden</code>{" "}
-            and every one has a real text equivalent. This page exposes real
-            headings for each panel above.
+            Every dot-matrix visual is{" "}
+            <code className="text-amber">aria-hidden</code> and every one has a
+            real text equivalent. This page exposes real headings for each panel
+            above.
           </li>
           <li>
             One <code className="text-amber">h1</code> per page. Heading levels
@@ -507,12 +568,12 @@ export default function StyleguidePage() {
             least 12px between adjacent targets.
           </li>
           <li>
-            The skip link is the first focusable element on every page. Press Tab
-            from the top of this page to see it.
+            The skip link is the first focusable element on every page. Press
+            Tab from the top of this page to see it.
           </li>
           <li>
-            <code className="text-amber">--text-3</code> is only used at 13px and
-            above, and it measures{" "}
+            <code className="text-amber">--text-3</code> is only used at 13px
+            and above, and it measures{" "}
             {formatRatio(contrastRatio(tokens.text3, tokens.bg))} against the
             background.
           </li>

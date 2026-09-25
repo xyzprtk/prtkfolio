@@ -15,7 +15,7 @@ import { Container } from "./Container";
 export function Nav() {
   return (
     <header
-      className="fixed inset-x-0 top-0 border-b border-line bg-bg/85"
+      className="border-line bg-bg/85 fixed inset-x-0 top-0 border-b"
       style={{
         zIndex: z.nav,
         height: NAV_HEIGHT,
@@ -26,7 +26,7 @@ export function Nav() {
       <Container className="flex h-full items-center justify-between gap-4">
         <Link
           href="/"
-          className="text-sm font-semibold tracking-tight text-ink transition-colors hover:text-amber"
+          className="text-ink hover:text-amber text-sm font-semibold tracking-tight transition-colors"
         >
           <span className="sr-only">{site.name}, home</span>
           <span aria-hidden="true">{site.shortName}</span>
@@ -37,7 +37,7 @@ export function Nav() {
             <Link
               key={item.href}
               href={item.href}
-              className="rounded-panel px-2.5 py-2 text-meta text-ink-2 transition-colors hover:bg-amber-wash hover:text-amber sm:px-3"
+              className="rounded-panel text-meta text-ink-2 hover:bg-amber-wash hover:text-amber px-2.5 py-2 transition-colors sm:px-3"
             >
               {item.name}
             </Link>
@@ -48,7 +48,7 @@ export function Nav() {
             target="_blank"
             rel="noopener noreferrer"
             title={`${site.resume.label} (${site.resume.meta})`}
-            className="ml-1 inline-flex h-9 items-center gap-2 rounded-panel border border-line px-2.5 text-meta text-ink-2 transition-colors hover:border-line-strong hover:text-amber sm:px-3"
+            className="rounded-panel border-line text-meta text-ink-2 hover:border-line-strong hover:text-amber ml-1 inline-flex h-9 items-center gap-2 border px-2.5 transition-colors sm:px-3"
           >
             <IconFileText
               size={15}
@@ -56,9 +56,7 @@ export function Nav() {
               aria-hidden="true"
               className="text-amber"
             />
-            <span className="sr-only sm:not-sr-only">
-              {site.resume.label}
-            </span>
+            <span className="sr-only sm:not-sr-only">{site.resume.label}</span>
           </a>
         </nav>
       </Container>
