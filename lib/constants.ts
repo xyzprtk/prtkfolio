@@ -25,3 +25,15 @@ export const ANCHOR_OFFSET = 88;
 export const CONTAINER_MAX = "1200px";
 export const GRID_MAX = "1024px";
 export const READING_MAX = "68ch";
+
+/**
+ * Project imagery is off.
+ *
+ * The shipped /public/projects/*.png are v1 card art: a 1200x628 canvas with the
+ * project title baked into the pixels and a floating collage of full-colour
+ * brand logos. Baked text duplicates the heading for screen readers and search,
+ * and the collage smuggles a dozen hues into a one-accent design.
+ *
+ * Set this to true after dropping real screenshots at the same paths.
+ */
+export const SHOW_PROJECT_IMAGES = false;

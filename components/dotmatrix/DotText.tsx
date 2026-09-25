@@ -26,6 +26,12 @@ export interface DotTextProps {
   dim?: boolean;
   /** Runs the staggered left-to-right boot reveal on load. */
   boot?: boolean;
+  /**
+   * Sizing axis. `width` fills the container and derives height from the
+   * glyph aspect ratio. `height` fills a fixed-height parent and derives width,
+   * which is what keeps a row of differently-sized readouts even.
+   */
+  fit?: "width" | "height";
   className?: string;
 }
 
@@ -44,6 +50,7 @@ export function DotText({
   tone = "text",
   dim = false,
   boot = false,
+  fit = "width",
   className,
 }: DotTextProps) {
   const pitch = dot + gap;
@@ -92,7 +99,8 @@ export function DotText({
       role="presentation"
       viewBox={`0 0 ${width} ${height}`}
       className={cn(
-        "block h-auto w-full",
+        "block",
+        fit === "width" ? "h-auto w-full" : "h-full w-auto max-w-full",
         TONE_CLASS[tone],
         boot && "dot-boot",
         className,

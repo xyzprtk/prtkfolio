@@ -171,6 +171,19 @@ export const getAdjacentPosts = cache(
   },
 );
 
+/** Previous and next in the published, order-sorted project list. */
+export const getAdjacentProjects = cache(
+  (slug: string): { previous: Project | null; next: Project | null } => {
+    const projects = getAllProjects();
+    const index = projects.findIndex((project) => project.slug === slug);
+    if (index === -1) return { previous: null, next: null };
+    return {
+      previous: projects[index - 1] ?? null,
+      next: projects[index + 1] ?? null,
+    };
+  },
+);
+
 export const getAllTags = cache((): { tag: string; count: number }[] => {
   const counts = new Map<string, number>();
   for (const post of getAllPosts()) {

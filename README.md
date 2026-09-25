@@ -38,6 +38,25 @@ pnpm check        # lint + typecheck + build
 | `content/` | MDX for blog posts and project case studies. |
 | `/styleguide` | Every primitive in every state. Public but unlinked. |
 
+## Project imagery
+
+`SHOW_PROJECT_IMAGES` in `lib/constants.ts` is `false`, and `public/projects/` is
+empty.
+
+The previous assets were v1 card art: a 1200x628 canvas with the project title
+baked into the pixels and a collage of full-colour brand logos. Baked text
+duplicates the heading for screen readers and search, and the collage puts a
+dozen hues into a one-accent design. So the work cards lead with the outcome
+readout panel (real data, `components/work/SpecStrip`) instead.
+
+To re-enable imagery:
+
+1. Drop real screenshots at `public/projects/<slug>.png`, 16:10.
+2. Set `SHOW_PROJECT_IMAGES = true`.
+
+The `image` field stays required in the frontmatter schema, so content is ready
+the moment the swap happens.
+
 ## Design rules the code follows
 
 1. One accent hue (`--amber`). Nothing else is colored except the functional
