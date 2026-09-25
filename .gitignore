@@ -43,3 +43,6 @@ next-env.d.ts
 # local planning + audit artifacts
 /docs/
 /audit/
+
+# agent planning artifacts
+/agents/

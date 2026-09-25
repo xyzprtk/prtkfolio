@@ -12,33 +12,43 @@
 
 :root {
   /* Surfaces -----------------------------------------------------------------
-     Never pure black. Depth comes from four steps of near-black, not shadows. */
-  --bg: #08080a;
-  --surface: #0e0e11;
-  --surface-2: #141419;
+     Sampled from the source video: the page background is #111013, and an
+     expanded accordion card is #212121. Never pure black. */
+  --bg: #111013;
+  --surface: #212121;
+  --surface-2: #1a1a1a;
 
   /* Text ---------------------------------------------------------------------
-     --text     ~17:1 on --bg
-     --text-2   ~8.5:1 on --bg  (AAA for body)
-     --text-3   ~5.8:1 on --bg  (AA; never below 13px) */
-  --text: #f2f2f5;
-  --text-2: #a8a8b3;
-  --text-3: #8a8a94;
+     --text     ~16:1 on --bg
+     --text-2   ~5.7:1 on --bg  (AA for body; this is the default prose colour)
+     --text-3   ~4.7:1 on --bg  (AA; never below 13px) */
+  --text: #ededf0;
+  --text-2: #8c8c93;
+  --text-3: #7e7e86;
 
   /* Lines -------------------------------------------------------------------- */
-  --line: rgba(242, 242, 245, 0.1);
-  --line-strong: rgba(242, 242, 245, 0.18);
+  --line: rgba(237, 237, 240, 0.1);
+  --line-strong: rgba(237, 237, 240, 0.18);
 
   /* Dots ---------------------------------------------------------------------
      --dot-off is the unlit pixel in the lattice, the glyph engine, and the
      contribution heatmap. */
-  --dot-off: #1e1e24;
+  --dot-off: #1e1e1e;
 
-  /* Accent (the only hue) ----------------------------------------------------- */
-  --amber: #ffb000;
-  --amber-bright: #ffd070;
-  --amber-deep: #c77f00;
-  --amber-wash: rgba(255, 176, 0, 0.1);
+  /* Accent -------------------------------------------------------------------
+     The accent reads gold. The token keeps the name `amber` until the
+     dot-matrix system is removed, so this phase stays a pure reskin.
+     Used sparingly: the full stop after a section title, and the cursor ring. */
+  --amber: #c8a961;
+  --amber-bright: #e0c489;
+  --amber-deep: #8a7442;
+  --amber-wash: rgba(200, 169, 97, 0.1);
+
+  /* Data semantics -----------------------------------------------------------
+     GitHub's own green, for the contribution ramp and the repo status labels.
+     This is a data colour, not a second brand hue: nothing decorative is green. */
+  --green: #6fa97c;
+  --green-dim: #3b5f45;
 
   /* Functional only. Never decorative. --------------------------------------- */
   --danger: #ff6b6b;
@@ -68,38 +78,44 @@
   --color-amber-bright: var(--amber-bright);
   --color-amber-deep: var(--amber-deep);
   --color-amber-wash: var(--amber-wash);
+  --color-green: var(--green);
+  --color-green-dim: var(--green-dim);
   --color-danger: var(--danger);
 
-  /* One family. font-sans intentionally resolves to Geist Mono so an
-     accidental `font-sans` still lands on brand. */
+  /* Two families, one voice. Sans is the default everywhere, mono is reserved
+     for code. `font-sans` deliberately resolves to Geist Sans so an accidental
+     `font-sans` still lands on brand. */
+  --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-  --font-sans: var(--font-geist-mono);
 
-  /* Type scale */
-  --text-display: clamp(2.25rem, 6vw, 3.75rem);
-  --text-display--line-height: 1.05;
+  /* Type scale ----------------------------------------------------------------
+     Looser than the previous system. The source video pairs muted body copy
+     with a line-height near 1.8 and reserves bright text for names and links. */
+  --text-display: clamp(1.75rem, 4vw, 2.125rem);
+  --text-display--line-height: 1.15;
   --text-display--letter-spacing: -0.02em;
-  --text-h2: clamp(1.375rem, 2.5vw, 1.75rem);
+  --text-h2: clamp(1.5rem, 3vw, 1.875rem);
   --text-h2--line-height: 1.2;
-  --text-h2--letter-spacing: -0.01em;
-  --text-h3: 1.125rem;
+  --text-h2--letter-spacing: -0.015em;
+  --text-h3: 1.25rem;
   --text-h3--line-height: 1.35;
-  --text-body: 1rem;
-  --text-body--line-height: 1.7;
-  --text-prose: 1.03125rem;
-  --text-prose--line-height: 1.75;
-  --text-sm: 0.875rem;
-  --text-sm--line-height: 1.55;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.8;
+  --text-prose: 1.0625rem;
+  --text-prose--line-height: 1.8;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.6;
   --text-meta: 0.8125rem;
   --text-meta--line-height: 1.5;
-  --text-meta--letter-spacing: 0.02em;
-  --text-micro: 0.6875rem;
-  --text-micro--line-height: 1.4;
-  --text-micro--letter-spacing: 0.08em;
+  --text-micro: 0.75rem;
+  --text-micro--line-height: 1.45;
+  --text-micro--letter-spacing: 0.01em;
 
-  /* One radius scale, sharp. Hardware, not SaaS.
-     rounded-panel -> 2px. Nothing else is allowed. */
-  --radius-panel: 2px;
+  /* Radius scale. Cards are noticeably rounded in the source; pills are fully
+     round. rounded-card -> 14px, rounded-panel -> 6px, rounded-pill -> 999px. */
+  --radius-card: 14px;
+  --radius-panel: 6px;
+  --radius-pill: 999px;
 
   /* max-w-frame -> var(--frame-max). The outer device width. */
   --container-frame: var(--frame-max);
@@ -122,21 +138,35 @@
     background-color: var(--bg);
     color: var(--text);
     font-family:
-      var(--font-geist-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
+      var(--font-geist-sans),
+      ui-sans-serif,
+      system-ui,
+      -apple-system,
+      sans-serif;
     font-size: var(--text-body);
-    line-height: 1.7;
+    line-height: 1.8;
     font-variant-numeric: tabular-nums;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
 
-  /* Headings never use weight as the only hierarchy cue. */
+  /* Headings carry hierarchy through size and weight, but never weight alone.
+     Sentence case, and section titles are closed by a gold full stop. */
   h1,
   h2,
   h3,
   h4 {
     color: var(--text);
+    font-weight: 600;
     text-wrap: pretty;
+  }
+
+  code,
+  kbd,
+  pre,
+  samp {
+    font-family:
+      var(--font-geist-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
   }
 
   /* One focus treatment for the whole site. Never `outline: none`. */
@@ -199,23 +229,23 @@
   }
 
   /* GitHub contribution heatmap.
-     Unlit cells are the same dot colour as the glyph lattice, so the panel
-     reads as one more piece of hardware. Lit cells use the amber ramp, which is
-     the only hue on the site. */
+     Unlit cells sit just above the page background, and the lit ramp is
+     GitHub's own green at four steps. The accent stays gold: this is a data
+     colour, and nothing decorative on the page is green. */
   .contrib-cell {
     background-color: var(--dot-off);
   }
   .contrib-cell[data-level="1"] {
-    background-color: color-mix(in oklab, var(--amber) 26%, var(--dot-off));
+    background-color: color-mix(in oklab, var(--green) 26%, var(--bg));
   }
   .contrib-cell[data-level="2"] {
-    background-color: color-mix(in oklab, var(--amber) 48%, var(--dot-off));
+    background-color: color-mix(in oklab, var(--green) 48%, var(--bg));
   }
   .contrib-cell[data-level="3"] {
-    background-color: color-mix(in oklab, var(--amber) 72%, var(--dot-off));
+    background-color: color-mix(in oklab, var(--green) 72%, var(--bg));
   }
   .contrib-cell[data-level="4"] {
-    background-color: var(--amber);
+    background-color: var(--green);
   }
 
   /* A dotted horizontal rule. Cheaper and crisper than a repeating SVG. */

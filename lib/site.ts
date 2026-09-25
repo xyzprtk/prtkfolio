@@ -42,9 +42,9 @@ export const site = {
   },
 
   nav: [
-    { name: "Home", href: "/" },
-    { name: "Work", href: "/work" },
-    { name: "Blog", href: "/blog" },
+    { name: "home", href: "/", key: "h" },
+    { name: "work", href: "/work", key: "w" },
+    { name: "blog", href: "/blog", key: "b" },
   ],
 } as const;
 
