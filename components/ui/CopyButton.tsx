@@ -44,8 +44,13 @@ async function writeToClipboard(text: string): Promise<boolean> {
 }
 
 export interface CopyButtonProps {
-  /** Resolved at click time so the payload can come from a ref. */
-  getText: () => string;
+  /** The literal text to copy. Use this from Server Components. */
+  text?: string;
+  /**
+   * Resolved at click time. Only valid from a Client Component parent, because
+   * functions cannot cross the server/client boundary.
+   */
+  getText?: () => string;
   /** Accessible label. Changes to a confirmation while copied. */
   label?: string;
   copiedLabel?: string;
@@ -58,6 +63,7 @@ export interface CopyButtonProps {
  * dead component.
  */
 export function CopyButton({
+  text,
   getText,
   label = "Copy",
   copiedLabel = "Copied",
@@ -73,12 +79,14 @@ export function CopyButton({
   }, []);
 
   const copy = useCallback(async () => {
-    const ok = await writeToClipboard(getText());
+    const payload = getText ? getText() : (text ?? "");
+    if (!payload) return;
+    const ok = await writeToClipboard(payload);
     if (!ok) return;
     setCopied(true);
     if (timer.current) clearTimeout(timer.current);
     timer.current = setTimeout(() => setCopied(false), 1600);
-  }, [getText]);
+  }, [getText, text]);
 
   return (
     <button

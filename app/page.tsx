@@ -1,52 +1,88 @@
 import Link from "next/link";
-import { Container } from "@/components/layout/Container";
-import { site } from "@/lib/site";
+import { IconArrowRight } from "@tabler/icons-react";
 
-/**
- * Temporary home surface.
- *
- * A real, minimal identity block built from the token system so the design
- * language can be reviewed before the full home is assembled. Replaced by the
- * composed home sections once the dot-matrix primitives exist.
- */
+import { Container } from "@/components/layout/Container";
+import { DotDivider } from "@/components/dotmatrix";
+import { Reveal } from "@/components/Reveal";
+import { HomeSection } from "@/components/home/HomeSection";
+import { HeroPanel } from "@/components/home/HeroPanel";
+import { Identity } from "@/components/home/Identity";
+import { About } from "@/components/home/About";
+import { SelectedWork } from "@/components/home/SelectedWork";
+import { Experience } from "@/components/home/Experience";
+import { GithubPanel } from "@/components/home/GithubPanel";
+import { TechStack } from "@/components/home/TechStack";
+import { ChatCta } from "@/components/home/ChatCta";
+import { ContactLinks } from "@/components/home/ContactLinks";
+
+/** Right-aligned "see all" link used by the section headers. */
+function SeeAll({ href, children }: { href: string; children: string }) {
+  return (
+    <Link
+      href={href}
+      className="text-meta text-ink-2 hover:text-amber inline-flex items-center gap-1.5 transition-colors"
+    >
+      {children}
+      <IconArrowRight size={14} stroke={1.5} aria-hidden="true" />
+    </Link>
+  );
+}
+
 export default function HomePage() {
   return (
-    <Container className="py-16 md:py-24">
-      <section aria-labelledby="intro">
-        <p className="text-micro text-amber uppercase">{site.tagline}</p>
+    <Container className="py-10 md:py-14">
+      <HeroPanel />
 
-        <h1 id="intro" className="text-display text-ink mt-6 font-semibold">
-          {site.name}
-        </h1>
+      <div className="mt-10 md:mt-12">
+        <Identity />
+      </div>
 
-        <p className="text-meta text-ink-2 mt-5">
-          {site.age} / {site.role}
-        </p>
+      <DotDivider className="mt-12" />
 
-        <p className="text-meta text-ink-3 mt-2">{site.proofLine}</p>
+      <div className="flex flex-col gap-16 pt-16 md:gap-24 md:pt-24">
+        <Reveal>
+          <HomeSection id="about" title="About">
+            <About />
+          </HomeSection>
+        </Reveal>
 
-        <p className="text-ink-2 mt-8 max-w-[62ch]">
-          I do data science end to end: exploratory analysis, feature
-          engineering, model development, validation, and deployment. My work
-          centers on credit risk modeling, predictive analytics, and machine
-          learning pipelines.
-        </p>
-
-        <div className="mt-8 flex flex-wrap items-center gap-4 text-sm">
-          <Link
-            href="/work"
-            className="rounded-panel border-amber text-amber hover:bg-amber-wash border px-4 py-2 transition-colors"
+        <Reveal>
+          <HomeSection
+            id="work"
+            title="Selected work"
+            action={<SeeAll href="/work">All work</SeeAll>}
           >
-            See the work
-          </Link>
-          <Link
-            href="/blog"
-            className="text-ink-2 decoration-line-strong hover:text-amber underline underline-offset-4 transition-colors"
-          >
-            Read the writing
-          </Link>
-        </div>
-      </section>
+            <SelectedWork />
+          </HomeSection>
+        </Reveal>
+
+        <Reveal>
+          <HomeSection id="experience" title="Experience">
+            <Experience />
+          </HomeSection>
+        </Reveal>
+
+        <Reveal stagger>
+          <HomeSection id="activity" title="Activity">
+            <GithubPanel />
+          </HomeSection>
+        </Reveal>
+
+        <Reveal>
+          <HomeSection id="stack" title="Stack">
+            <TechStack />
+          </HomeSection>
+        </Reveal>
+
+        <Reveal>
+          <HomeSection id="contact" title="Elsewhere">
+            <div className="flex flex-col gap-12">
+              <ChatCta />
+              <ContactLinks />
+            </div>
+          </HomeSection>
+        </Reveal>
+      </div>
     </Container>
   );
 }

@@ -186,6 +186,26 @@
     );
   }
 
+  /* GitHub contribution heatmap.
+     Unlit cells are the same dot colour as the glyph lattice, so the panel
+     reads as one more piece of hardware. Lit cells use the amber ramp, which is
+     the only hue on the site. */
+  .contrib-cell {
+    background-color: var(--dot-off);
+  }
+  .contrib-cell[data-level="1"] {
+    background-color: color-mix(in oklab, var(--amber) 26%, var(--dot-off));
+  }
+  .contrib-cell[data-level="2"] {
+    background-color: color-mix(in oklab, var(--amber) 48%, var(--dot-off));
+  }
+  .contrib-cell[data-level="3"] {
+    background-color: color-mix(in oklab, var(--amber) 72%, var(--dot-off));
+  }
+  .contrib-cell[data-level="4"] {
+    background-color: var(--amber);
+  }
+
   /* A dotted horizontal rule. Cheaper and crisper than a repeating SVG. */
   .dot-rule {
     height: 2px;
@@ -266,6 +286,18 @@
       mix-blend-mode: screen;
       animation: dot-scan 8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
     }
+
+    /* Paused when the panel has scrolled out of view or the tab is hidden. */
+    .dot-scan[data-paused="true"]::after {
+      animation-play-state: paused;
+    }
+
+    /* Cells only light up once the panel has entered the viewport, so the
+       stagger is seen rather than having already finished off-screen. */
+    .reveal-active .contrib-cell {
+      animation: contrib-in 420ms ease-out backwards;
+      animation-delay: calc(var(--i) * 3ms);
+    }
   }
 
   /* Anchor link appended to prose headings. Hidden until the heading is
@@ -317,6 +349,17 @@
   55%,
   100% {
     transform: translateX(420%);
+  }
+}
+
+@keyframes contrib-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
   }
 }
 
