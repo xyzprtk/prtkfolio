@@ -116,7 +116,6 @@
     font-variant-numeric: tabular-nums;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
-    overflow-x: hidden;
   }
 
   /* Headings never use weight as the only hierarchy cue. */
@@ -143,6 +142,10 @@
   /* Anchors land below the sticky nav. */
   [id] {
     scroll-margin-top: 88px;
+  }
+
+  main {
+    min-width: 0;
   }
 
   ::-webkit-scrollbar {
@@ -181,6 +184,84 @@
       transparent 35%,
       var(--bg) 100%
     );
+  }
+
+  /* A dotted horizontal rule. Cheaper and crisper than a repeating SVG. */
+  .dot-rule {
+    height: 2px;
+    background-image: radial-gradient(
+      circle,
+      var(--line-strong) 1px,
+      transparent 1.1px
+    );
+    background-size: 7px 2px;
+    background-repeat: repeat-x;
+    background-position: left center;
+  }
+
+  /* A dot-matrix link underline that grows from the left on hover. */
+  .dot-link {
+    position: relative;
+  }
+  .dot-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 2px;
+    background-image: radial-gradient(circle, currentColor 1px, transparent 1.1px);
+    background-size: 5px 2px;
+    background-repeat: repeat-x;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 150ms ease-out;
+  }
+  .dot-link:hover::after,
+  .dot-link:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  /* The blinking block cursor. One per screen, maximum. */
+  .dot-cursor {
+    display: inline-block;
+    width: 0.6em;
+    height: 1em;
+    background: var(--amber);
+    vertical-align: text-bottom;
+  }
+
+  /*
+    Lit-dot boot reveal.
+    The default state is fully visible, so reduced-motion users and anyone with
+    CSS animations disabled see the final panel immediately. The animation only
+    exists inside the no-preference query.
+  */
+  @media (prefers-reduced-motion: no-preference) {
+    .dot-boot .dot-px {
+      opacity: 0;
+      animation: dot-boot 380ms ease-out forwards;
+      animation-delay: calc(var(--i) * 4ms);
+    }
+
+    .dot-cursor {
+      animation: dot-blink 1.05s steps(1, end) infinite;
+    }
+
+    .dot-scan::after {
+      content: "";
+      position: absolute;
+      inset-block: 0;
+      width: 30%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 176, 0, 0.14),
+        transparent
+      );
+      mix-blend-mode: screen;
+      animation: dot-scan 8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
   }
 
   /* Article typography. Maps the pattern's variables onto our tokens so prose
@@ -228,6 +309,42 @@
   .prose-dot :where(code)::before,
   .prose-dot :where(code)::after {
     content: none;
+  }
+}
+
+@keyframes dot-boot {
+  from {
+    opacity: 0;
+    fill: var(--amber-bright);
+  }
+  45% {
+    opacity: 1;
+    fill: var(--amber-bright);
+  }
+  to {
+    opacity: 1;
+    fill: currentColor;
+  }
+}
+
+@keyframes dot-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes dot-scan {
+  0% {
+    transform: translateX(-120%);
+  }
+  55%,
+  100% {
+    transform: translateX(420%);
   }
 }
 
