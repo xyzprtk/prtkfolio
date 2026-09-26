@@ -25,7 +25,7 @@ const LEVEL_LABEL = [
  * card scrolls horizontally instead.
  *
  * The card is `bg-surface-inset`, a well darker than the page, so the unlit
- * cells at #1e1e1e stay visible and the grid reads as a lattice.
+ * cells (the `--dot-off` token) stay visible and the grid reads as a lattice.
  *
  * The grid is decorative for assistive tech: the same information is exposed as
  * a real sentence, and the panel links to the profile.
