@@ -96,7 +96,10 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         </Link>
       </div>
 
-      <div className="mt-8 lg:grid lg:grid-cols-[minmax(0,1fr)_200px] lg:justify-center lg:gap-14">
+      {/* The prose column is sized to the prose measure rather than taking
+          `1fr`. At `1fr` it swallowed the leftover width and parked it as a
+          ~240px gap between the text and the contents rail. */}
+      <div className="mt-8 lg:grid lg:grid-cols-[minmax(0,68ch)_200px] lg:justify-center lg:gap-14">
         <article className="min-w-0">
           <header className="flex max-w-[80ch] flex-col gap-5">
             <div className="text-meta text-ink-3 flex flex-wrap items-center gap-4">
