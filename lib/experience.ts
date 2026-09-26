@@ -41,6 +41,7 @@ export const experience: ExperienceItem[] = [
     companyUrl: "https://www.dnb.com/",
     role: "Data Science Apprentice, Risk Analysis and Modeling",
     period: "June 2025 to June 2026",
+    location: "Chennai, hybrid",
     logo: "/dnb.svg",
     bullets: [
       "Led feature engineering for a delinquency score model. The XGBoost output went into a 101 to 670 score band split across five risk classes, lifting AUC by 4 points and KS by 7.",
