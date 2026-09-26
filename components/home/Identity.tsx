@@ -46,8 +46,11 @@ const SOCIALS = [
 ];
 
 /**
- * The identity block: the real photo, the role, the location, and the contact
- * affordances. The name is not repeated here because the hero panel is the h1.
+ * The identity block, and the top of the page.
+ *
+ * This owns the page's `h1`. It used to sit below a decorative LED panel that
+ * carried the name as a bitmap; that panel was removed because it cost roughly
+ * 250px of vertical space to repeat what the heading already says.
  */
 export function Identity() {
   return (
@@ -67,10 +70,16 @@ export function Identity() {
 
       <div className="flex min-w-0 flex-1 flex-col gap-4">
         <div>
-          <p className="text-ink">
-            {site.age} / {site.role}
-          </p>
-          <p className="text-meta text-ink-3 mt-1 flex items-center gap-1.5">
+          <h1 className="text-display text-ink font-semibold">
+            {site.name}{" "}
+            <span className="text-ink-3 text-body font-normal">
+              {site.age} y/o
+            </span>
+          </h1>
+
+          <p className="text-meta text-ink-2 mt-2 flex flex-wrap items-center gap-x-2 gap-y-1">
+            <span>{site.githubHandle}</span>
+            <span aria-hidden="true">·</span>
             <IconMapPin size={14} stroke={1.5} aria-hidden="true" />
             <a
               href={site.locationUrl}
@@ -83,7 +92,10 @@ export function Identity() {
           </p>
         </div>
 
-        <p className="text-meta text-ink-3">{site.proofLine}</p>
+        <div className="text-meta text-ink-3 flex flex-col gap-1">
+          <p className="text-micro uppercase">{site.tagline}</p>
+          <p>{site.proofLine}</p>
+        </div>
 
         <ul className="flex flex-wrap gap-x-5 gap-y-3">
           {SOCIALS.map(({ href, label, meta, Icon, external }) => (

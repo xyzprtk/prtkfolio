@@ -5,7 +5,6 @@ import { Container } from "@/components/layout/Container";
 import { DotDivider } from "@/components/dotmatrix";
 import { Reveal } from "@/components/Reveal";
 import { HomeSection } from "@/components/home/HomeSection";
-import { HeroPanel } from "@/components/home/HeroPanel";
 import { Identity } from "@/components/home/Identity";
 import { About } from "@/components/home/About";
 import { SelectedWork } from "@/components/home/SelectedWork";
@@ -30,21 +29,21 @@ function SeeAll({ href, children }: { href: string; children: string }) {
 
 export default function HomePage() {
   return (
-    <Container className="py-10 md:py-14">
-      <HeroPanel />
+    <Container className="py-8 md:py-10">
+      <Identity />
 
-      <div className="mt-10 md:mt-12">
-        <Identity />
-      </div>
+      <DotDivider className="mt-8" />
 
-      <DotDivider className="mt-12" />
-
-      <div className="flex flex-col gap-16 pt-16 md:gap-24 md:pt-24">
-        <Reveal>
-          <HomeSection id="about" title="About">
-            <About />
-          </HomeSection>
-        </Reveal>
+      <div className="flex flex-col gap-12 pt-10 md:gap-16 md:pt-12">
+        {/*
+          The first section is deliberately not wrapped in `Reveal`. It sits
+          inside the initial viewport, so fading it in from `opacity: 0` made
+          the About paragraph the LCP element and pushed paint out by ~900ms.
+          Below-the-fold sections keep the reveal, where it costs nothing.
+        */}
+        <HomeSection id="about" title="About">
+          <About />
+        </HomeSection>
 
         <Reveal>
           <HomeSection

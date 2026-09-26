@@ -17,14 +17,26 @@
   --bg: #111013;
   --surface: #212121;
   --surface-2: #1a1a1a;
+  /* A recessed well, darker than the page. The contribution grid needs this:
+     at #1e1e1e the unlit cells were invisible against a #212121 card, so the
+     grid read as scattered dots instead of a lattice. */
+  --surface-inset: #0c0b0e;
 
   /* Text ---------------------------------------------------------------------
-     --text     ~16:1 on --bg
-     --text-2   ~5.7:1 on --bg  (AA for body; this is the default prose colour)
-     --text-3   ~4.7:1 on --bg  (AA; never below 13px) */
+     Three tiers, every one of them AA or better on the LIGHTEST surface a tier
+     is allowed to sit on, which is the #212121 card. Tiers are set against the
+     card, not the page: a value that only passes on --bg becomes a landmine the
+     moment someone puts it in a card.
+
+       --text    16.2:1 on --bg   13.8:1 on card   AAA
+       --text-2   7.4:1 on --bg    6.2:1 on card   AAA
+       --text-3   5.6:1 on --bg    4.7:1 on card   AA
+
+     The source video's tertiary grey (#5F5F66) measured 3.0:1 on its own
+     background, so it and the body grey were both lifted to clear AA. */
   --text: #ededf0;
-  --text-2: #8c8c93;
-  --text-3: #7e7e86;
+  --text-2: #a0a0a8;
+  --text-3: #8b8b93;
 
   /* Lines -------------------------------------------------------------------- */
   --line: rgba(237, 237, 240, 0.1);
@@ -68,6 +80,7 @@
   --color-bg: var(--bg);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
+  --color-surface-inset: var(--surface-inset);
   --color-ink: var(--text);
   --color-ink-2: var(--text-2);
   --color-ink-3: var(--text-3);

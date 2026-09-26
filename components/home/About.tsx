@@ -1,9 +1,15 @@
 import Link from "next/link";
 
-/** The about copy, with method keywords emphasised for fast scanning. */
+/**
+ * The about copy, with method keywords emphasised for fast scanning.
+ *
+ * A 68ch measure left 410px of dead space on the right of a 1136px column, so
+ * at `lg` the copy flows into two columns instead. Each column lands near 60ch,
+ * which keeps the measure readable while filling the width.
+ */
 export function About() {
   return (
-    <div className="text-ink-2 flex max-w-[68ch] flex-col gap-5">
+    <div className="text-ink-2 max-w-[68ch] lg:max-w-none lg:columns-2 lg:gap-12 [&>p]:mb-5 [&>p:last-child]:mb-0">
       <p>
         I do data science end to end:{" "}
         <strong className="text-ink">exploratory analysis</strong>,{" "}

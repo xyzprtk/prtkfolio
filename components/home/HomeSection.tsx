@@ -34,7 +34,7 @@ export function HomeSection({
         </h2>
         {action}
       </div>
-      <div className="mt-8">{children}</div>
+      <div className="mt-6">{children}</div>
     </section>
   );
 }
