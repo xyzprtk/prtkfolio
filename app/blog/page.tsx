@@ -23,7 +23,8 @@ export default function BlogPage() {
           Writing
         </h1>
         <p className="text-ink-2 max-w-[62ch]">
-          Notes on data, systems, and the tools I run.
+          Things I&apos;ve figured out, and a few things I&apos;m still working
+          through. Mostly machine learning, sometimes Linux.
         </p>
       </header>
 

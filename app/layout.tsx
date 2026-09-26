@@ -29,24 +29,24 @@ const geistMono = Geist_Mono({
 });
 
 const description =
-  "Data scientist working end to end: credit risk modeling, predictive analytics, and machine learning pipelines. Projects, case studies, and technical writing.";
+  "Machine learning in production: recommendation systems at H&M Group, credit risk scorecards at Dun and Bradstreet, and notes on retrieval and MLOps.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} - Data Scientist | Engineer`,
+    default: `${site.name} - Machine Learning Consultant`,
     template: `%s | ${site.name}`,
   },
   description,
   keywords: [
-    "Data Scientist",
     "Machine Learning",
+    "Recommendation Systems",
+    "Retrieval and Ranking",
+    "MLOps",
     "Credit Risk",
-    "Predictive Analytics",
     "Python",
     "XGBoost",
     "SQL",
-    "Data Engineering",
     "Portfolio",
     "Technical Blog",
   ],
@@ -66,12 +66,12 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: site.url,
     siteName: site.name,
-    title: `${site.name} - Data Scientist | Engineer`,
+    title: `${site.name} - Machine Learning Consultant`,
     description,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} - Data Scientist | Engineer`,
+    title: `${site.name} - Machine Learning Consultant`,
     description,
     creator: "@xyzprtk",
   },
@@ -98,23 +98,23 @@ const personJsonLd = {
   "@type": "Person",
   name: site.name,
   url: site.url,
-  jobTitle: "Data Scientist | Engineer",
+  jobTitle: "Machine Learning Consultant",
   description,
   address: {
     "@type": "PostalAddress",
-    addressLocality: "Hyderabad",
+    addressLocality: "Bangalore",
     addressCountry: "IN",
   },
   sameAs: [site.socials.github, site.socials.linkedin, site.socials.x],
   knowsAbout: [
-    "Credit Risk Modeling",
     "Machine Learning",
-    "Predictive Analytics",
+    "Recommendation Systems",
+    "Retrieval and Ranking",
+    "MLOps",
+    "Credit Risk Modeling",
     "Python",
     "XGBoost",
     "SQL",
-    "Data Engineering",
-    "Retrieval Augmented Generation",
   ],
 };
 

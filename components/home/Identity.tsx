@@ -72,12 +72,12 @@ export function Identity() {
         <div>
           <h1 className="text-display text-ink font-semibold">
             {site.name}{" "}
-            <span className="text-ink-3 text-body font-normal">
-              {site.age} y/o
-            </span>
+            <span className="text-ink-3 text-body font-normal">{site.age}</span>
           </h1>
 
-          <p className="text-meta text-ink-2 mt-2 flex flex-wrap items-center gap-x-2 gap-y-1">
+          <p className="text-ink-2 mt-3 max-w-[68ch]">{site.headline}</p>
+
+          <p className="text-meta text-ink-3 mt-3 flex flex-wrap items-center gap-x-2 gap-y-1">
             <span>{site.githubHandle}</span>
             <span aria-hidden="true">·</span>
             <IconMapPin size={14} stroke={1.5} aria-hidden="true" />
@@ -90,11 +90,6 @@ export function Identity() {
               {site.location}
             </a>
           </p>
-        </div>
-
-        <div className="text-meta text-ink-3 flex flex-col gap-1">
-          <p className="text-micro uppercase">{site.tagline}</p>
-          <p>{site.proofLine}</p>
         </div>
 
         <ul className="flex flex-wrap gap-x-5 gap-y-3">

@@ -21,8 +21,8 @@ export default function WorkPage() {
       <header className="flex flex-col gap-4">
         <h1 className="text-h2 text-ink md:text-display font-semibold">Work</h1>
         <p className="text-ink-2 max-w-[62ch]">
-          Case studies from data science and engineering work, written up with
-          the numbers that came out of them rather than just the stack.
+          Write-ups of projects I&apos;ve built. The numbers are in here,
+          including the parts that didn&apos;t work.
         </p>
       </header>
 
