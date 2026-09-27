@@ -8,7 +8,7 @@ A dot-matrix rebuild of [prtx.xyz](https://prtx.xyz). Dark only, one font, one a
 - pnpm
 - Tailwind v4 with a custom token layer in `app/globals.css`
 - `motion/react` for micro-interactions
-- Geist Mono, the only typeface
+- Geist for headings, Geist Mono for everything else
 - Zod-validated MDX content layer
 - Shiki with a custom amber theme for code blocks
 

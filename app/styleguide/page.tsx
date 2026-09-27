@@ -99,18 +99,21 @@ const TYPE_SCALE = [
     className: "text-display",
     detail: "clamp(2.25rem, 6vw, 3.75rem)",
     sample: "Display",
+    heading: true,
   },
   {
     token: "text-h2",
     className: "text-h2",
     detail: "clamp(1.375rem, 2.5vw, 1.75rem)",
     sample: "Section heading",
+    heading: true,
   },
   {
     token: "text-h3",
     className: "text-h3",
     detail: "1.125rem",
     sample: "Card title",
+    heading: true,
   },
   {
     token: "text-prose",
@@ -190,7 +193,8 @@ export default function StyleguidePage() {
           is wrong everywhere.
         </p>
         <p className="text-meta text-ink-3">
-          One font: Geist Mono. One accent: amber. One radius: 2px. No shadows.
+          Two families: Geist for headings, Geist Mono for everything else. One
+          accent: amber. No shadows.
         </p>
       </header>
 
@@ -266,7 +270,7 @@ export default function StyleguidePage() {
 
       <Section
         title="Type scale"
-        note="Geist Mono at four weights. Numbers are always tabular. Headings never rely on weight alone."
+        note="Geist for headings, Geist Mono for everything else. Numbers are always tabular, and headings never rely on weight alone."
       >
         <div className="divide-line flex flex-col divide-y">
           {TYPE_SCALE.map((item) => (
@@ -278,7 +282,19 @@ export default function StyleguidePage() {
                 <p className="text-meta text-ink">{item.token}</p>
                 <p className="text-micro text-ink-3">{item.detail}</p>
               </div>
-              <p className={`${item.className} text-ink`}>{item.sample}</p>
+              {/* The heading tokens are only ever applied to real headings, so the
+                  specimen renders in the family a heading actually gets. */}
+              <p
+                className={[
+                  item.className,
+                  "text-ink",
+                  item.heading ? "font-sans" : "",
+                ]
+                  .filter(Boolean)
+                  .join(" ")}
+              >
+                {item.sample}
+              </p>
             </div>
           ))}
         </div>

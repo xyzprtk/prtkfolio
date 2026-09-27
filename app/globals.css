@@ -95,34 +95,44 @@
   --color-green-dim: var(--green-dim);
   --color-danger: var(--danger);
 
-  /* Two families, one voice. Sans is the default everywhere, mono is reserved
-     for code. `font-sans` deliberately resolves to Geist Sans so an accidental
-     `font-sans` still lands on brand.
-
-     PREVIEW: temporarily pointed at Geist Mono so the whole site can be judged
-     in mono. Revert this line and the body stack in `@layer base`. */
-  --font-sans: var(--font-geist-mono);
+  /* Two families, split by role rather than by default. Geist Sans is the
+     heading voice, Geist Mono is everything else: body copy, meta, nav, code.
+     The split is applied to the heading elements in `@layer base`, so
+     `font-sans` here still means what it says. */
+  --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 
   /* Type scale ----------------------------------------------------------------
      Looser than the previous system. The source video pairs muted body copy
-     with a line-height near 1.8 and reserves bright text for names and links. */
+     with a line-height near 1.8 and reserves bright text for names and links.
+
+     The scale carries size and leading only. Tracking belongs to the heading,
+     not to the size, so it lives on the heading elements in `@layer base`.
+     Keeping it off the tokens is what lets article headings get it too: the
+     typography plugin sizes its own h2 and h3, so a `--text-h2` letter-spacing
+     would never reach them.
+
+     The body sizes declare `normal` on purpose. Body-scale text nested inside a
+     heading would otherwise inherit the heading's negative value, which is how
+     the age beside the name on the home page ended up tracked at -0.064em. */
   --text-display: clamp(1.75rem, 4vw, 2.125rem);
   --text-display--line-height: 1.15;
-  --text-display--letter-spacing: -0.02em;
   --text-h2: clamp(1.5rem, 3vw, 1.875rem);
   --text-h2--line-height: 1.2;
-  --text-h2--letter-spacing: -0.015em;
   --text-h3: 1.25rem;
   --text-h3--line-height: 1.35;
   --text-body: 1.0625rem;
   --text-body--line-height: 1.8;
+  --text-body--letter-spacing: normal;
   --text-prose: 1.0625rem;
   --text-prose--line-height: 1.8;
+  --text-prose--letter-spacing: normal;
   --text-sm: 0.9375rem;
   --text-sm--line-height: 1.6;
+  --text-sm--letter-spacing: normal;
   --text-meta: 0.8125rem;
   --text-meta--line-height: 1.5;
+  --text-meta--letter-spacing: normal;
   --text-micro: 0.75rem;
   --text-micro--line-height: 1.45;
   --text-micro--letter-spacing: 0.01em;
@@ -153,7 +163,7 @@
   body {
     background-color: var(--bg);
     color: var(--text);
-    /* PREVIEW: mono site-wide. Restore the `--font-geist-sans` stack to revert. */
+    /* Everything that is not a heading is mono. */
     font-family:
       var(--font-geist-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
     font-size: var(--text-body);
@@ -163,15 +173,34 @@
     text-rendering: optimizeLegibility;
   }
 
-  /* Headings carry hierarchy through size and weight, but never weight alone.
-     Sentence case, and section titles are closed by a gold full stop. */
+  /* Headings take Geist Sans, and tracking that tightens as the type grows. No
+     utility sets a font family or a letter-spacing on a heading, so the base
+     layer is safe here.
+
+     The values step by 0.008. They were picked off a rendered sweep of 0 to
+     -0.048: zero reads slack at every size, and -0.04 and beyond crowds, with
+     the H and the ampersand in "H&M" merging at h3. */
   h1,
   h2,
   h3,
   h4 {
     color: var(--text);
+    font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
     font-weight: 600;
     text-wrap: pretty;
+  }
+
+  h1 {
+    letter-spacing: -0.032em;
+  }
+
+  h2 {
+    letter-spacing: -0.024em;
+  }
+
+  h3,
+  h4 {
+    letter-spacing: -0.016em;
   }
 
   code,
