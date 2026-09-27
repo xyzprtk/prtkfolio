@@ -57,6 +57,14 @@ export interface EducationItem {
   institutionUrl: string;
   qualification: string;
   period: string;
+  /** Where the institution sits, shown opposite its name. */
+  location: string;
+  /**
+   * The crest. White rather than the VIT blue: the blue sits at 1.63:1 against
+   * the tile and is effectively invisible. Lifting it until it reads washes the
+   * hue out anyway, so the mark ships in white.
+   */
+  logo: string;
 }
 
 /**
@@ -69,5 +77,7 @@ export const education: EducationItem[] = [
     institutionUrl: "https://vit.ac.in/",
     qualification: "B.Tech, Computer Science with Data Science",
     period: "2021 to 2025",
+    location: "Vellore, India",
+    logo: "/vit.png",
   },
 ];
