@@ -353,7 +353,10 @@
     width: 0.6em;
     height: 1em;
     background: var(--amber);
-    vertical-align: text-bottom;
+    /* An empty inline-block takes its bottom margin edge as its baseline, so
+       this ends the block where the text ends. `text-bottom` aligns to the
+       bottom of the descent instead, which hangs the block below the line. */
+    vertical-align: baseline;
   }
 
   /*
