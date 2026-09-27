@@ -2,6 +2,18 @@
  * Person tokens. Single source of truth for identity, links, and copy that
  * appears in more than one place. Replace values here, not in components.
  */
+
+/**
+ * Handles for the identity card tooltips. Declared before `site` so
+ * `githubHandle` and `handles.github` cannot drift apart.
+ */
+const handles = {
+  github: "@xyzprtk",
+  x: "@xyzprtk",
+  linkedin: "in/xyzprtk",
+  email: "prtk@prtx.xyz",
+} as const;
+
 export const site = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://prtx.xyz",
 
@@ -9,14 +21,24 @@ export const site = {
   shortName: "PRTK",
   age: "23",
   role: "Machine Learning Consultant",
-  /** One line under the name, in the form a hiring manager scans for. */
-  headline: "Consultant MLE at H&M Group, working on retrieval and ranking.",
+  /**
+   * The employer, split out so the identity card can draw the role line with the
+   * company name as its own link. `role` is the part before the company.
+   */
+  employer: {
+    role: "Consultant MLE",
+    name: "H&M Group",
+    url: "https://hmgroup.com/",
+  },
   location: "Bangalore, India",
   locationUrl:
     "https://www.google.com/maps/search/?api=1&query=Bangalore%2C%20India",
+  /** Drives the local time in the identity card. */
+  timezone: "Asia/Kolkata",
 
   email: "prtk@prtx.xyz",
-  githubHandle: "@xyzprtk",
+  githubHandle: handles.github,
+  handles,
   calUrl: "https://cal.com/xyzprtk/15min",
 
   resume: {

@@ -330,6 +330,23 @@
     transform: scaleX(1);
   }
 
+  /*
+    Same underline, drawn at rest. The employer name in the identity card is a
+    link before the visitor does anything, so waiting for hover to reveal that
+    would hide the affordance. The animation is the dots sliding instead, which
+    only exists inside the no-preference query.
+  */
+  .dot-link-solid::after {
+    transform: scaleX(1);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .dot-link-solid:hover::after,
+    .dot-link-solid:focus-visible::after {
+      animation: dot-march 600ms linear infinite;
+    }
+  }
+
   /* The blinking block cursor. One per screen, maximum. */
   .dot-cursor {
     display: inline-block;
@@ -397,6 +414,12 @@
   .prose.prose-dot :where(h2, h3, h4):hover .heading-anchor,
   .heading-anchor:focus-visible {
     opacity: 1;
+  }
+}
+
+@keyframes dot-march {
+  to {
+    background-position-x: 5px;
   }
 }
 
