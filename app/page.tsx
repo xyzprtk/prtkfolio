@@ -2,7 +2,6 @@ import Link from "next/link";
 import { IconArrowRight } from "@tabler/icons-react";
 
 import { Container } from "@/components/layout/Container";
-import { DotDivider } from "@/components/dotmatrix";
 import { Reveal } from "@/components/Reveal";
 import { HomeSection } from "@/components/home/HomeSection";
 import { Identity } from "@/components/home/Identity";
@@ -32,9 +31,11 @@ export default function HomePage() {
     <Container className="py-8 md:py-10">
       <Identity />
 
-      <DotDivider className="mt-8" />
-
-      <div className="flex flex-col gap-12 pt-10 md:gap-16 md:pt-12">
+      {/*
+        The hero is followed by whitespace rather than a divider, so the gap is
+        set to match the section-to-section rhythm below it.
+      */}
+      <div className="flex flex-col gap-12 pt-12 md:gap-16 md:pt-16">
         {/*
           The first section is deliberately not wrapped in `Reveal`. It sits
           inside the initial viewport, so fading it in from `opacity: 0` made
