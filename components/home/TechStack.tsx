@@ -96,14 +96,14 @@ export function TechStack() {
                   aria-hidden="true"
                   className={cn(
                     "relative shrink-0",
-                    item.wordmark ? "h-4 w-9" : "size-4",
+                    item.wordmark ? "h-5 w-11" : "size-5",
                   )}
                 >
                   <Image
                     src={item.src}
                     alt=""
                     fill
-                    sizes={item.wordmark ? "36px" : "16px"}
+                    sizes={item.wordmark ? "44px" : "20px"}
                     className={cn("object-contain", item.lift)}
                   />
                 </span>
