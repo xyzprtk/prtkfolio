@@ -1,6 +1,10 @@
+"use client";
+
 import Image from "next/image";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { IconMapPin } from "@tabler/icons-react";
 
+import { ChangelogPanel, ChangelogTrigger } from "@/components/home/Changelog";
 import { LocalClock } from "@/components/home/LocalClock";
 import { SocialRow } from "@/components/home/SocialRow";
 import { site } from "@/lib/site";
@@ -14,17 +18,53 @@ import { site } from "@/lib/site";
  *
  * Every row shares one left edge with the name, which is what makes the column
  * read as a single block rather than four stacked fragments.
+ *
+ * The card is a client component only because of the changelog egg: the age is
+ * a disclosure, so its state has to sit above both the `h1` and the panel. The
+ * markup itself is unchanged, and the `h1` is still server-rendered HTML.
  */
 export function Identity() {
+  const [changelogOpen, setChangelogOpen] = useState(false);
+  const cardRef = useRef<HTMLDivElement>(null);
+
+  const toggleChangelog = useCallback(() => {
+    setChangelogOpen((open) => !open);
+  }, []);
+
+  /**
+   * Escape closes the panel, the same way it closes the tooltip in `SocialRow`,
+   * and a pointer anywhere outside the card closes it too. The whole card counts
+   * as inside: the panel and the age that opens it both live in here.
+   */
+  useEffect(() => {
+    if (!changelogOpen) return;
+
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") setChangelogOpen(false);
+    }
+
+    function onPointerDown(event: PointerEvent) {
+      const card = cardRef.current;
+      if (card && !card.contains(event.target as Node)) setChangelogOpen(false);
+    }
+
+    window.addEventListener("keydown", onKeyDown);
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("pointerdown", onPointerDown);
+    };
+  }, [changelogOpen]);
+
   return (
-    <div className="border-line rounded-card border p-6 sm:p-8">
-      <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:gap-10">
-        <div className="border-line relative size-28 shrink-0 overflow-hidden rounded-full border sm:size-44">
+    <div ref={cardRef} className="relative p-6 sm:p-8">
+      <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:gap-8">
+        <div className="border-line relative size-24 shrink-0 overflow-hidden rounded-full border sm:size-28">
           <Image
             src="/profile.png"
             alt=""
             fill
-            sizes="176px"
+            sizes="112px"
             priority
             className="object-cover object-top"
           />
@@ -33,7 +73,7 @@ export function Identity() {
         <div className="flex min-w-0 flex-1 flex-col gap-3">
           <h1 className="text-display text-ink font-semibold">
             {site.name}{" "}
-            <span className="text-ink-3 text-body font-normal">{site.age}</span>
+            <ChangelogTrigger open={changelogOpen} onToggle={toggleChangelog} />
           </h1>
 
           <p className="text-ink-2">
@@ -88,6 +128,8 @@ export function Identity() {
           </div>
         </div>
       </div>
+
+      <ChangelogPanel open={changelogOpen} />
     </div>
   );
 }

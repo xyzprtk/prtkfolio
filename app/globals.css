@@ -98,9 +98,15 @@
   /* Two families, split by role rather than by default. Geist Sans is the
      heading voice, Geist Mono is everything else: body copy, meta, nav, code.
      The split is applied to the heading elements in `@layer base`, so
-     `font-sans` here still means what it says. */
+     `font-sans` here still means what it says.
+
+     The mono stack repeats the system fallbacks the base layer gives `body`, so
+     `font-mono` and the inherited body font resolve to the same stack. Anything
+     inside a heading has to opt back in with `font-mono`, and it should land on
+     exactly the same family chain as everything else. */
   --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-mono:
+    var(--font-geist-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
 
   /* Type scale ----------------------------------------------------------------
      Looser than the previous system. The source video pairs muted body copy
@@ -353,9 +359,8 @@
     width: 0.6em;
     height: 1em;
     background: var(--amber);
-    /* An empty inline-block takes its bottom margin edge as its baseline, so
-       this ends the block where the text ends. `text-bottom` aligns to the
-       bottom of the descent instead, which hangs the block below the line. */
+    /* Sits on the text baseline. `text-bottom` aligns to the bottom of the
+       descent, which hangs the block below the line it belongs to. */
     vertical-align: baseline;
   }
 
@@ -401,6 +406,42 @@
     .reveal-active .contrib-cell {
       animation: contrib-in 420ms ease-out backwards;
       animation-delay: calc(var(--i) * 3ms);
+    }
+  }
+
+  /* The changelog panel. Closing is a transition rather than a removal:
+     `allow-discrete` keeps the element rendered for the length of the fade, so
+     the exit is seen. A browser without discrete transitions simply gets no
+     exit fade and everything else is unchanged. The open state is the visible
+     state, so reduced motion and anyone with CSS animations disabled sees the
+     whole panel at once. */
+  .changelog-panel {
+    display: none;
+    transition: display 220ms allow-discrete;
+  }
+
+  .changelog-panel[data-open] {
+    display: block;
+  }
+
+  .changelog-shell {
+    transition: opacity 200ms ease-out;
+  }
+
+  .changelog-panel:not([data-open]) .changelog-shell {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .changelog-panel[data-open] [data-stream] {
+      animation: changelog-line 320ms ease-out backwards;
+      animation-delay: calc(var(--i, 0) * 45ms);
+    }
+
+    /* The delay is longer than the label swap above it, so the release tag has
+       landed before the hint arrives. */
+    .tooltip-pop {
+      animation: tooltip-pop 140ms ease-out 200ms backwards;
     }
   }
 
@@ -470,6 +511,20 @@
   to {
     opacity: 1;
     transform: scale(1);
+  }
+}
+
+@keyframes changelog-line {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+}
+
+@keyframes tooltip-pop {
+  from {
+    opacity: 0;
+    transform: translateX(-4px) scale(0.97);
   }
 }
 
