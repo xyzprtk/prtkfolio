@@ -206,7 +206,9 @@ export function ChangelogPanel({ open }: { open: boolean }) {
                 style={{ "--i": 7 } as CSSProperties}
               >
                 status: stable*
-                <Cursor className="ml-1" />
+                {/* No margin: the block is one `ch` wide, so it reads as the
+                    character cell after the asterisk. */}
+                <Cursor />
               </p>
             }
           >

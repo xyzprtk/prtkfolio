@@ -353,14 +353,19 @@
     }
   }
 
-  /* The blinking block cursor. One per screen, maximum. */
+  /*
+    The blinking block cursor. One per screen, maximum.
+
+    The block is sized to the height of the letters rather than the full `1em`
+    character cell, so it reads level with the text instead of rising 4px above
+    it. The bottom still sits on the baseline, which is what `baseline` buys an
+    empty inline-block: its bottom margin edge is its baseline.
+  */
   .dot-cursor {
     display: inline-block;
     width: 0.6em;
-    height: 1em;
+    height: 0.8em;
     background: var(--amber);
-    /* Sits on the text baseline. `text-bottom` aligns to the bottom of the
-       descent, which hangs the block below the line it belongs to. */
     vertical-align: baseline;
   }
 

@@ -26,7 +26,13 @@ export default function NotFound() {
         className="max-w-[520px]"
       />
 
-      <p className="text-micro text-ink-3 mt-8 flex items-center gap-3 uppercase">
+      {/*
+        The row aligns on the baseline rather than centring. The cursor is an
+        empty inline-block, so its baseline is its bottom edge, and centring
+        leaves it a pixel or two low: a font's ascender and descender are not
+        symmetric, so the line box centre is not the middle of the letters.
+      */}
+      <p className="text-micro text-ink-3 mt-8 flex items-baseline gap-3 uppercase">
         <span>Error 404 / no route at this address</span>
         <Cursor />
       </p>
