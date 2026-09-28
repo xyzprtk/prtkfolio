@@ -202,12 +202,17 @@ export function ChangelogPanel({ open }: { open: boolean }) {
             footer={
               <p
                 data-stream
-                className="text-ink-2"
+                className="text-ink-2 flex items-baseline gap-0.5"
                 style={{ "--i": 7 } as CSSProperties}
               >
-                status: stable*
-                {/* No margin: the block is one `ch` wide, so it reads as the
-                    character cell after the asterisk. */}
+                {/*
+                  Text and cursor are two flex items, so the gap between them
+                  is explicit rather than whatever sidebearing the asterisk
+                  happens to have. Baseline rather than centre: both are text
+                  today, so the two agree, but baseline is the rule that cannot
+                  drift when one side changes size.
+                */}
+                <span>status: stable*</span>
                 <Cursor />
               </p>
             }

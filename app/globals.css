@@ -354,19 +354,17 @@
   }
 
   /*
-    The blinking block cursor. One per screen, maximum.
+    The blinking text cursor: three trailing dots, one lit at a time. One per
+    screen, maximum.
 
-    The block is sized to the height of the letters rather than the full `1em`
-    character cell, so it reads level with the text instead of rising 4px above
-    it. The bottom still sits on the baseline, which is what `baseline` buys an
-    empty inline-block: its bottom margin edge is its baseline.
+    They are period characters rather than a drawn bar, so each one lands in a
+    character cell and on the baseline with no alignment work at all. The lit
+    dot is amber and the other two sit at low opacity, so the row reads as an
+    ellipsis in every frame. Only the opacity changes while they blink, so the
+    dots never move or resize.
   */
   .dot-cursor {
-    display: inline-block;
-    width: 0.6em;
-    height: 0.8em;
-    background: var(--amber);
-    vertical-align: baseline;
+    color: var(--amber);
   }
 
   /*
@@ -382,8 +380,19 @@
       animation-delay: calc(var(--i) * 4ms);
     }
 
-    .dot-cursor {
-      animation: dot-blink 1.05s steps(1, end) infinite;
+    /*
+      A whole cycle is subtracted from every delay, so all three dots are
+      already running on the first frame and each one keeps its natural slot:
+      the first lights at 0, the second at 350ms, the third at 700ms.
+
+      Without the shift, a dot waiting its turn sits at full opacity instead,
+      and the row opens with three lit dots that then settle. Shifting a
+      partial cycle instead reverses the chase, because a dot that is further
+      ahead in its cycle reaches its lit window sooner.
+    */
+    .dot-cursor-dot {
+      animation: dot-chase 1.05s steps(1, end) infinite;
+      animation-delay: calc(var(--i) * 350ms - 1.05s);
     }
 
     .dot-scan::after {
@@ -487,14 +496,14 @@
   }
 }
 
-@keyframes dot-blink {
+@keyframes dot-chase {
   0%,
-  49% {
+  33% {
     opacity: 1;
   }
-  50%,
+  33.4%,
   100% {
-    opacity: 0;
+    opacity: 0.35;
   }
 }
 

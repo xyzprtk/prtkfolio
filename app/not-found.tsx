@@ -27,10 +27,9 @@ export default function NotFound() {
       />
 
       {/*
-        The row aligns on the baseline rather than centring. The cursor is an
-        empty inline-block, so its baseline is its bottom edge, and centring
-        leaves it a pixel or two low: a font's ascender and descender are not
-        symmetric, so the line box centre is not the middle of the letters.
+        Baseline rather than centre. Both items are text of the same size, so
+        the two agree today, but baseline is the rule that keeps holding if the
+        cursor ever stops matching the label's size.
       */}
       <p className="text-micro text-ink-3 mt-8 flex items-baseline gap-3 uppercase">
         <span>Error 404 / no route at this address</span>
