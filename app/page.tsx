@@ -47,18 +47,18 @@ export default function HomePage() {
         </HomeSection>
 
         <Reveal>
+          <HomeSection id="experience" title="Experience">
+            <Experience />
+          </HomeSection>
+        </Reveal>
+
+        <Reveal>
           <HomeSection
             id="work"
             title="Selected work"
             action={<SeeAll href="/work">All work</SeeAll>}
           >
             <SelectedWork />
-          </HomeSection>
-        </Reveal>
-
-        <Reveal>
-          <HomeSection id="experience" title="Experience">
-            <Experience />
           </HomeSection>
         </Reveal>
 
