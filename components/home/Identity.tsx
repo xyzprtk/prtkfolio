@@ -57,7 +57,7 @@ export function Identity() {
   }, [changelogOpen]);
 
   return (
-    <div ref={cardRef} className="relative p-6 sm:p-8">
+    <div ref={cardRef} className="relative py-6 sm:py-8">
       <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:gap-8">
         <div className="border-line relative size-24 shrink-0 overflow-hidden rounded-full border sm:size-28">
           <Image

@@ -165,7 +165,7 @@ export function ChangelogPanel({ open }: { open: boolean }) {
     <div
       id={CHANGELOG_PANEL_ID}
       data-open={open ? "" : undefined}
-      className="changelog-panel mt-6 xl:absolute xl:top-1/2 xl:right-8 xl:mt-0 xl:w-[30rem] xl:-translate-y-1/2"
+      className="changelog-panel mt-6 xl:absolute xl:top-1/2 xl:right-0 xl:mt-0 xl:w-[30rem] xl:-translate-y-1/2"
     >
       <div className="changelog-shell changelog-stream text-meta">
         <div className="flex items-baseline justify-between gap-4">
