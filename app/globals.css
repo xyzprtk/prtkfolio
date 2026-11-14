@@ -553,6 +553,14 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+
+  /* `Reveal` server-renders its hidden starting style inline, because the
+     server cannot know this preference. `!important` is what beats an inline
+     style, so the content is in its final state from the first paint. */
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
 /* -----------------------------------------------------------------------------

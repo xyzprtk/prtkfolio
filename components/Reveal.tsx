@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { cn } from "@/lib/utils";
 
 export interface RevealProps {
@@ -20,8 +20,12 @@ export interface RevealProps {
 /**
  * A single scroll-reveal wrapper: fades and lifts once, then stops observing.
  *
- * Motion is opt-in. Under `prefers-reduced-motion: reduce` the element renders
- * in its final state with no animation and no observer work.
+ * Reduced motion is handled in CSS, not here. The server cannot know the
+ * visitor's preference, so it always renders the hidden starting style inline.
+ * Swapping to a plain element on the client did not help: hydration keeps the
+ * server's inline style, so the section stayed at `opacity: 0` for good. The
+ * `[data-reveal]` rule in the reduced-motion block of `globals.css` overrides
+ * that inline style instead, which also holds before any script has run.
  */
 export function Reveal({
   children,
@@ -29,19 +33,11 @@ export function Reveal({
   delay = 0,
   stagger = false,
 }: RevealProps) {
-  const reduceMotion = useReducedMotion();
   const [shown, setShown] = useState(false);
-
-  if (reduceMotion) {
-    return (
-      <div className={cn(className, stagger && "reveal-active")}>
-        {children}
-      </div>
-    );
-  }
 
   return (
     <motion.div
+      data-reveal=""
       className={cn(className, stagger && shown && "reveal-active")}
       initial={{ opacity: 0, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
