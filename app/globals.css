@@ -3,11 +3,12 @@
 
 /* =============================================================================
    prtkfolio-revamp design tokens
-   Dark only. Geist Mono only. One accent: amber LED.
+   Dark only. Geist for headings, Geist Mono for everything else. One accent,
+   gold, plus brand colour on logos and green on contribution data.
 
    This file is the single source of truth for color. No component may hardcode
-   a hex value. `lib/shiki-theme.ts` is the only other place a hex is allowed,
-   because Shiki needs a literal theme object.
+   a hex value. `lib/tokens.ts` is the only other place a hex is allowed, for
+   the consumers that cannot read CSS variables.
    ============================================================================= */
 
 :root {
@@ -50,7 +51,8 @@
   /* Accent -------------------------------------------------------------------
      The accent reads gold. The token keeps the name `amber` until the
      dot-matrix system is removed, so this phase stays a pure reskin.
-     Used sparingly: the full stop after a section title, and the cursor ring. */
+     Used sparingly: hover and focus states, bullet dots, the three dots in a
+     section heading, prose links, and the primary button. */
   --amber: #c8a961;
   --amber-bright: #e0c489;
   --amber-deep: #8a7442;
