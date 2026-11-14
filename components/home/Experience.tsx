@@ -52,7 +52,10 @@ function Entry({
           as a segment between entries rather than as a border on the tile.
         */}
         {rail ? (
-          <span aria-hidden="true" className="bg-line mt-8 mb-8 w-px flex-1" />
+          <span
+            aria-hidden="true"
+            className="bg-line mt-8 mb-8 hidden w-px flex-1 sm:block"
+          />
         ) : null}
       </div>
 
@@ -104,43 +107,53 @@ function Entry({
           </p>
         </div>
 
-        {via ? (
-          <p className="text-micro text-ink-3 mt-2 flex items-center gap-2">
-            <span className="relative size-5 shrink-0 overflow-hidden">
-              <Image
-                src={via.logo}
-                alt=""
-                fill
-                sizes="20px"
-                className="object-contain"
-              />
-            </span>
-            <span>
-              contracted through{" "}
-              <a
-                href={via.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="dot-link hover:text-amber transition-colors"
-              >
-                {via.name}
-              </a>
-            </span>
-          </p>
-        ) : null}
+        {/*
+          On phones the tile column and its gap take 60px: the 48px tile plus the
+          12px `gap-3`. The negative margin pulls this body back to the tile's
+          left edge so it runs the full width under the tile and header. From
+          `sm` the margin resets and the body sits in its column beside the tile.
+        */}
+        {via || bullets?.length ? (
+          <div className="-ml-15 sm:ml-0">
+            {via ? (
+              <p className="text-micro text-ink-3 mt-2 flex items-center gap-2">
+                <span className="relative size-5 shrink-0 overflow-hidden">
+                  <Image
+                    src={via.logo}
+                    alt=""
+                    fill
+                    sizes="20px"
+                    className="object-contain"
+                  />
+                </span>
+                <span>
+                  contracted through{" "}
+                  <a
+                    href={via.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="dot-link hover:text-amber transition-colors"
+                  >
+                    {via.name}
+                  </a>
+                </span>
+              </p>
+            ) : null}
 
-        {bullets?.length ? (
-          <ul className="text-ink-2 mt-4 flex flex-col gap-3 text-sm sm:mt-5">
-            {bullets.map((bullet) => (
-              <li key={bullet} className="grid grid-cols-[auto_1fr] gap-3">
-                <span
-                  aria-hidden="true"
-                  className="bg-amber mt-[0.6em] block size-1.5 rounded-full"
-                />
-                <span>{bullet}</span>
-              </li>
-            ))}
-          </ul>
+            {bullets?.length ? (
+              <ul className="text-ink-2 mt-4 flex flex-col gap-3 text-sm sm:mt-5">
+                {bullets.map((bullet) => (
+                  <li key={bullet} className="grid grid-cols-[auto_1fr] gap-3">
+                    <span
+                      aria-hidden="true"
+                      className="bg-amber mt-[0.6em] block size-1.5 rounded-full"
+                    />
+                    <span>{bullet}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+          </div>
         ) : null}
       </div>
     </div>
