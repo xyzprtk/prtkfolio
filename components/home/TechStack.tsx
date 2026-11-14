@@ -3,8 +3,9 @@ import Image from "next/image";
 import { cn } from "@/lib/utils";
 
 /**
- * The stack, as numbered rows: a category on the left, its tools as chips on
- * the right.
+ * The stack, as rows: a category on the left, its tools as chips on the right.
+ * No surrounding box and no dividers, so the rows sit on the page like the
+ * other sections.
  *
  * Every logo is the brand's own colour rather than a masked silhouette. The
  * monochrome-mask approach kept a strict single-accent rule, but it made sixteen
@@ -73,24 +74,19 @@ const GROUPS: {
 
 export function TechStack() {
   return (
-    <div className="border-line rounded-panel divide-line divide-y border">
-      {GROUPS.map((group, index) => (
+    <div className="flex flex-col gap-6">
+      {GROUPS.map((group) => (
         <div
           key={group.label}
-          className="grid gap-3 px-5 py-6 md:grid-cols-[220px_1fr] md:items-baseline md:gap-8"
+          className="grid gap-3 md:grid-cols-[12rem_1fr] md:items-center md:gap-5"
         >
-          <h3 className="text-ink flex items-baseline gap-3 text-sm font-semibold">
-            <span aria-hidden="true" className="text-ink-3 text-micro">
-              {String(index + 1).padStart(2, "0")}
-            </span>
-            {group.label}
-          </h3>
+          <h3 className="text-ink text-sm font-semibold">{group.label}</h3>
 
           <ul className="flex flex-wrap gap-2">
             {group.items.map((item) => (
               <li
                 key={item.name}
-                className="border-line bg-surface-2 text-ink-2 text-meta rounded-pill inline-flex items-center gap-2 border py-1.5 pr-3 pl-2"
+                className="border-line bg-surface-2 text-ink-2 text-meta rounded-panel inline-flex items-center gap-2 border py-1.5 pr-3 pl-2"
               >
                 <span
                   aria-hidden="true"

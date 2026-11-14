@@ -14,7 +14,7 @@ import { cn } from "@/lib/utils";
 export function ChatCta() {
   return (
     <div className="flex flex-col items-start gap-5">
-      <p className="text-ink max-w-[46ch]">
+      <p className="text-ink-2 max-w-[46ch]">
         Still reading? That is usually a good sign. Book a short call, or just
         send an email.
       </p>
