@@ -37,11 +37,17 @@ export function Nav() {
               key={item.href}
               href={item.href}
               aria-keyshortcuts={item.key}
-              className="rounded-panel text-ink-2 hover:text-ink px-2 py-1.5 text-sm transition-colors sm:px-3"
+              className="rounded-panel text-ink-2 hover:text-ink px-2 py-1.5 text-sm whitespace-nowrap transition-colors sm:px-3"
             >
-              <span aria-hidden="true" className="text-ink-3">
-                [{item.key}]
-              </span>{" "}
+              {/*
+                The hint is hidden below `sm`. A phone has no keyboard to press
+                it on, and with it the row is wider than a 390px screen, which
+                is what used to break every item onto two lines. The space
+                lives inside the span so it disappears with the hint.
+              */}
+              <span aria-hidden="true" className="text-ink-3 hidden sm:inline">
+                [{item.key}]{" "}
+              </span>
               {item.name}
             </Link>
           ))}
@@ -52,7 +58,7 @@ export function Nav() {
           target="_blank"
           rel="noopener noreferrer"
           title={`${site.resume.label} (${site.resume.meta})`}
-          className="text-ink-2 hover:text-ink text-sm transition-colors"
+          className="text-ink-2 hover:text-ink text-sm whitespace-nowrap transition-colors"
         >
           {site.resume.label}
           <span aria-hidden="true"> ↗</span>
