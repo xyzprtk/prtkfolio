@@ -4,10 +4,10 @@ A rebuild of [prtx.xyz](https://prtx.xyz) in an editorial style. Dark only, two
 fonts, one gold accent, and a home page built from plain sections that share one
 layout.
 
-The site started as a dot-matrix design and is being redesigned on the
-`redesign/editorial` branch. The home page is done apart from the Activity
-section; `/work`, `/blog`, the article pages and the 404 still carry the old
-look. `AGENTS.md` has the current rules and the conversion status.
+The site started as a dot-matrix design and was redesigned on the
+`redesign/editorial` branch. Every page now follows the new style; only the
+unlinked `/styleguide` still shows the old primitives. `AGENTS.md` has the
+current rules and the conversion status.
 
 ## Stack
 
@@ -70,7 +70,7 @@ Re-checked after the redesign, home page only: no horizontal scroll at 320 / 390
 | `lib/constants.ts`      | z-index scale, nav height, container widths.                             |
 | `components/home/`      | The home sections. The reference for the current style.                  |
 | `components/layout/`    | Nav, footer, container, and skip link.                                   |
-| `components/dotmatrix/` | Legacy primitives from the old look, still used by the inner pages.      |
+| `components/dotmatrix/` | Legacy primitives from the old look, now used mostly by `/styleguide`.   |
 | `content/`              | MDX for blog posts and project case studies.                             |
 | `/styleguide`           | The legacy primitives in every state. Public but unlinked.               |
 
@@ -95,8 +95,8 @@ empty.
 The previous assets were v1 card art: a 1200x628 canvas with the project title
 baked into the pixels and a collage of full-colour brand logos. Baked text
 duplicates the heading for screen readers and search. Until real screenshots
-exist, Selected work shows an icon tile and the work pages lead with the outcome
-readout (`components/work/SpecStrip`).
+exist, each project entry shows an icon tile. The entry itself no longer has an
+image slot; only the project detail page reads the flag.
 
 To re-enable imagery:
 

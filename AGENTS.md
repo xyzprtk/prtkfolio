@@ -14,9 +14,8 @@ A personal portfolio in an editorial style. Dark only, two fonts (Geist for
 headings, Geist Mono for everything else), one gold accent, no shadows.
 
 The site is mid-redesign on `redesign/editorial`, moving away from the original
-dot-matrix look. The home page is the reference for the new style. The inner
-pages have not been converted yet. See "Redesign status" below before touching
-either.
+dot-matrix look. The home page is the reference for the new style, and the inner
+pages now follow it. See "Redesign status" below for what is left.
 
 ## Commands
 
@@ -70,7 +69,9 @@ What that means in practice:
   in Geist Mono. Meta (dates, places, handles) is `text-meta text-ink-3`.
 - **One tile shape.** A small square with `border-line rounded-panel border`,
   usually on `bg-surface-2`: 48px for entry logos, 40px for icon squares.
-- **One entry shape.** Experience and Selected work share it: a tile on the
+- **One entry shape.** Experience, the project entries
+  (`components/work/ProjectEntry.tsx`, used on the home page and `/work`) and
+  the post entries (`components/blog/BlogCard.tsx`) share it: a tile on the
   left, then a header grid (`sm:grid-cols-[auto_1fr_12rem]`) with the title and
   subtitle on the left and short values in the fixed right column, then the
   body. Reuse it for any list of things with a name, a subtitle and a body.
@@ -125,22 +126,25 @@ What that means in practice:
 
 ## Redesign status
 
-Converted to the new style: the nav, the profile card, About, Experience,
-Selected work, Stack, Elsewhere.
+Converted to the new style: the nav, every home section, `/work`,
+`/work/[slug]`, `/blog`, `/blog/[slug]`, the article components in
+`components/mdx/`, and the 404.
 
 Not converted yet:
 
-- **Activity** on the home page still sits in a bordered box.
-- **`/work`, `/work/[slug]`, `/blog`, `/blog/[slug]` and the 404** still use the
-  old look: `StatusLine`, `DotDivider`, `SpecStrip` and the `DotText` glyphs.
-- **`/styleguide`** documents the legacy primitives, not the new sections.
+- **`/styleguide`** still documents the legacy primitives, not the new
+  sections. It is the only remaining consumer of `DotText`, `DotHeading`,
+  `LedPanel`, `BracketFrame`, `DotProgress`, `StatusLine`, `DotDivider` and
+  `components/ui/Tag.tsx`.
+- **The generated social images** (`lib/og.tsx`) have not been reviewed against
+  the new style.
 
 What is left of `components/dotmatrix/` in converted code is deliberate and
 stays: the page lattice (`DotLattice`), the three dots in section headings
 (`LedCluster`), the dotted link underline (`.dot-link`), and the `Cursor` in the
 changelog panel. Everything else in that folder is on its way out: do not add a
-new use of `DotText`, `DotHeading`, `LedPanel`, `BracketFrame`, `DotProgress` or
-`StatusLine`. Where a legacy visual still exists it must stay `aria-hidden` and
+new use of `DotText`, `DotHeading`, `LedPanel`, `BracketFrame`, `DotProgress`,
+`DotDivider` or `StatusLine`. Where a legacy visual still exists it must stay `aria-hidden` and
 paired with the same string as real text.
 
 `docs/PLAN.md` and the first table in `docs/decisions.md` describe the original
