@@ -56,7 +56,7 @@ export function CopyButton({
       onClick={copy}
       aria-label={copied ? copiedLabel : label}
       className={cn(
-        "rounded-panel border-line text-micro text-ink-3 hover:border-line-strong hover:text-amber focus-visible:text-amber inline-flex items-center gap-1.5 border px-2 py-1 uppercase transition-colors",
+        "rounded-panel border-line text-meta text-ink-3 hover:border-line-strong hover:text-amber focus-visible:text-amber inline-flex items-center gap-1.5 border px-2 py-1 transition-colors",
         copied && "text-amber",
         className,
       )}

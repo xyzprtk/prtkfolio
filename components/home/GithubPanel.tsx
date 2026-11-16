@@ -12,23 +12,23 @@ const LEVEL_LABEL = [
 ];
 
 /**
- * GitHub activity as an LED panel.
+ * GitHub activity as a grid of dots.
  *
  * Server rendered. The live API is fetched with a daily revalidate and falls
- * back to a committed snapshot, so this panel never renders empty and never
- * breaks a build. Cells stagger in via CSS once the panel enters the viewport.
+ * back to a committed snapshot, so this grid never renders empty and never
+ * breaks a build. Cells stagger in via CSS once the grid enters the viewport.
  *
- * The grid fills its card. It was previously `w-max` with fixed 10px cells,
- * which pinned it at 686px inside a 1136px card and left roughly 450px of dead
- * space to the right. Columns are now `minmax(0, 1fr)` so the cells scale with
- * the container. A 28rem minimum width keeps them legible on phones, where the
- * card scrolls horizontally instead.
+ * The grid fills its column. It was previously `w-max` with fixed 10px cells,
+ * which pinned it at 686px and left dead space to the right. Columns are now
+ * `minmax(0, 1fr)` so the cells scale with the container. A 28rem minimum width
+ * keeps them legible on phones, where the grid scrolls horizontally instead.
  *
- * The card is `bg-surface-inset`, a well darker than the page, so the unlit
- * cells (the `--dot-off` token) stay visible and the grid reads as a lattice.
+ * The grid sits directly on the page with no box around it. The unlit cells
+ * (the `--dot-off` token) keep the empty days visible, so the grid still reads
+ * as a lattice.
  *
  * The grid is decorative for assistive tech: the same information is exposed as
- * a real sentence, and the panel links to the profile.
+ * a real sentence, and the link under the grid goes to the profile.
  */
 export async function GithubPanel() {
   const { total, days, source } = await getContributions("xyzprtk");
@@ -36,7 +36,7 @@ export async function GithubPanel() {
 
   return (
     <div className="flex flex-col gap-5">
-      <div className="border-line bg-surface-inset rounded-panel overflow-x-auto border p-5">
+      <div className="overflow-x-auto">
         <div className="grid w-full min-w-[28rem] [grid-auto-columns:minmax(0,1fr)] grid-flow-col grid-rows-7 gap-[3px] lg:gap-[5px]">
           {weeks.map((week, weekIndex) =>
             week.days.map((day, dayIndex) => {
@@ -73,7 +73,7 @@ export async function GithubPanel() {
           {total.toLocaleString("en-US")} contributions in the last year
         </p>
 
-        <div className="text-micro text-ink-3 flex items-center gap-2 uppercase">
+        <div className="text-meta text-ink-3 flex items-center gap-2">
           <span>Less</span>
           <span aria-hidden="true" className="flex items-center gap-1">
             {[0, 1, 2, 3, 4].map((level) => (
