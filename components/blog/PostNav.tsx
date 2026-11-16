@@ -17,13 +17,13 @@ export async function PostNav({ slug }: { slug: string }) {
       {previous ? (
         <Link
           href={`/blog/${previous.slug}`}
-          className="border-line bg-surface hover:border-line-strong group rounded-panel flex flex-col gap-1 border p-4 transition-colors"
+          className="group flex flex-col gap-1"
         >
-          <span className="text-micro text-ink-3 flex items-center gap-1.5 uppercase">
+          <span className="text-meta text-ink-3 flex items-center gap-1.5">
             <IconArrowLeft size={13} stroke={1.5} aria-hidden="true" />
             Newer
           </span>
-          <span className="text-ink-2 group-hover:text-amber transition-colors">
+          <span className="text-ink group-hover:text-amber transition-colors">
             {previous.title}
           </span>
         </Link>
@@ -34,13 +34,13 @@ export async function PostNav({ slug }: { slug: string }) {
       {next ? (
         <Link
           href={`/blog/${next.slug}`}
-          className="border-line bg-surface hover:border-line-strong group rounded-panel flex flex-col items-start gap-1 border p-4 text-right transition-colors sm:items-end"
+          className="group flex flex-col items-start gap-1 text-right sm:items-end"
         >
-          <span className="text-micro text-ink-3 flex items-center gap-1.5 uppercase">
+          <span className="text-meta text-ink-3 flex items-center gap-1.5">
             Older
             <IconArrowRight size={13} stroke={1.5} aria-hidden="true" />
           </span>
-          <span className="text-ink-2 group-hover:text-amber transition-colors">
+          <span className="text-ink group-hover:text-amber transition-colors">
             {next.title}
           </span>
         </Link>

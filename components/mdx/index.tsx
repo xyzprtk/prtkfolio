@@ -1,6 +1,5 @@
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/utils";
-import { DotDivider } from "@/components/dotmatrix";
 
 /* -------------------------------------------------------------------------- */
 /* Callout                                                                    */
@@ -30,7 +29,7 @@ export function Callout({
 
   return (
     <aside className="rounded-panel border-line bg-surface my-6 border p-5">
-      <p className="text-micro text-ink-3 flex items-center gap-2 uppercase">
+      <p className="text-micro text-ink-3 flex items-center gap-2">
         <span
           aria-hidden="true"
           className={cn("h-1.5 w-1.5 rounded-full", config.dot)}
@@ -63,8 +62,8 @@ export function Metric({
 }) {
   return (
     <div className="rounded-panel border-line bg-surface-2 border p-4">
-      <p className="text-h2 text-amber font-semibold">{value}</p>
-      <p className="text-micro text-ink-3 mt-1 uppercase">{label}</p>
+      <p className="text-h2 text-ink font-semibold">{value}</p>
+      <p className="text-micro text-ink-3 mt-1">{label}</p>
       {detail ? <p className="text-meta text-ink-2 mt-2">{detail}</p> : null}
     </div>
   );
@@ -170,7 +169,7 @@ function Th(props: ComponentProps<"th">) {
   return (
     <th
       {...props}
-      className="border-line-strong bg-surface-2 text-micro text-ink-3 border-b px-3 py-2 text-left uppercase"
+      className="border-line-strong bg-surface-2 text-micro text-ink-3 border-b px-3 py-2 text-left"
     />
   );
 }
@@ -189,7 +188,7 @@ function Td(props: ComponentProps<"td">) {
 /* -------------------------------------------------------------------------- */
 
 function Hr() {
-  return <DotDivider className="my-8" />;
+  return <hr className="border-line my-8 border-t" />;
 }
 
 export const mdxComponents = {

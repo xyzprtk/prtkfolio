@@ -28,7 +28,7 @@ export default function BlogPage() {
         </p>
       </header>
 
-      <div className="mt-10 flex flex-col gap-5">
+      <div className="mt-10 flex flex-col gap-12">
         {posts.length > 0 ? (
           posts.map((post) => <BlogCard key={post.slug} post={post} />)
         ) : (

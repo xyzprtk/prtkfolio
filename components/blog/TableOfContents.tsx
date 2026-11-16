@@ -88,7 +88,7 @@ export function TableOfContents({
           type="button"
           onClick={() => setOpen((value) => !value)}
           aria-expanded={open}
-          className="text-micro text-ink-2 flex w-full items-center justify-between gap-3 px-4 py-3 uppercase"
+          className="text-meta text-ink-2 flex w-full items-center justify-between gap-3 px-4 py-3"
         >
           Contents
           <IconChevronDown
@@ -105,7 +105,7 @@ export function TableOfContents({
 
   return (
     <nav aria-label="Table of contents" className={className}>
-      <p className="text-micro text-ink-3 mb-3 uppercase">Contents</p>
+      <p className="text-meta text-ink-3 mb-3">Contents</p>
       {list}
     </nav>
   );

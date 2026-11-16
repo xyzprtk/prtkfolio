@@ -625,28 +625,11 @@
   content: none;
 }
 
-/* Headings in prose get a dotted rule above. It is a structure cue, not
-     decoration: it marks where a new section starts. h3 does not get one. */
+/* Headings in prose are separated by space alone, with no rule above an h2.
+     The h2 takes the larger top margin, so a new section still reads as a break. */
 .prose.prose-dot :where(h2) {
-  position: relative;
   margin-top: 3rem;
-  padding-top: 1.5rem;
   font-weight: 600;
-}
-
-.prose.prose-dot :where(h2)::before {
-  content: "";
-  position: absolute;
-  inset-inline: 0;
-  top: 0;
-  height: 2px;
-  background-image: radial-gradient(
-    circle,
-    var(--line-strong) 1px,
-    transparent 1.1px
-  );
-  background-size: 7px 2px;
-  background-repeat: repeat-x;
 }
 
 .prose.prose-dot :where(h3) {

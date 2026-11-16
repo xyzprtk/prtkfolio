@@ -9,8 +9,6 @@ import { extractHeadings } from "@/lib/headings";
 import { mdxSerializeOptions } from "@/lib/mdx";
 import { mdxComponents } from "@/components/mdx/mdx-components";
 import { Container } from "@/components/layout/Container";
-import { DotDivider, StatusLine } from "@/components/dotmatrix";
-import { Tag } from "@/components/ui/Tag";
 import { JsonLd } from "@/components/JsonLd";
 import { ReadingProgress } from "@/components/blog/ReadingProgress";
 import { TableOfContents } from "@/components/blog/TableOfContents";
@@ -120,16 +118,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             <p className="text-ink-2 max-w-[62ch]">{post.description}</p>
 
             {post.tags.length > 0 ? (
-              <div className="flex flex-wrap gap-2">
-                {post.tags.map((tag) => (
-                  <Tag key={tag}>{tag}</Tag>
-                ))}
-              </div>
+              <p className="text-meta text-ink-3">{post.tags.join(" / ")}</p>
             ) : null}
-
-            <div className="pt-4">
-              <DotDivider />
-            </div>
           </header>
 
           {showToc ? (
@@ -140,19 +130,12 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             />
           ) : null}
 
-          <div className="prose prose-dot mt-4">
+          <div className="prose prose-dot mt-10">
             <MDXRemote
               source={post.content}
               options={mdxSerializeOptions()}
               components={mdxComponents}
             />
-          </div>
-
-          <div className="mt-12">
-            <DotDivider />
-            <div className="pt-6">
-              <StatusLine cluster>End of post / {post.readingTime}</StatusLine>
-            </div>
           </div>
         </article>
 
