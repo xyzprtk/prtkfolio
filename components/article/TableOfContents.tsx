@@ -35,16 +35,19 @@ export function TableOfContents({
 
     if (elements.length === 0) return;
 
+    // Headings cross this line on the way up and on the way down, and the active
+    // one is always the last above it. Reading the positions, rather than which
+    // heading is on screen, keeps the list right when scrolling back up through
+    // a section whose heading is still out of view.
     const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (visible[0]) setActiveId(visible[0].target.id);
+      () => {
+        const line = window.innerHeight * 0.3;
+        const passed = elements.filter(
+          (element) => element.getBoundingClientRect().top < line,
+        );
+        setActiveId(passed.at(-1)?.id ?? null);
       },
-      // Trigger just below the sticky nav, so the active item matches what the
-      // reader is actually looking at.
-      { rootMargin: "-88px 0px -70% 0px", threshold: 0 },
+      { rootMargin: "0px 0px -70% 0px", threshold: 0 },
     );
 
     elements.forEach((element) => observer.observe(element));
@@ -67,7 +70,7 @@ export function TableOfContents({
                 "text-meta block border-l py-1 pl-3 transition-colors",
                 heading.depth === 3 && "pl-6",
                 isActive
-                  ? "border-amber text-amber"
+                  ? "border-gold text-gold"
                   : "border-line text-ink-3 hover:border-line-strong hover:text-ink-2",
               )}
             >
@@ -98,7 +101,11 @@ export function TableOfContents({
             className={cn("transition-transform", open && "rotate-180")}
           />
         </button>
-        {open ? <nav className="px-2 pb-3">{list}</nav> : null}
+        {open ? (
+          <nav aria-label="Table of contents" className="px-4 pb-4">
+            {list}
+          </nav>
+        ) : null}
       </div>
     );
   }

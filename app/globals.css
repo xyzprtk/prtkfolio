@@ -18,10 +18,6 @@
   --bg: #111013;
   --surface: #212121;
   --surface-2: #1a1a1a;
-  /* A recessed well, darker than the page. The contribution grid needs this:
-     at #1e1e1e the unlit cells were invisible against a #212121 card, so the
-     grid read as scattered dots instead of a lattice. */
-  --surface-inset: #0c0b0e;
 
   /* Text ---------------------------------------------------------------------
      Three tiers, every one of them AA or better on the LIGHTEST surface a tier
@@ -44,25 +40,20 @@
   --line-strong: rgba(237, 237, 240, 0.18);
 
   /* Dots ---------------------------------------------------------------------
-     --dot-off is the unlit pixel in the lattice, the glyph engine, and the
-     contribution heatmap. */
+     --dot-off is an empty day in the contribution grid. */
   --dot-off: #1e1e1e;
 
   /* Accent -------------------------------------------------------------------
-     The accent reads gold. The token keeps the name `amber` until the
-     dot-matrix system is removed, so this phase stays a pure reskin.
      Used sparingly: hover and focus states, bullet dots, the three dots in a
      section heading, prose links, and the primary button. */
-  --amber: #c8a961;
-  --amber-bright: #e0c489;
-  --amber-deep: #8a7442;
-  --amber-wash: rgba(200, 169, 97, 0.1);
+  --gold: #c8a961;
+  --gold-bright: #e0c489;
+  --gold-wash: rgba(200, 169, 97, 0.1);
 
   /* Data semantics -----------------------------------------------------------
      GitHub's own green, for the contribution ramp and the repo status labels.
      This is a data colour, not a second brand hue: nothing decorative is green. */
   --green: #6fa97c;
-  --green-dim: #3b5f45;
 
   /* Functional only. Never decorative. --------------------------------------- */
   --danger: #ff6b6b;
@@ -78,23 +69,20 @@
 }
 
 @theme inline {
-  /* Color utilities: bg-bg, text-ink-2, border-line, text-amber, ... */
+  /* Color utilities: bg-bg, text-ink-2, border-line, text-gold, ... */
   --color-bg: var(--bg);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
-  --color-surface-inset: var(--surface-inset);
   --color-ink: var(--text);
   --color-ink-2: var(--text-2);
   --color-ink-3: var(--text-3);
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
   --color-dot-off: var(--dot-off);
-  --color-amber: var(--amber);
-  --color-amber-bright: var(--amber-bright);
-  --color-amber-deep: var(--amber-deep);
-  --color-amber-wash: var(--amber-wash);
+  --color-gold: var(--gold);
+  --color-gold-bright: var(--gold-bright);
+  --color-gold-wash: var(--gold-wash);
   --color-green: var(--green);
-  --color-green-dim: var(--green-dim);
   --color-danger: var(--danger);
 
   /* Two families, split by role rather than by default. Geist Sans is the
@@ -145,11 +133,9 @@
   --text-micro--line-height: 1.45;
   --text-micro--letter-spacing: 0.01em;
 
-  /* Radius scale. Cards are noticeably rounded in the source; pills are fully
-     round. rounded-card -> 14px, rounded-panel -> 6px, rounded-pill -> 999px. */
-  --radius-card: 14px;
+  /* One radius for every square corner: tiles, chips, buttons, code blocks.
+     Anything round uses rounded-full. */
   --radius-panel: 6px;
-  --radius-pill: 999px;
 
   /* max-w-frame -> var(--frame-max). The outer device width. */
   --container-frame: var(--frame-max);
@@ -221,13 +207,13 @@
 
   /* One focus treatment for the whole site. Never `outline: none`. */
   :focus-visible {
-    outline: 2px solid var(--amber);
+    outline: 2px solid var(--gold);
     outline-offset: 2px;
     border-radius: var(--radius-panel);
   }
 
   ::selection {
-    background: var(--amber);
+    background: var(--gold);
     color: var(--bg);
   }
 
@@ -298,20 +284,7 @@
     background-color: var(--green);
   }
 
-  /* A dotted horizontal rule. Cheaper and crisper than a repeating SVG. */
-  .dot-rule {
-    height: 2px;
-    background-image: radial-gradient(
-      circle,
-      var(--line-strong) 1px,
-      transparent 1.1px
-    );
-    background-size: 7px 2px;
-    background-repeat: repeat-x;
-    background-position: left center;
-  }
-
-  /* A dot-matrix link underline that grows from the left on hover. */
+  /* The dotted link underline, which grows from the left on hover. */
   .dot-link {
     position: relative;
   }
@@ -361,27 +334,15 @@
 
     They are period characters rather than a drawn bar, so each one lands in a
     character cell and on the baseline with no alignment work at all. The lit
-    dot is amber and the other two sit at low opacity, so the row reads as an
+    dot is gold and the other two sit at low opacity, so the row reads as an
     ellipsis in every frame. Only the opacity changes while they blink, so the
     dots never move or resize.
   */
   .dot-cursor {
-    color: var(--amber);
+    color: var(--gold);
   }
 
-  /*
-    Lit-dot boot reveal.
-    The default state is fully visible, so reduced-motion users and anyone with
-    CSS animations disabled see the final panel immediately. The animation only
-    exists inside the no-preference query.
-  */
   @media (prefers-reduced-motion: no-preference) {
-    .dot-boot .dot-px {
-      opacity: 0;
-      animation: dot-boot 380ms ease-out forwards;
-      animation-delay: calc(var(--i) * 4ms);
-    }
-
     /*
       A whole cycle is subtracted from every delay, so all three dots are
       already running on the first frame and each one keeps its natural slot:
@@ -395,26 +356,6 @@
     .dot-cursor-dot {
       animation: dot-chase 1.05s steps(1, end) infinite;
       animation-delay: calc(var(--i) * 350ms - 1.05s);
-    }
-
-    .dot-scan::after {
-      content: "";
-      position: absolute;
-      inset-block: 0;
-      width: 30%;
-      background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(255, 176, 0, 0.14),
-        transparent
-      );
-      mix-blend-mode: screen;
-      animation: dot-scan 8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-    }
-
-    /* Paused when the panel has scrolled out of view or the tab is hidden. */
-    .dot-scan[data-paused="true"]::after {
-      animation-play-state: paused;
     }
 
     /* Cells only light up once the panel has entered the viewport, so the
@@ -465,7 +406,7 @@
      hovered or the anchor itself is focused, so it stays keyboard reachable. */
   .heading-anchor {
     margin-left: 0.4em;
-    color: var(--amber);
+    color: var(--gold);
     opacity: 0;
     text-decoration: none;
     transition: opacity 150ms ease-out;
@@ -483,21 +424,6 @@
   }
 }
 
-@keyframes dot-boot {
-  from {
-    opacity: 0;
-    fill: var(--amber-bright);
-  }
-  45% {
-    opacity: 1;
-    fill: var(--amber-bright);
-  }
-  to {
-    opacity: 1;
-    fill: currentColor;
-  }
-}
-
 @keyframes dot-chase {
   0%,
   33% {
@@ -506,16 +432,6 @@
   33.4%,
   100% {
     opacity: 0.35;
-  }
-}
-
-@keyframes dot-scan {
-  0% {
-    transform: translateX(-120%);
-  }
-  55%,
-  100% {
-    transform: translateX(420%);
   }
 }
 
@@ -580,15 +496,15 @@
   --tw-prose-body: var(--text-2);
   --tw-prose-headings: var(--text);
   --tw-prose-lead: var(--text-2);
-  --tw-prose-links: var(--amber);
+  --tw-prose-links: var(--gold);
   --tw-prose-bold: var(--text);
   --tw-prose-counters: var(--text-3);
-  --tw-prose-bullets: var(--line-strong);
+  --tw-prose-bullets: var(--gold);
   --tw-prose-hr: var(--line);
   --tw-prose-quotes: var(--text-2);
   --tw-prose-quote-borders: var(--line-strong);
   --tw-prose-captions: var(--text-3);
-  --tw-prose-code: var(--amber);
+  --tw-prose-code: var(--text);
   --tw-prose-pre-code: var(--text-2);
   --tw-prose-pre-bg: transparent;
   --tw-prose-th-borders: var(--line-strong);
@@ -606,12 +522,12 @@
 }
 
 .prose.prose-dot :where(a) {
-  text-decoration-color: color-mix(in oklab, var(--amber) 45%, transparent);
+  text-decoration-color: color-mix(in oklab, var(--gold) 45%, transparent);
   text-underline-offset: 3px;
 }
 
 .prose.prose-dot :where(code):not(:where(pre code)) {
-  background: var(--amber-wash);
+  background: var(--surface-2);
   border: 1px solid var(--line);
   border-radius: var(--radius-panel);
   padding: 0.1em 0.35em;
@@ -623,6 +539,43 @@
 .prose.prose-dot :where(code)::before,
 .prose.prose-dot :where(code)::after {
   content: none;
+}
+
+/* 500 is the heaviest mono weight loaded. The plugin asks for 600, which the
+   browser would fake by smearing the 500. */
+.prose.prose-dot :where(strong, thead th) {
+  font-weight: 500;
+}
+
+/* The scroll wrapper owns the outer margin. Identifiers stay on one line in a
+   cell, and the table scrolls sideways when that makes it too wide. */
+.prose.prose-dot :where(table) {
+  margin: 0;
+  font-size: var(--text-meta);
+  line-height: 1.6;
+}
+
+@media (width >= 40rem) {
+  .prose.prose-dot :where(table) {
+    font-size: var(--text-sm);
+  }
+}
+
+.prose.prose-dot :where(thead th) {
+  color: var(--text-3);
+  font-size: var(--text-meta);
+}
+
+.prose.prose-dot :where(td code) {
+  white-space: nowrap;
+}
+
+/* A quote is set apart by the hairline alone: no italics, no added marks. */
+.prose.prose-dot :where(blockquote) {
+  border-inline-start-width: 1px;
+  font-style: normal;
+  font-weight: 400;
+  quotes: none;
 }
 
 /* Headings in prose are separated by space alone, with no rule above an h2.
@@ -676,6 +629,6 @@
 .prose.prose-dot [data-highlighted-line] {
   margin-inline: -1.25rem;
   padding-inline: 1.25rem;
-  background: var(--amber-wash);
-  box-shadow: inset 2px 0 0 0 var(--amber);
+  background: var(--gold-wash);
+  box-shadow: inset 2px 0 0 0 var(--gold);
 }

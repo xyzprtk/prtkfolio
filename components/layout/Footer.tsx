@@ -7,7 +7,7 @@ export function Footer() {
   return (
     <footer className="border-line mt-16 border-t border-dashed py-8">
       <Container className="text-meta text-ink-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-ink-3">
+        <p>
           <span aria-hidden="true">&ldquo;</span>
           {site.quote.text}
           <span aria-hidden="true">&rdquo;</span>{" "}

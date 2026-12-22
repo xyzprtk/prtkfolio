@@ -5,7 +5,7 @@ import "./globals.css";
 import { site } from "@/lib/site";
 import { tokens } from "@/lib/tokens";
 import { z } from "@/lib/constants";
-import { DotLattice } from "@/components/dotmatrix/DotLattice";
+import { DotLattice } from "@/components/layout/DotLattice";
 import { JsonLd } from "@/components/JsonLd";
 import { Nav } from "@/components/layout/Nav";
 import { Footer } from "@/components/layout/Footer";
@@ -20,7 +20,7 @@ const geistSans = Geist({
   display: "swap",
 });
 
-// Mono is reserved for code. Nothing else in the UI sets it.
+// Everything that is not a heading: body copy, meta, nav and code.
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],

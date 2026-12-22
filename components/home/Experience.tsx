@@ -34,7 +34,7 @@ function Entry({
   rail,
 }: EntryProps) {
   return (
-    <div className="flex gap-3 sm:gap-5">
+    <div className="group/entry flex gap-3 sm:gap-5">
       {/* Timeline column: the tile, then a hairline that runs to the next tile. */}
       <div className="flex flex-col items-center">
         <span className="border-line bg-surface-2 rounded-panel relative flex size-12 shrink-0 items-center justify-center overflow-hidden border">
@@ -59,7 +59,7 @@ function Entry({
         ) : null}
       </div>
 
-      <div className="min-w-0 flex-1 pb-12">
+      <div className="min-w-0 flex-1 pb-12 group-last/entry:pb-0">
         {/*
           One column on phones, three from `sm`. The explicit row/column starts
           only apply from `sm`, so below that the items auto-flow in DOM order:
@@ -70,11 +70,10 @@ function Entry({
           reader hears "H&M Group, Machine Learning Consultant, Bangalore
           hybrid, July 2026 to Present" instead of the two interleaved.
 
-          The last column is a fixed `12rem` rather than `auto`, and that width
-          is what aligns the values down the page. With `auto`, each entry sized
-          its own column to its own longest value, so the three entries began at
-          three different x positions and the column read as ragged. A fixed
-          column puts every entry's values on one left edge.
+          The last column is a fixed `12rem` and its values are right-aligned,
+          so every entry's values end on the container's right edge. The fixed
+          width, rather than `auto`, keeps the title column the same width in
+          every entry.
 
           12rem is 24 characters at this type size. The longest value in use is
           22, so nothing wraps, and there is room to spare rather than the value
@@ -86,7 +85,7 @@ function Entry({
               href={titleHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="dot-link hover:text-amber transition-colors"
+              className="dot-link hover:text-gold transition-colors"
             >
               {title}
             </a>
@@ -97,12 +96,12 @@ function Entry({
           </p>
 
           {place ? (
-            <p className="text-meta text-ink-3 sm:col-start-3 sm:row-start-1">
+            <p className="text-meta text-ink-3 sm:col-start-3 sm:row-start-1 sm:text-right">
               {place}
             </p>
           ) : null}
 
-          <p className="text-meta text-ink-3 sm:col-start-3 sm:row-start-2">
+          <p className="text-meta text-ink-3 sm:col-start-3 sm:row-start-2 sm:text-right">
             {period}
           </p>
         </div>
@@ -132,7 +131,7 @@ function Entry({
                     href={via.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="dot-link hover:text-amber transition-colors"
+                    className="dot-link hover:text-gold transition-colors"
                   >
                     {via.name}
                   </a>
@@ -146,7 +145,7 @@ function Entry({
                   <li key={bullet} className="grid grid-cols-[auto_1fr] gap-3">
                     <span
                       aria-hidden="true"
-                      className="bg-amber mt-[0.6em] block size-1.5 rounded-full"
+                      className="bg-gold mt-[0.6em] block size-1.5 rounded-full"
                     />
                     <span>{bullet}</span>
                   </li>

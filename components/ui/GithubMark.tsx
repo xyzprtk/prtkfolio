@@ -4,7 +4,7 @@
  * the filled mark, which is what the brand actually uses.
  *
  * Inline rather than an `Image` so it inherits `currentColor` and can take the
- * amber hover along with its neighbours.
+ * gold hover along with its neighbours.
  */
 export function GithubMark({ size = 18 }: { size?: number }) {
   return (

@@ -5,9 +5,8 @@ fonts, one gold accent, and a home page built from plain sections that share one
 layout.
 
 The site started as a dot-matrix design and was redesigned on the
-`redesign/editorial` branch. Every page now follows the new style; only the
-unlinked `/styleguide` still shows the old primitives. `AGENTS.md` has the
-current rules and the conversion status.
+`redesign/editorial` branch. `AGENTS.md` has the current rules, and `/styleguide`
+renders every shared component.
 
 ## Stack
 
@@ -34,45 +33,39 @@ pnpm check        # lint + typecheck + build
 
 ## Measured quality
 
-These numbers were measured on the original dot-matrix build, before the
-redesign, and have not been re-run since. Treat them as the bar to hold, not as
-a current measurement.
+Lighthouse against `pnpm start` (never `pnpm dev`), measured on the finished
+redesign in December 2026. Accessibility, best practices and SEO are 100 on every
+row.
 
-Lighthouse against `pnpm start` (never `pnpm dev`):
+| Route                         | Desktop performance | Desktop LCP | Mobile performance | Mobile LCP |
+| ----------------------------- | ------------------- | ----------- | ------------------ | ---------- |
+| `/`                           | 100                 | 0.6 s       | 98                 | 2.4 s      |
+| `/work`                       | 100                 | 0.5 s       | 95                 | 2.6 s      |
+| `/blog`                       | 100                 | 0.5 s       | 97                 | 2.1 s      |
+| `/blog/scorecard-learnings`   | 100                 | 0.6 s       | 98                 | 2.3 s      |
+| `/work/credit-risk-scorecard` | 100                 | 0.5 s       | 97                 | 2.5 s      |
 
-| Route                         | Preset  | Performance | Accessibility | Best practices | SEO | LCP    |
-| ----------------------------- | ------- | ----------- | ------------- | -------------- | --- | ------ |
-| `/`                           | desktop | 100         | 100           | 100            | 100 | 766 ms |
-| `/`                           | mobile  | 97          | 100           | 100            | 100 | 2.39 s |
-| `/blog`                       | desktop | 100         | 100           | 100            | 100 | 526 ms |
-| `/blog`                       | mobile  | 98          | 100           | 100            | 100 | 2.19 s |
-| `/blog/scorecard-learnings`   | desktop | 100         | 100           | 100            | 100 | 607 ms |
-| `/blog/scorecard-learnings`   | mobile  | 97          | 100           | 100            | 100 | 2.48 s |
-| `/work/credit-risk-scorecard` | desktop | 100         | 100           | 100            | 100 | 605 ms |
-| `/work/credit-risk-scorecard` | mobile  | 99          | 100           | 100            | 100 | 2.04 s |
-
-Also verified: zero horizontal scroll on 15 routes at 375 / 390 / 768 / 1024 /
-1440, one `h1` per page with no heading-level skips, and zero animated elements
-under `prefers-reduced-motion: reduce`.
-
-Re-checked after the redesign, home page only: no horizontal scroll at 320 / 390
-/ 768 / 1440, and every section visible under `prefers-reduced-motion: reduce`.
+Also verified on every route: no horizontal scroll at 320 / 375 / 390 / 768 /
+1024 / 1440, one `h1` per page with no heading-level skips, no console errors, and
+every section visible under `prefers-reduced-motion: reduce`.
 
 ## Where things live
 
-| Path                    | Purpose                                                                  |
-| ----------------------- | ------------------------------------------------------------------------ |
-| `app/globals.css`       | The only place colour is defined for the UI. Tokens, type scale, prose.  |
-| `app/page.tsx`          | The home page and its section order.                                     |
-| `lib/tokens.ts`         | JS mirror of the colour tokens, for `theme-color`, Shiki, and `next/og`. |
-| `lib/site.ts`           | Person tokens: name, employer, links, handles, resume.                   |
-| `lib/experience.ts`     | Work history and education.                                              |
-| `lib/constants.ts`      | z-index scale, nav height, container widths.                             |
-| `components/home/`      | The home sections. The reference for the current style.                  |
-| `components/layout/`    | Nav, footer, container, and skip link.                                   |
-| `components/dotmatrix/` | Legacy primitives from the old look, now used mostly by `/styleguide`.   |
-| `content/`              | MDX for blog posts and project case studies.                             |
-| `/styleguide`           | The legacy primitives in every state. Public but unlinked.               |
+| Path                  | Purpose                                                                  |
+| --------------------- | ------------------------------------------------------------------------ |
+| `app/globals.css`     | The only place colour is defined for the UI. Tokens, type scale, prose.  |
+| `app/page.tsx`        | The home page and its section order.                                     |
+| `lib/tokens.ts`       | JS mirror of the colour tokens, for `theme-color`, Shiki, and `next/og`. |
+| `lib/site.ts`         | Person tokens: name, employer, links, handles, resume.                   |
+| `lib/experience.ts`   | Work history and education.                                              |
+| `lib/constants.ts`    | z-index scale, nav height, container widths.                             |
+| `components/home/`    | The home sections. The reference for the current style.                  |
+| `components/layout/`  | Nav, footer, container, and skip link.                                   |
+| `components/article/` | The page shape shared by posts and case studies.                         |
+| `components/mdx/`     | Components available inside MDX files.                                   |
+| `components/ui/`      | Small shared parts: buttons, links, tooltip, section dots.               |
+| `content/`            | MDX for blog posts and project case studies.                             |
+| `/styleguide`         | Every shared component, rendered live. Public but unlinked.              |
 
 ## Home page
 
@@ -109,16 +102,15 @@ the moment the swap happens.
 ## Design rules the code follows
 
 1. One accent, gold, used for hover and focus states, bullet dots, section
-   heading dots, prose links and the primary button. The token is still named
-   `--amber`.
+   heading dots, prose links and the primary button.
 2. Other colour is for logos and data only: brand logos keep their colours, the
    contribution grid is green, and `--danger` is for real errors.
-3. Three radii: `--radius-panel` (6px) for tiles, chips and buttons,
-   `--radius-card` (14px) for cards, `--radius-pill` for pills.
+3. One radius, `--radius-panel` (6px), for tiles, chips, buttons and code blocks.
+   Dots and avatars are fully round.
 4. No drop shadows, no boxed sections, no divider lines between rows on the home
    page. Hierarchy comes from type size and three text greys.
-5. No new dot-matrix glyphs. The legacy ones that remain are `aria-hidden` with
-   a real text equivalent beside them.
+5. No bitmap glyphs, LED panels or uppercase labels. The page lattice, the three
+   section dots and the dotted link underline are what stays of the old look.
 6. Motion is opt-in via `prefers-reduced-motion: no-preference` and animates only
    `transform` and `opacity`.
 7. No `window.addEventListener("scroll")`. Continuous values use `useScroll`.

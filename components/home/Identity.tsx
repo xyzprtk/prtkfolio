@@ -85,7 +85,7 @@ export function Identity() {
               href={site.employer.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="dot-link dot-link-solid hover:text-amber transition-colors"
+              className="dot-link dot-link-solid hover:text-gold transition-colors"
             >
               {site.employer.name}
             </a>
@@ -98,7 +98,7 @@ export function Identity() {
                 href={site.locationUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="dot-link hover:text-amber transition-colors"
+                className="dot-link hover:text-gold transition-colors"
               >
                 {site.location}
               </a>

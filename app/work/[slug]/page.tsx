@@ -2,14 +2,7 @@ import { Fragment } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Image from "next/image";
-import Link from "next/link";
-import { MDXRemote } from "next-mdx-remote/rsc";
-import {
-  IconArrowLeft,
-  IconArrowRight,
-  IconBrandGithub,
-  IconExternalLink,
-} from "@tabler/icons-react";
+import { IconCalendar } from "@tabler/icons-react";
 
 import {
   getAllProjects,
@@ -17,12 +10,12 @@ import {
   getProjectBySlug,
 } from "@/lib/content";
 import { SHOW_PROJECT_IMAGES } from "@/lib/constants";
-import { mdxSerializeOptions } from "@/lib/mdx";
-import { mdxComponents } from "@/components/mdx/mdx-components";
-import { Container } from "@/components/layout/Container";
+import { Article } from "@/components/article/Article";
 import { JsonLd } from "@/components/JsonLd";
 import { ColdStartNote } from "@/components/work/ColdStartNote";
+import { ProjectLinks } from "@/components/work/ProjectLinks";
 import { site } from "@/lib/site";
+import { formatDate } from "@/lib/utils";
 
 interface ProjectPageProps {
   params: Promise<{ slug: string }>;
@@ -78,131 +71,65 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   };
 
   return (
-    <Container className="pb-20">
+    <>
       <JsonLd data={jsonLd} />
+      <Article
+        back={{ href: "/work", label: "All work" }}
+        meta={
+          <span className="flex items-center gap-1.5">
+            <IconCalendar size={15} stroke={1.5} aria-hidden="true" />
+            <time dateTime={project.date}>{formatDate(project.date)}</time>
+          </span>
+        }
+        title={project.title}
+        description={project.description}
+        source={project.content}
+        nav={{
+          label: "More work",
+          previous: previous && {
+            href: `/work/${previous.slug}`,
+            label: "Previous",
+            title: previous.title,
+          },
+          next: next && {
+            href: `/work/${next.slug}`,
+            label: "Next",
+            title: next.title,
+          },
+        }}
+      >
+        <p className="text-meta text-ink-2">
+          {project.outcomes.map((outcome, index) => (
+            <Fragment key={outcome}>
+              {index > 0 ? <span aria-hidden="true"> · </span> : null}
+              {outcome}
+            </Fragment>
+          ))}
+        </p>
 
-      <div className="pt-10">
-        <Link
-          href="/work"
-          className="text-meta text-ink-3 hover:text-amber inline-flex items-center gap-2 transition-colors"
-        >
-          <IconArrowLeft size={16} stroke={1.5} aria-hidden="true" />
-          All work
-        </Link>
-      </div>
+        <p className="text-meta text-ink-3">{project.techStack.join(" / ")}</p>
 
-      <article className="pt-8">
-        <header className="flex max-w-[80ch] flex-col gap-6">
-          <h1 className="text-h2 text-ink max-w-[34ch] leading-[1.15] font-semibold md:text-[2.25rem]">
-            {project.title}
-          </h1>
-
-          <p className="text-ink-2 max-w-[68ch]">{project.description}</p>
-
-          <p className="text-meta text-ink-2">
-            {project.outcomes.map((outcome, index) => (
-              <Fragment key={outcome}>
-                {index > 0 ? <span aria-hidden="true"> · </span> : null}
-                {outcome}
-              </Fragment>
-            ))}
-          </p>
-
-          <p className="text-meta text-ink-3">
-            {project.techStack.join(" / ")}
-          </p>
-
+        {project.github || project.live ? (
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            {project.github ? (
-              <a
-                href={project.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-meta text-ink-2 hover:text-amber inline-flex items-center gap-1.5 transition-colors"
-              >
-                <IconBrandGithub size={15} stroke={1.5} aria-hidden="true" />
-                Source
-              </a>
-            ) : null}
-            {project.live ? (
-              <a
-                href={project.live}
-                target="_blank"
-                rel="noopener noreferrer"
-                title={
-                  project.coldStart
-                    ? "May take 20 to 30 seconds to wake on first open"
-                    : undefined
-                }
-                className="text-meta text-ink-2 hover:text-amber inline-flex items-center gap-1.5 transition-colors"
-              >
-                <IconExternalLink size={15} stroke={1.5} aria-hidden="true" />
-                Live
-              </a>
-            ) : null}
-            <span className="text-meta text-ink-3">{project.date}</span>
+            <ProjectLinks project={project} />
           </div>
+        ) : null}
 
-          {project.coldStart ? <ColdStartNote /> : null}
+        {project.coldStart ? <ColdStartNote /> : null}
 
-          {SHOW_PROJECT_IMAGES ? (
-            <div className="border-line bg-surface rounded-panel relative aspect-16/9 w-full overflow-hidden border">
-              <Image
-                src={project.image}
-                alt=""
-                fill
-                sizes="(max-width: 768px) 100vw, 1024px"
-                className="object-cover"
-                priority
-              />
-            </div>
-          ) : null}
-        </header>
-
-        <div className="prose prose-dot mt-10">
-          <MDXRemote
-            source={project.content}
-            options={mdxSerializeOptions()}
-            components={mdxComponents}
-          />
-        </div>
-      </article>
-
-      {(previous || next) && (
-        <nav aria-label="More work" className="mt-14 grid gap-4 sm:grid-cols-2">
-          {previous ? (
-            <Link
-              href={`/work/${previous.slug}`}
-              className="group flex flex-col gap-1"
-            >
-              <span className="text-meta text-ink-3 flex items-center gap-1.5">
-                <IconArrowLeft size={13} stroke={1.5} aria-hidden="true" />
-                Previous
-              </span>
-              <span className="text-ink group-hover:text-amber transition-colors">
-                {previous.title}
-              </span>
-            </Link>
-          ) : (
-            <span aria-hidden="true" />
-          )}
-
-          {next ? (
-            <Link
-              href={`/work/${next.slug}`}
-              className="group flex flex-col items-start gap-1 sm:items-end"
-            >
-              <span className="text-meta text-ink-3 flex items-center gap-1.5">
-                Next
-                <IconArrowRight size={13} stroke={1.5} aria-hidden="true" />
-              </span>
-              <span className="text-ink group-hover:text-amber transition-colors">
-                {next.title}
-              </span>
-            </Link>
-          ) : null}
-        </nav>
-      )}
-    </Container>
+        {SHOW_PROJECT_IMAGES ? (
+          <div className="border-line bg-surface rounded-panel relative aspect-16/9 w-full overflow-hidden border">
+            <Image
+              src={project.image}
+              alt=""
+              fill
+              sizes="(max-width: 1024px) 100vw, 700px"
+              className="object-cover"
+              priority
+            />
+          </div>
+        ) : null}
+      </Article>
+    </>
   );
 }

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import { LedCluster } from "@/components/dotmatrix";
+
+import { SectionDots } from "@/components/ui/SectionDots";
 
 export interface HomeSectionProps {
   id: string;
@@ -11,7 +12,7 @@ export interface HomeSectionProps {
 }
 
 /**
- * The one section shape used on the home page: a heading with an LED cluster,
+ * The one section shape used on the home page: a heading with three dots,
  * an optional right-aligned action, then content.
  *
  * Deliberately has no small uppercase "eyebrow" label above the heading. Three
@@ -29,7 +30,7 @@ export function HomeSection({
     <section id={id} className={className}>
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
         <h2 className="text-h2 text-ink flex items-center gap-3 font-semibold">
-          <LedCluster count={3} size={5} />
+          <SectionDots />
           {title}
         </h2>
         {action}

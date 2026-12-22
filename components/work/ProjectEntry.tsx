@@ -2,22 +2,38 @@ import { Fragment } from "react";
 import Link from "next/link";
 import {
   IconArrowRight,
-  IconBrandGithub,
+  IconBrain,
   IconChartDots,
-  IconExternalLink,
+  IconCreditCard,
+  IconMessageCircle,
+  IconScale,
+  IconShoppingCart,
   IconTerminal2,
 } from "@tabler/icons-react";
 
+import { ActionLink } from "@/components/ui/ActionLink";
+import { ProjectLinks } from "@/components/work/ProjectLinks";
 import type { Project } from "@/lib/content";
+
+/** The tile glyph for each `icon` value a project can name in frontmatter. */
+const ICONS: Record<Project["icon"], typeof IconChartDots> = {
+  chart: IconChartDots,
+  scale: IconScale,
+  terminal: IconTerminal2,
+  cart: IconShoppingCart,
+  brain: IconBrain,
+  message: IconMessageCircle,
+  card: IconCreditCard,
+};
 
 /**
  * One project as a list entry: a tile, then a header grid, then the body.
  *
  * Shared by the home page and the work index so both read as the same shape as
- * the Experience timeline. The tile holds a generic icon, because projects have
- * no logos. The caller supplies the `li`, so it owns the spacing between
- * entries. Pass `heading="h2"` where the entry is the first level under the
- * page's h1.
+ * the Experience timeline. The tile holds the icon named in the project's
+ * frontmatter, because projects have no logos. The caller supplies the `li`, so
+ * it owns the spacing between entries. Pass `heading="h2"` where the entry is
+ * the first level under the page's h1.
  */
 export function ProjectEntry({
   project,
@@ -26,10 +42,7 @@ export function ProjectEntry({
   project: Project;
   heading?: "h2" | "h3";
 }) {
-  const Icon =
-    project.techStack.includes("Click") || project.slug === "ghinit"
-      ? IconTerminal2
-      : IconChartDots;
+  const Icon = ICONS[project.icon];
   const Heading = heading;
 
   return (
@@ -48,7 +61,7 @@ export function ProjectEntry({
           <Heading className="text-h3 text-ink min-w-0 sm:col-start-1 sm:row-start-1">
             <Link
               href={`/work/${project.slug}`}
-              className="dot-link hover:text-amber transition-colors"
+              className="dot-link hover:text-gold transition-colors"
             >
               {project.title}
             </Link>
@@ -63,7 +76,7 @@ export function ProjectEntry({
             ))}
           </p>
 
-          <p className="text-meta text-ink-3 sm:col-start-3 sm:row-start-1">
+          <p className="text-meta text-ink-3 sm:col-start-3 sm:row-start-1 sm:text-right">
             {project.date.slice(0, 4)}
           </p>
         </div>
@@ -85,45 +98,11 @@ export function ProjectEntry({
           </p>
 
           <div className="text-meta mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
-            <Link
-              href={`/work/${project.slug}`}
-              className="text-ink-2 hover:text-amber inline-flex items-center gap-1.5 transition-colors"
-            >
+            <ActionLink href={`/work/${project.slug}`}>
               Case study
               <IconArrowRight size={14} stroke={1.5} aria-hidden="true" />
-            </Link>
-
-            {project.github ? (
-              <a
-                href={project.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-ink-2 hover:text-amber inline-flex items-center gap-1.5 transition-colors"
-              >
-                <IconBrandGithub size={14} stroke={1.5} aria-hidden="true" />
-                Source
-              </a>
-            ) : null}
-
-            {project.live ? (
-              <a
-                href={project.live}
-                target="_blank"
-                rel="noopener noreferrer"
-                title={
-                  project.coldStart
-                    ? "May take 20 to 30 seconds to wake on first open"
-                    : undefined
-                }
-                className="text-ink-2 hover:text-amber inline-flex items-center gap-1.5 transition-colors"
-              >
-                <IconExternalLink size={14} stroke={1.5} aria-hidden="true" />
-                Live
-                {project.coldStart ? (
-                  <span className="text-ink-3">(cold start)</span>
-                ) : null}
-              </a>
-            ) : null}
+            </ActionLink>
+            <ProjectLinks project={project} />
           </div>
         </div>
       </div>

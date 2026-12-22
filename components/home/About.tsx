@@ -34,7 +34,7 @@ export function About() {
         terminal and is on PyPI; x-reply drafts replies inside X. I run Linux
         with Hyprland, and most of what I tinker with lately involves agents.
         Some of it ends up on the{" "}
-        <Link href="/blog" className="dot-link text-amber">
+        <Link href="/blog" className="dot-link text-gold">
           writing page
         </Link>
         .

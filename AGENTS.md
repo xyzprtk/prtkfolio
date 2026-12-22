@@ -13,9 +13,9 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 A personal portfolio in an editorial style. Dark only, two fonts (Geist for
 headings, Geist Mono for everything else), one gold accent, no shadows.
 
-The site is mid-redesign on `redesign/editorial`, moving away from the original
-dot-matrix look. The home page is the reference for the new style, and the inner
-pages now follow it. See "Redesign status" below for what is left.
+The site was redesigned on `redesign/editorial`, away from an original
+dot-matrix look. Every page follows the new style and the old primitives are
+gone. The home page is the reference.
 
 ## Commands
 
@@ -35,23 +35,24 @@ Lighthouse must run against `pnpm start`, never `pnpm dev`.
 
 ## Architecture in one screen
 
-| Path                    | Responsibility                                                                             |
-| ----------------------- | ------------------------------------------------------------------------------------------ |
-| `app/globals.css`       | Every colour, the type scale, the dot lattice, prose, and all keyframes.                   |
-| `app/layout.tsx`        | The centered device frame. `--frame-max` (1240px) is the outer width.                      |
-| `app/page.tsx`          | The home page: the section order and which sections get a scroll reveal.                   |
-| `lib/tokens.ts`         | JS mirror of the colours, only for `theme-color`, Shiki, and `next/og`.                    |
-| `lib/site.ts`           | Person tokens: name, employer, links, handles, resume.                                     |
-| `lib/experience.ts`     | Work history and education. The single source for the Experience section.                  |
-| `lib/content.ts`        | Zod-validated MDX loaders. The single entry point for posts and projects.                  |
-| `lib/headings.ts`       | Heading extraction for the table of contents. Must stay in slug parity with `rehype-slug`. |
-| `lib/github.ts`         | Contribution data with a committed fallback snapshot.                                      |
-| `lib/og.tsx`            | Shared `next/og` renderer.                                                                 |
-| `components/home/`      | The home sections. Start here before making anything new.                                  |
-| `components/layout/`    | Nav, footer, container, skip link.                                                         |
-| `components/dotmatrix/` | Legacy primitives from the old look. Do not add new uses. See "Redesign status".           |
-| `lib/dotfont.ts`        | The 5x7 bitmap font behind the legacy glyphs.                                              |
-| `/styleguide`           | The legacy primitives in every state. Public, unlinked, `noindex`.                         |
+| Path                  | Responsibility                                                                             |
+| --------------------- | ------------------------------------------------------------------------------------------ |
+| `app/globals.css`     | Every colour, the type scale, the dot lattice, prose, and all keyframes.                   |
+| `app/layout.tsx`      | The centered device frame. `--frame-max` (1240px) is the outer width.                      |
+| `app/page.tsx`        | The home page: the section order and which sections get a scroll reveal.                   |
+| `lib/tokens.ts`       | JS mirror of the colours, only for `theme-color`, Shiki, and `next/og`.                    |
+| `lib/site.ts`         | Person tokens: name, employer, links, handles, resume.                                     |
+| `lib/experience.ts`   | Work history and education. The single source for the Experience section.                  |
+| `lib/content.ts`      | Zod-validated MDX loaders. The single entry point for posts and projects.                  |
+| `lib/headings.ts`     | Heading extraction for the table of contents. Must stay in slug parity with `rehype-slug`. |
+| `lib/github.ts`       | Contribution data with a committed fallback snapshot.                                      |
+| `lib/og.tsx`          | Shared `next/og` renderer for the social images, plus the dots in `app/apple-icon.tsx`.    |
+| `components/home/`    | The home sections. Start here before making anything new.                                  |
+| `components/layout/`  | Nav, footer, container, page lattice, skip link.                                           |
+| `components/article/` | The page shape shared by posts and case studies: contents, progress, neighbours.           |
+| `components/mdx/`     | The components available inside an MDX file.                                               |
+| `components/ui/`      | Small shared parts: `Button`, `ActionLink`, `CopyButton`, `Tooltip`, `SectionDots`.        |
+| `/styleguide`         | Every shared component, rendered live. Public, unlinked, `noindex`.                        |
 
 ## The home page is the template
 
@@ -78,6 +79,11 @@ What that means in practice:
 - **Everything shares one left edge.** The avatar, the section headings and the
   tiles all start on the container edge. Do not indent a block with padding
   unless it also draws a visible border.
+- **Posts and case studies are one page shape.** Both render through
+  `components/article/Article.tsx`. A contents list appears from three `h2`s, and
+  drops its `h3`s past 16 entries.
+- **Small icon links are `ActionLink`.** "Case study", "Source", "All work",
+  "Home". It carries the pointer target size, so do not hand-write another.
 - **Phones get the full width.** Below `sm` the entry body is pulled back under
   the tile with `-ml-15` (the 48px tile plus the 12px gap) and the timeline rail
   is hidden.
@@ -87,11 +93,11 @@ What that means in practice:
 1. **Colour lives in two files.** `app/globals.css` for the UI, `lib/tokens.ts`
    for the three consumers that cannot read CSS variables. A hex anywhere else
    is a bug.
-2. **One accent, used sparingly.** The accent is gold. Its token is still named
-   `amber` (`text-amber`, `--amber`); do not rename it piecemeal. It is for
-   hover and focus states, the bullet dots, the three dots in a section heading,
-   prose links, and the one primary button. It is not a text or icon colour at
-   rest.
+2. **One accent, used sparingly.** The accent is gold (`text-gold`, `--gold`). It
+   is for hover and focus states, the bullet dots, the three dots in a section
+   heading, prose links, and the one primary button. Syntax highlighting in code
+   blocks also uses it. Otherwise it is not a text or icon colour at rest, and
+   inline code is plain ink.
 3. **Other colour is for logos and data only.** Company logos and stack chips
    keep their brand colours. The contribution grid uses `--green`. `--danger` is
    for real error states. Nothing decorative gets a second hue.
@@ -121,31 +127,20 @@ What that means in practice:
 11. **Headings set their own family and tracking.** `h1` to `h4` take Geist and
     a negative letter-spacing in the base layer. Body-sized text nested inside a
     heading has to opt back out with `font-mono` and `font-normal`.
-12. **Nav key hints are hidden below `sm`.** With them the row is wider than a
+12. **A new `--text-*` size has to be added to `lib/utils.ts`.** `cn()` runs
+    tailwind-merge, which reads an unknown `text-foo` as a colour and silently
+    drops it when a real text colour follows.
+13. **Geist Mono is loaded at 400 and 500 only.** Do not put `font-semibold` on
+    mono text: the browser fakes the weight. Semibold is for Geist headings.
+14. **Nav key hints are hidden below `sm`.** With them the row is wider than a
     390px screen. Keep nav labels `whitespace-nowrap`.
 
-## Redesign status
+## Kept from the old look
 
-Converted to the new style: the nav, every home section, `/work`,
-`/work/[slug]`, `/blog`, `/blog/[slug]`, the article components in
-`components/mdx/`, and the 404.
-
-Not converted yet:
-
-- **`/styleguide`** still documents the legacy primitives, not the new
-  sections. It is the only remaining consumer of `DotText`, `DotHeading`,
-  `LedPanel`, `BracketFrame`, `DotProgress`, `StatusLine`, `DotDivider` and
-  `components/ui/Tag.tsx`.
-- **The generated social images** (`lib/og.tsx`) have not been reviewed against
-  the new style.
-
-What is left of `components/dotmatrix/` in converted code is deliberate and
-stays: the page lattice (`DotLattice`), the three dots in section headings
-(`LedCluster`), the dotted link underline (`.dot-link`), and the `Cursor` in the
-changelog panel. Everything else in that folder is on its way out: do not add a
-new use of `DotText`, `DotHeading`, `LedPanel`, `BracketFrame`, `DotProgress`,
-`DotDivider` or `StatusLine`. Where a legacy visual still exists it must stay `aria-hidden` and
-paired with the same string as real text.
+Three things from the dot-matrix build stay on purpose: the page lattice
+(`DotLattice`), the three dots in section headings (`SectionDots`), and the
+dotted link underline (`.dot-link`). The changelog panel also keeps its `Cursor`.
+Do not bring back bitmap glyphs, LED panels, bracket frames or uppercase labels.
 
 `docs/PLAN.md` and the first table in `docs/decisions.md` describe the original
 dot-matrix build and are kept as history. Where they disagree with this file,
@@ -156,6 +151,7 @@ this file wins.
 A post is `content/blogs/<slug>.mdx` with `title`, `date` (YYYY-MM-DD),
 `description`, `tags`. A project is `content/projects/<slug>.mdx` with those plus
 `image`, `techStack` (3+), `outcomes` (1+), and optional `github`, `live`,
-`featured`, `order`, `coldStart`. `draft: true` hides it from a production build.
+`featured`, `order`, `coldStart`, `icon` (the tile glyph, one of `PROJECT_ICONS`
+in `lib/content.ts`). `draft: true` hides it from a production build.
 
 Bad frontmatter fails the build and names the file, the field, and the reason.

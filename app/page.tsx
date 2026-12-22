@@ -1,8 +1,8 @@
-import Link from "next/link";
 import { IconArrowRight } from "@tabler/icons-react";
 
 import { Container } from "@/components/layout/Container";
 import { Reveal } from "@/components/Reveal";
+import { ActionLink } from "@/components/ui/ActionLink";
 import { HomeSection } from "@/components/home/HomeSection";
 import { Identity } from "@/components/home/Identity";
 import { About } from "@/components/home/About";
@@ -12,19 +12,6 @@ import { GithubPanel } from "@/components/home/GithubPanel";
 import { TechStack } from "@/components/home/TechStack";
 import { ChatCta } from "@/components/home/ChatCta";
 import { ContactLinks } from "@/components/home/ContactLinks";
-
-/** Right-aligned "see all" link used by the section headers. */
-function SeeAll({ href, children }: { href: string; children: string }) {
-  return (
-    <Link
-      href={href}
-      className="text-meta text-ink-2 hover:text-amber inline-flex items-center gap-1.5 transition-colors"
-    >
-      {children}
-      <IconArrowRight size={14} stroke={1.5} aria-hidden="true" />
-    </Link>
-  );
-}
 
 export default function HomePage() {
   return (
@@ -56,7 +43,12 @@ export default function HomePage() {
           <HomeSection
             id="work"
             title="Selected work"
-            action={<SeeAll href="/work">All work</SeeAll>}
+            action={
+              <ActionLink href="/work">
+                All work
+                <IconArrowRight size={14} stroke={1.5} aria-hidden="true" />
+              </ActionLink>
+            }
           >
             <SelectedWork />
           </HomeSection>

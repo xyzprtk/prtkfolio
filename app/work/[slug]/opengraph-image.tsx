@@ -20,14 +20,14 @@ export default async function Image({ params }: OgProps) {
 
   if (!project) {
     return renderOgImage({
-      eyebrow: "WORK",
       title: "Project not found",
+      meta: ["Work"],
     });
   }
 
   return renderOgImage({
-    eyebrow: `WORK / ${project.outcomes.slice(0, 2).join(" / ")}`,
     title: project.title,
     subtitle: project.description,
+    meta: ["Work", ...project.outcomes.slice(0, 3)],
   });
 }

@@ -6,18 +6,16 @@ import { tokens } from "./tokens";
 import { site } from "./site";
 
 /**
- * Shared renderer for the Open Graph images.
+ * Shared renderer for the Open Graph images and the home screen icon.
  *
  * `next/og` rasterises without a CSS cascade, so it cannot use our CSS custom
- * properties or the dot-matrix glyph component. It reads the same colour values
- * from `lib/tokens` and draws the LED motif with plain flex boxes instead.
+ * properties. It reads the same colour values from `lib/tokens` instead.
  *
- * The fonts are static TTFs from the `geist` package, committed under
- * `assets/fonts`. `next/og` cannot read the woff2 that `next/font` serves, and it
- * crashes on the variable TTF (`Cannot read properties of undefined`), so the
- * static instances are the only workable source. Hierarchy is mostly carried by
- * size and colour, which is what the design system does anyway; weight 500 is
- * available for the small uppercase labels.
+ * The fonts are static TTFs committed under `assets/fonts`. `next/og` cannot
+ * read the woff2 that `next/font` serves, and it crashes on the variable TTF
+ * (`Cannot read properties of undefined`), so the static instances are the only
+ * workable source. The split matches the site: Geist for the name and the
+ * title, Geist Mono for the rest.
  */
 
 const FONTS_DIR = path.join(process.cwd(), "assets", "fonts");
@@ -37,24 +35,23 @@ export const OG_CONTENT_TYPE = "image/png";
 
 /** Scales the headline down as it gets longer, so it never overflows. */
 function titleSize(title: string): number {
-  if (title.length <= 38) return 68;
-  if (title.length <= 58) return 56;
-  if (title.length <= 82) return 46;
-  return 38;
+  if (title.length <= 50) return 76;
+  if (title.length <= 70) return 64;
+  return 54;
 }
 
-function LedStrip({ count, tone }: { count: number; tone: string }) {
+/** The three gold dots that open every section heading on the site. */
+export function OgDots({ size, gap }: { size: number; gap: number }) {
   return (
-    <div style={{ display: "flex", gap: 8 }}>
-      {Array.from({ length: count }, (_, index) => (
+    <div style={{ display: "flex", gap }}>
+      {[0, 1, 2].map((dot) => (
         <div
-          key={index}
+          key={dot}
           style={{
-            width: 8,
-            height: 8,
+            width: size,
+            height: size,
             borderRadius: 999,
-            backgroundColor:
-              index < Math.round(count * 0.62) ? tone : tokens.dotOff,
+            backgroundColor: tokens.gold,
           }}
         />
       ))}
@@ -63,14 +60,14 @@ function LedStrip({ count, tone }: { count: number; tone: string }) {
 }
 
 export interface OgImageOptions {
-  /** Small uppercase line above the headline. */
-  eyebrow: string;
   title: string;
-  /** One line under the headline. */
+  /** One or two lines under the headline. */
   subtitle?: string;
+  /** Short values on the last line, e.g. "Writing" and "8 min read". */
+  meta: string[];
 }
 
-export function renderOgImage({ eyebrow, title, subtitle }: OgImageOptions) {
+export function renderOgImage({ title, subtitle, meta }: OgImageOptions) {
   return new ImageResponse(
     <div
       style={{
@@ -81,12 +78,10 @@ export function renderOgImage({ eyebrow, title, subtitle }: OgImageOptions) {
         justifyContent: "space-between",
         backgroundColor: tokens.bg,
         color: tokens.text,
-        padding: 64,
+        padding: 72,
         fontFamily: "Geist Mono",
-        border: `1px solid ${tokens.line}`,
       }}
     >
-      {/* Identity row */}
       <div
         style={{
           display: "flex",
@@ -94,73 +89,31 @@ export function renderOgImage({ eyebrow, title, subtitle }: OgImageOptions) {
           justifyContent: "space-between",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-          <div style={{ display: "flex", gap: 6 }}>
-            <div
-              style={{
-                width: 10,
-                height: 10,
-                borderRadius: 999,
-                backgroundColor: tokens.amber,
-              }}
-            />
-            <div
-              style={{
-                width: 10,
-                height: 10,
-                borderRadius: 999,
-                backgroundColor: tokens.amber,
-                opacity: 0.55,
-              }}
-            />
-            <div
-              style={{
-                width: 10,
-                height: 10,
-                borderRadius: 999,
-                backgroundColor: tokens.dotOff,
-              }}
-            />
-          </div>
+        <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
+          <OgDots size={11} gap={8} />
           <div
             style={{
-              fontSize: 22,
-              letterSpacing: 4,
-              color: tokens.amber,
-              fontWeight: 500,
+              fontFamily: "Geist",
+              fontWeight: 600,
+              fontSize: 34,
+              letterSpacing: "-0.016em",
             }}
           >
-            {site.shortName}
+            {site.name}
           </div>
         </div>
 
-        <div style={{ fontSize: 20, color: tokens.text3 }}>prtx.xyz</div>
+        <div style={{ fontSize: 24, color: tokens.text3 }}>prtx.xyz</div>
       </div>
 
-      {/* Headline block */}
-      <div
-        style={{
-          display: "flex",
-          flexDirection: "column",
-          gap: 20,
-          maxWidth: 1010,
-        }}
-      >
+      <div style={{ display: "flex", flexDirection: "column" }}>
         <div
           style={{
-            fontSize: 20,
-            letterSpacing: 4,
-            color: tokens.amber,
-            fontWeight: 500,
-          }}
-        >
-          {eyebrow}
-        </div>
-        <div
-          style={{
+            fontFamily: "Geist",
+            fontWeight: 600,
             fontSize: titleSize(title),
-            lineHeight: 1.12,
-            color: tokens.text,
+            lineHeight: 1.1,
+            letterSpacing: "-0.02em",
           }}
         >
           {title}
@@ -168,42 +121,33 @@ export function renderOgImage({ eyebrow, title, subtitle }: OgImageOptions) {
         {subtitle ? (
           <div
             style={{
-              fontSize: 24,
-              lineHeight: 1.4,
+              marginTop: 28,
+              fontSize: 26,
+              lineHeight: 1.5,
               color: tokens.text2,
-              maxWidth: 900,
             }}
           >
             {subtitle}
           </div>
         ) : null}
-      </div>
-
-      {/* Foot: an LED charge strip, the one dot-matrix cue that fits at OG size */}
-      <div
-        style={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-        }}
-      >
-        <LedStrip count={26} tone={tokens.amber} />
-        <div style={{ fontSize: 20, color: tokens.text3 }}>{site.role}</div>
+        <div style={{ marginTop: 32, fontSize: 24, color: tokens.text3 }}>
+          {meta.join(" · ")}
+        </div>
       </div>
     </div>,
     {
       ...OG_SIZE,
       fonts: [
         {
-          name: "Geist Mono",
-          data: loadFont("GeistMono-Regular.ttf"),
-          weight: 400,
+          name: "Geist",
+          data: loadFont("Geist-SemiBold.ttf"),
+          weight: 600,
           style: "normal",
         },
         {
           name: "Geist Mono",
-          data: loadFont("GeistMono-Medium.ttf"),
-          weight: 500,
+          data: loadFont("GeistMono-Regular.ttf"),
+          weight: 400,
           style: "normal",
         },
       ],

@@ -9,7 +9,7 @@ export function SkipLink() {
     <a
       href="#main"
       style={{ zIndex: z.skipLink }}
-      className="focus:rounded-panel focus:border-amber focus:bg-surface focus:text-amber sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:border focus:px-4 focus:py-2 focus:text-sm"
+      className="focus:rounded-panel focus:border-gold focus:bg-surface focus:text-gold sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:border focus:px-4 focus:py-2 focus:text-sm"
     >
       Skip to content
     </a>

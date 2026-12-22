@@ -1,4 +1,4 @@
-import type { ComponentProps, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 /* -------------------------------------------------------------------------- */
@@ -7,13 +7,10 @@ import { cn } from "@/lib/utils";
 
 type CalloutTone = "note" | "warning" | "result";
 
-const CALLOUT_TONE: Record<
-  CalloutTone,
-  { label: string; dot: string; text: string }
-> = {
-  note: { label: "Note", dot: "bg-amber", text: "text-ink" },
-  warning: { label: "Careful", dot: "bg-danger", text: "text-ink" },
-  result: { label: "Result", dot: "bg-amber-bright", text: "text-ink" },
+const CALLOUT_TONE: Record<CalloutTone, { label: string; dot: string }> = {
+  note: { label: "Note", dot: "bg-gold" },
+  warning: { label: "Careful", dot: "bg-danger" },
+  result: { label: "Result", dot: "bg-gold-bright" },
 };
 
 export function Callout({
@@ -28,15 +25,15 @@ export function Callout({
   const config = CALLOUT_TONE[tone];
 
   return (
-    <aside className="rounded-panel border-line bg-surface my-6 border p-5">
-      <p className="text-micro text-ink-3 flex items-center gap-2">
+    <aside className="rounded-panel border-line bg-surface-2 my-6 border p-5">
+      <p className="text-ink m-0! flex items-center gap-2.5 text-sm font-medium">
         <span
           aria-hidden="true"
-          className={cn("h-1.5 w-1.5 rounded-full", config.dot)}
+          className={cn("size-1.5 rounded-full", config.dot)}
         />
-        <span className={config.text}>{title ?? config.label}</span>
+        {title ?? config.label}
       </p>
-      <div className="text-ink-2 mt-3 text-sm [&>*:first-child]:mt-0 [&>*:last-child]:mb-0">
+      <div className="text-ink-2 mt-2 text-sm [&>*:first-child]:mt-0 [&>*:last-child]:mb-0">
         {children}
       </div>
     </aside>
@@ -61,10 +58,14 @@ export function Metric({
   detail?: string;
 }) {
   return (
-    <div className="rounded-panel border-line bg-surface-2 border p-4">
-      <p className="text-h2 text-ink font-semibold">{value}</p>
-      <p className="text-micro text-ink-3 mt-1">{label}</p>
-      {detail ? <p className="text-meta text-ink-2 mt-2">{detail}</p> : null}
+    <div>
+      <p className="text-h2 text-ink m-0! font-sans font-semibold tracking-[-0.024em]">
+        {value}
+      </p>
+      <p className="text-meta text-ink-3 m-0!">{label}</p>
+      {detail ? (
+        <p className="text-meta text-ink-2 mt-1! mb-0!">{detail}</p>
+      ) : null}
     </div>
   );
 }
@@ -72,7 +73,7 @@ export function Metric({
 /** A responsive row of metrics. */
 export function MetricGrid({ children }: { children: ReactNode }) {
   return (
-    <div className="my-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="my-6 grid grid-cols-2 gap-x-5 gap-y-6 sm:grid-cols-3">
       {children}
     </div>
   );
@@ -121,8 +122,8 @@ export function Figure({
 /* -------------------------------------------------------------------------- */
 
 /**
- * An ordered sequence. Numbering is real text, not decoration, because the
- * order is the information.
+ * An ordered sequence, drawn with the same bullet dots as the Experience
+ * entries. It stays an `ol`, so assistive tech still announces the position.
  */
 export function Steps({ children }: { children: ReactNode }) {
   return <ol className="my-6 flex list-none flex-col gap-4 p-0">{children}</ol>;
@@ -136,13 +137,13 @@ export function Step({
   children?: ReactNode;
 }) {
   return (
-    <li className="grid grid-cols-[auto_1fr] gap-4">
+    <li className="m-0 grid grid-cols-[auto_1fr] gap-3 p-0">
       <span
         aria-hidden="true"
-        className="bg-amber mt-1 block h-2 w-2 translate-y-1 rounded-full"
+        className="bg-gold mt-[0.6em] block size-1.5 rounded-full"
       />
       <div>
-        <p className="text-ink text-sm font-medium">{title}</p>
+        <p className="text-ink m-0! text-sm font-medium">{title}</p>
         {children ? (
           <div className="text-ink-2 mt-1 text-sm [&>*:first-child]:mt-0 [&>*:last-child]:mb-0">
             {children}
@@ -157,29 +158,16 @@ export function Step({
 /* Table                                                                      */
 /* -------------------------------------------------------------------------- */
 
+/**
+ * Tables sit open on the page with a hairline under each row, which the prose
+ * styles in `globals.css` draw. Only the scroll container is added here, so a
+ * wide table scrolls inside the column instead of pushing the page sideways.
+ */
 function TableWrapper({ children }: { children: ReactNode }) {
   return (
-    <div className="rounded-panel border-line bg-surface my-6 overflow-x-auto border">
-      <table className="w-full border-collapse text-sm">{children}</table>
+    <div className="my-6 overflow-x-auto">
+      <table>{children}</table>
     </div>
-  );
-}
-
-function Th(props: ComponentProps<"th">) {
-  return (
-    <th
-      {...props}
-      className="border-line-strong bg-surface-2 text-micro text-ink-3 border-b px-3 py-2 text-left"
-    />
-  );
-}
-
-function Td(props: ComponentProps<"td">) {
-  return (
-    <td
-      {...props}
-      className="border-line text-ink-2 border-b px-3 py-2 align-top last:border-0"
-    />
   );
 }
 
@@ -199,7 +187,5 @@ export const mdxComponents = {
   Steps,
   Step,
   table: TableWrapper,
-  th: Th,
-  td: Td,
   hr: Hr,
 };

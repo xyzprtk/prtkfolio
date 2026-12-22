@@ -1,5 +1,6 @@
 import { IconBrandGithub } from "@tabler/icons-react";
 
+import { ActionLink } from "@/components/ui/ActionLink";
 import { getContributions, toWeeks } from "@/lib/github";
 import { site } from "@/lib/site";
 
@@ -22,6 +23,8 @@ const LEVEL_LABEL = [
  * which pinned it at 686px and left dead space to the right. Columns are now
  * `minmax(0, 1fr)` so the cells scale with the container. A 28rem minimum width
  * keeps them legible on phones, where the grid scrolls horizontally instead.
+ * The scroller is `rtl` and the grid inside it `ltr`, so it opens on the most
+ * recent weeks without any script.
  *
  * The grid sits directly on the page with no box around it. The unlit cells
  * (the `--dot-off` token) keep the empty days visible, so the grid still reads
@@ -36,8 +39,11 @@ export async function GithubPanel() {
 
   return (
     <div className="flex flex-col gap-5">
-      <div className="overflow-x-auto">
-        <div className="grid w-full min-w-[28rem] [grid-auto-columns:minmax(0,1fr)] grid-flow-col grid-rows-7 gap-[3px] lg:gap-[5px]">
+      <div dir="rtl" className="overflow-x-auto">
+        <div
+          dir="ltr"
+          className="grid w-full min-w-[28rem] [grid-auto-columns:minmax(0,1fr)] grid-flow-col grid-rows-7 gap-[3px] lg:gap-[5px]"
+        >
           {weeks.map((week, weekIndex) =>
             week.days.map((day, dayIndex) => {
               // Linear position in the grid, used only to offset the stagger.
@@ -88,15 +94,10 @@ export async function GithubPanel() {
           <span>More</span>
         </div>
 
-        <a
-          href={site.socials.github}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-meta text-ink-2 hover:text-amber inline-flex items-center gap-2 transition-colors"
-        >
+        <ActionLink href={site.socials.github}>
           <IconBrandGithub size={15} stroke={1.5} aria-hidden="true" />
           {site.githubHandle}
-        </a>
+        </ActionLink>
       </div>
 
       <p className="sr-only">

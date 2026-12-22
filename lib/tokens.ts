@@ -19,13 +19,10 @@ export const tokens = {
   line: "rgba(237, 237, 240, 0.10)",
   lineStrong: "rgba(237, 237, 240, 0.18)",
   dotOff: "#1E1E1E",
-  /** Reads gold. Keeps the `amber` key until the dot-matrix system is removed. */
-  amber: "#C8A961",
-  amberBright: "#E0C489",
-  amberDeep: "#8A7442",
+  gold: "#C8A961",
+  goldBright: "#E0C489",
   /** GitHub's own green, for the contribution ramp and repo status labels. */
   green: "#6FA97C",
-  greenDim: "#3B5F45",
   danger: "#FF6B6B",
   /** Used by the Shiki theme, which needs an explicit transparent background. */
   transparent: "#00000000",

@@ -43,7 +43,7 @@ export function SocialRow() {
   }
 
   const square =
-    "border-line text-ink-2 hover:border-line-strong hover:text-amber focus-visible:text-amber inline-flex size-10 items-center justify-center rounded-panel border transition-colors";
+    "border-line text-ink-2 hover:border-line-strong hover:text-gold focus-visible:text-gold inline-flex size-10 items-center justify-center rounded-panel border transition-colors";
 
   return (
     <div className="relative flex items-center gap-2">
@@ -101,7 +101,7 @@ export function SocialRow() {
       */}
       <span
         role="status"
-        className="text-meta text-amber pointer-events-none ml-1 transition-opacity duration-150"
+        className="text-meta text-gold pointer-events-none ml-1 transition-opacity duration-150"
         style={{ opacity: copied ? 1 : 0 }}
       >
         {copied ? "Email copied" : ""}

@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { IconArrowLeft } from "@tabler/icons-react";
-import Link from "next/link";
 
 import { getAllPosts } from "@/lib/content";
 import { Container } from "@/components/layout/Container";
+import { ActionLink } from "@/components/ui/ActionLink";
 import { BlogCard } from "@/components/blog/BlogCard";
 
 export const metadata: Metadata = {
@@ -17,7 +17,7 @@ export default function BlogPage() {
   const posts = getAllPosts();
 
   return (
-    <Container className="py-12 md:py-16">
+    <Container className="pt-12 pb-8 md:pt-16 md:pb-10">
       <header className="flex flex-col gap-4">
         <h1 className="text-h2 text-ink md:text-display font-semibold">
           Writing
@@ -37,13 +37,10 @@ export default function BlogPage() {
       </div>
 
       <div className="mt-10">
-        <Link
-          href="/"
-          className="text-meta text-ink-2 hover:text-amber inline-flex items-center gap-2 transition-colors"
-        >
+        <ActionLink href="/">
           <IconArrowLeft size={16} stroke={1.5} aria-hidden="true" />
           Home
-        </Link>
+        </ActionLink>
       </div>
     </Container>
   );

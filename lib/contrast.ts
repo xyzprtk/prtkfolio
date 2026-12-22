@@ -49,10 +49,3 @@ export function levelNormal(ratio: number): "AAA" | "AA" | "fail" {
   if (ratio >= 4.5) return "AA";
   return "fail";
 }
-
-/** WCAG 2.2 level for large text (24px+, or 18.66px+ bold). */
-export function levelLarge(ratio: number): "AAA" | "AA" | "fail" {
-  if (ratio >= 4.5) return "AAA";
-  if (ratio >= 3) return "AA";
-  return "fail";
-}

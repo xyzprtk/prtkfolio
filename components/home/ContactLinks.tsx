@@ -13,19 +13,19 @@ const LINKS = [
   {
     href: site.socials.github,
     label: "GitHub",
-    value: site.githubHandle,
+    value: site.handles.github,
     Icon: IconBrandGithub,
   },
   {
     href: site.socials.x,
     label: "X",
-    value: "@xyzprtk",
+    value: site.handles.x,
     Icon: IconBrandX,
   },
   {
     href: site.socials.linkedin,
     label: "LinkedIn",
-    value: "in/xyzprtk",
+    value: site.handles.linkedin,
     Icon: IconBrandLinkedin,
   },
   {
@@ -63,7 +63,7 @@ export function ContactLinks() {
             {...(href.startsWith("mailto")
               ? {}
               : { target: "_blank", rel: "noopener noreferrer" })}
-            className="dot-link text-ink hover:text-amber transition-colors"
+            className="dot-link text-ink hover:text-gold transition-colors"
           >
             {label}
           </a>
@@ -71,12 +71,7 @@ export function ContactLinks() {
           <span className="text-meta text-ink-3">{value}</span>
 
           {label === "Email" ? (
-            <CopyButton
-              text={site.email}
-              label="Copy"
-              copiedLabel="Copied"
-              className="ml-auto"
-            />
+            <CopyButton text={site.email} label="Copy" copiedLabel="Copied" />
           ) : null}
         </li>
       ))}

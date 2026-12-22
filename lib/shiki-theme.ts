@@ -4,7 +4,7 @@ import { tokens } from "./tokens";
 /**
  * Token rules for the code theme.
  *
- * Deliberately restrained: amber, three neutrals, and the functional danger red.
+ * Deliberately restrained: gold, three neutrals, and the functional danger red.
  * No second hue, so highlighted code cannot smuggle a second accent into the
  * page.
  */
@@ -23,11 +23,11 @@ const RULES: ThemeRegistrationRaw["settings"] = [
       "storage.type",
       "storage.modifier",
     ],
-    settings: { foreground: tokens.amber },
+    settings: { foreground: tokens.gold },
   },
   {
     scope: ["string", "punctuation.definition.string", "constant.other.symbol"],
-    settings: { foreground: tokens.amberBright },
+    settings: { foreground: tokens.goldBright },
   },
   {
     scope: ["constant.numeric", "constant.language", "constant.character"],
@@ -40,7 +40,7 @@ const RULES: ThemeRegistrationRaw["settings"] = [
       "meta.function-call",
       "variable.function",
     ],
-    settings: { foreground: tokens.amber },
+    settings: { foreground: tokens.gold },
   },
   {
     scope: [
@@ -55,7 +55,7 @@ const RULES: ThemeRegistrationRaw["settings"] = [
   },
   {
     scope: ["entity.other.attribute-name"],
-    settings: { foreground: tokens.amberBright },
+    settings: { foreground: tokens.goldBright },
   },
   {
     scope: [
@@ -94,7 +94,7 @@ const RULES: ThemeRegistrationRaw["settings"] = [
   },
   {
     scope: ["markup.inserted", "diff.inserted"],
-    settings: { foreground: tokens.amberBright },
+    settings: { foreground: tokens.goldBright },
   },
   {
     scope: ["markup.deleted", "diff.deleted"],
@@ -103,20 +103,20 @@ const RULES: ThemeRegistrationRaw["settings"] = [
 ];
 
 /**
- * The code theme, hand-built so code blocks belong to the dot-matrix palette
+ * The code theme, hand-built so code blocks belong to the site palette
  * instead of shipping a stock Shiki theme.
  *
  * `settings` and `tokenColors` carry the same rules on purpose.
  * `rehype-pretty-code` detects a JSON theme with
  * `Object.hasOwn(theme, "tokenColors")`. Without that own property it treats a
  * single theme object as a multi-theme map and the build fails with
- * "Theme `dotmatrix-amber` is not included in this bundle". Shiki reads
+ * "Theme `prtk-gold` is not included in this bundle". Shiki reads
  * `tokenColors` only as a fallback for `settings`, so the two agree.
  *
  * Background is transparent so the block inherits our surface and border.
  */
-export const amberShikiTheme: ThemeRegistrationRaw = {
-  name: "dotmatrix-amber",
+export const shikiTheme: ThemeRegistrationRaw = {
+  name: "prtk-gold",
   type: "dark",
   fg: tokens.text2,
   bg: "transparent",

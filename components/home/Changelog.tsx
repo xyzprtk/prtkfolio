@@ -2,7 +2,7 @@
 
 import type { CSSProperties, ReactNode } from "react";
 
-import { Cursor } from "@/components/dotmatrix";
+import { Cursor } from "@/components/home/Cursor";
 import { site } from "@/lib/site";
 
 /** Referenced by the trigger's `aria-controls`. */
@@ -50,7 +50,7 @@ function Line({ i, children }: { i: number; children: ReactNode }) {
     >
       <span
         aria-hidden="true"
-        className="bg-amber mt-[0.6em] block size-1.5 rounded-full"
+        className="bg-gold mt-[0.6em] block size-1.5 rounded-full"
       />
       <span className="text-ink-2">{children}</span>
     </li>
@@ -119,7 +119,7 @@ export function ChangelogTrigger({ open, onToggle }: ChangelogTriggerProps) {
         aria-expanded={open}
         aria-controls={CHANGELOG_PANEL_ID}
         aria-label={site.age}
-        className="text-ink-3 text-body hover:text-amber focus-visible:text-amber cursor-pointer font-normal transition-colors"
+        className="text-ink-3 text-body hover:text-gold focus-visible:text-gold cursor-pointer font-normal transition-colors"
       >
         <span className="inline-grid leading-none">
           <span className="dot-link dot-link-solid col-start-1 row-start-1 justify-self-start transition duration-150 ease-out group-focus-within/age:-translate-y-1 group-focus-within/age:opacity-0 group-hover/age:-translate-y-1 group-hover/age:opacity-0">
@@ -178,7 +178,7 @@ export function ChangelogPanel({ open }: { open: boolean }) {
           </p>
           <p
             data-stream
-            className="text-amber"
+            className="text-gold"
             style={{ "--i": 1 } as CSSProperties}
           >
             v{site.age}.0
@@ -223,7 +223,7 @@ export function ChangelogPanel({ open }: { open: boolean }) {
                   href={repo(build.name)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="dot-link text-ink hover:text-amber transition-colors"
+                  className="dot-link text-ink hover:text-gold transition-colors"
                 >
                   {build.name}
                 </a>
