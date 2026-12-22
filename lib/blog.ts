@@ -71,7 +71,7 @@ export function getBlogBySlug(slug: string): BlogPost | null {
       content,
       readingTime
     };
-  } catch (error) {
+  } catch {
     return null;
   }
 }

@@ -1,6 +1,7 @@
 import ExperienceContent from "./ExperienceContent";
 import ProfileCard from "./ProfileCard";
 import BannerImage from "./BannerImage";
+import Link from "next/link";
 import { Trocchi } from "next/font/google";
 import SectionBorder from "./SectionBorder";
 import GithubGraph from "./GithubContributions";
@@ -36,7 +37,7 @@ export default function HeroSection() {
   Currently expanding into <strong>LLM applications</strong> and <strong>RAG systems</strong>. Working with embeddings, vector databases, prompt engineering, retrieval augmentation.
   <br></br>
   <br></br>
-  I write documentation and technical posts on methods, implementations, and results. More about my writings <a href="/blog" className="dark:text-white/80 text-black/80 font-bold">here</a>.
+  I write documentation and technical posts on methods, implementations, and results. More about my writings <Link href="/blog" className="dark:text-white/80 text-black/80 font-bold">here</Link>.
                     </p>
                 </div>
                 <SectionBorder className="mt-6" />

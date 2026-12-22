@@ -1,10 +1,10 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
 import { GitHubCalendar } from "react-github-calendar";
 import { useTheme } from "next-themes";
 import { Trocchi } from "next/font/google";
 import { cn } from "@/lib/utils";
+import { useMounted } from "@/lib/use-mounted";
 
 const trocchi = Trocchi({
   variable: "--font-trocchi",
@@ -14,11 +14,7 @@ const trocchi = Trocchi({
 
 export default function GithubGraph() {
   const { theme, systemTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = useMounted();
 
   const currentTheme = theme === "system" ? systemTheme : theme;
   const explicitTheme = {

@@ -18,7 +18,7 @@ export default function BookCall() {
       {/* Text Section */}
       <div className={cn("text-center space-y-2", trocchi.className)}>
         <p className="text-lg sm:text-xl text-foreground/60 italic">
-        If you're still reading, you're probably curious about my work.
+        If you&apos;re still reading, you&apos;re probably curious about my work.
         </p>
       </div>
 
