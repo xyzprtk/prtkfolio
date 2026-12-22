@@ -2,8 +2,8 @@
 
 import Image from 'next/image'
 import { useTheme } from 'next-themes'
-import { useEffect, useState } from 'react'
 import BannerOverlay from '@/components/BannerOverlay'
+import { useMounted } from '@/lib/use-mounted'
 
 interface BannerSectionProps {
   quote?: string
@@ -15,11 +15,8 @@ export default function BannerSection({
   bannerImage
 }: BannerSectionProps) {
   const { theme, resolvedTheme } = useTheme()
-  const [mounted, setMounted] = useState(false)
   //Prevent hydration mismatch
-  useEffect(() => {
-    setMounted(true)
-  }, [])
+  const mounted = useMounted()
 
   const currentTheme = mounted ? (resolvedTheme || theme) : 'dark'
   const defaultImage = currentTheme === 'dark' ? '/rocket.png' : '/rocket-light.png'

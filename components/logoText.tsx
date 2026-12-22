@@ -1,10 +1,5 @@
-import { Pixelify_Sans , Trocchi} from "next/font/google";
+import { Trocchi } from "next/font/google";
 import Link from "next/link";
-
-const pixelifySans = Pixelify_Sans({
-  subsets: ["latin"],
-  weight: ["400"],
-});
 
 const trocchi = Trocchi({
   subsets: ["latin"],

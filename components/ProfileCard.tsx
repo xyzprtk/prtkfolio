@@ -1,5 +1,4 @@
 'use client';
-import { Trocchi } from "next/font/google";
 import {IconBrandLinkedin, IconBrandX, IconPaperclip, IconMapPinFilled } from "@tabler/icons-react";
 import Image from "next/image";
 
@@ -7,7 +6,6 @@ interface ProfileHeaderProps {
   name?: string
   age?: string
   title?: string
-  profileImage?: string
   socialLinks?: {
     twitter?: string
     resume?: string
@@ -18,17 +16,10 @@ interface ProfileHeaderProps {
   fontSize?: number
 }
 
-const trochchi = Trocchi({
-  variable: "--font-trocchi",
-  subsets: ["latin"],
-  weight: ["400"],
-});
-
 export default function ProfileHeader({
   name = "Pratheek Nistala",
   age = "23",
   title = "Data Scientist • Machine Learning",
-  profileImage = "/profile.png",
   socialLinks = {
     twitter: "https://x.com/xyzprtk",
     github: "https://github.com/xyzprtk",

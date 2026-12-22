@@ -1,15 +1,9 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Trocchi } from "next/font/google";
+import { Geist_Mono, Trocchi } from "next/font/google";
 import "./globals.css";
 import { Providers } from "./providers";
 import NavbarComponent from "@/components/NavBar";
 import GridPatternBackground from "@/components/ui/grid-pattern-background";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-  display: "swap", // SEO: Prevent layout shift
-});
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
