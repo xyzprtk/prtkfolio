@@ -33,6 +33,21 @@ const postSchema = z.object({
   draft: z.boolean().default(false),
 });
 
+/**
+ * The glyph in a project's tile. Projects have no logos, so each one names the
+ * closest generic icon. `components/work/ProjectEntry.tsx` maps the name to the
+ * component.
+ */
+export const PROJECT_ICONS = [
+  "chart",
+  "scale",
+  "terminal",
+  "cart",
+  "brain",
+  "message",
+  "card",
+] as const;
+
 const projectSchema = z.object({
   title: z.string().min(1),
   date: isoDate,
@@ -49,6 +64,7 @@ const projectSchema = z.object({
   featured: z.boolean().default(false),
   order: z.number().int().default(99),
   coldStart: z.boolean().default(false),
+  icon: z.enum(PROJECT_ICONS).default("chart"),
   draft: z.boolean().default(false),
 });
 

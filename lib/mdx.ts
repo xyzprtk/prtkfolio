@@ -6,10 +6,10 @@ import rehypePrettyCode, {
 import rehypeSlug from "rehype-slug";
 import remarkGfm from "remark-gfm";
 
-import { amberShikiTheme } from "./shiki-theme";
+import { shikiTheme } from "./shiki-theme";
 
 const prettyCodeOptions: PrettyCodeOptions = {
-  theme: amberShikiTheme,
+  theme: shikiTheme,
   // Let the block inherit our surface and border instead of Shiki's own bg.
   keepBackground: false,
   defaultLang: { block: "text", inline: "text" },

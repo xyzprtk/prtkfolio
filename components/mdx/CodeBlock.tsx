@@ -30,9 +30,7 @@ export function CodeBlock({
   return (
     <div className="not-prose">
       <div className="border-line bg-surface-2 flex items-center justify-between gap-3 border-b px-3 py-2">
-        <span className="text-micro text-ink-3 truncate uppercase">
-          {heading}
-        </span>
+        <span className="text-micro text-ink-3 truncate">{heading}</span>
         <CopyButton
           getText={() => preRef.current?.textContent ?? ""}
           label="Copy"

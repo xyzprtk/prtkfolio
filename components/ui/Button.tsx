@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 /**
  * The one button in the system. Flat, square-cornered, no glow.
  *
- * `primary` is the single amber CTA. Only one primary action per page.
+ * `primary` is the single gold CTA. Only one primary action per page.
  * Labels never wrap: if a label does not fit, shorten it.
  */
 export const buttonVariants = cva(
@@ -13,10 +13,10 @@ export const buttonVariants = cva(
   {
     variants: {
       variant: {
-        primary: "border border-amber bg-amber text-bg hover:bg-amber-bright",
+        primary: "border border-gold bg-gold text-bg hover:bg-gold-bright",
         secondary:
-          "border border-line text-ink-2 hover:border-line-strong hover:text-amber",
-        ghost: "text-ink-2 hover:bg-amber-wash hover:text-amber",
+          "border border-line text-ink-2 hover:border-line-strong hover:text-gold",
+        ghost: "text-ink-2 hover:bg-gold-wash hover:text-gold",
       },
       size: {
         sm: "h-9 px-3 text-meta",

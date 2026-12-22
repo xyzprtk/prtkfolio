@@ -1,16 +1,17 @@
 import { OG_CONTENT_TYPE, OG_SIZE, renderOgImage } from "@/lib/og";
+import { site } from "@/lib/site";
 
 export const runtime = "nodejs";
-export const alt = "Pratheek Nistala, Data Scientist and Engineer";
+export const alt =
+  "Pratheek Nistala, machine learning consultant working on recommendation systems";
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 
 export default function Image() {
   return renderOgImage({
-    eyebrow: "DATA SCIENTIST / ENGINEER",
-    title:
-      "Credit risk models, machine learning pipelines, and the tools around them.",
+    title: "Machine learning that has to survive production.",
     subtitle:
-      "Case studies, technical writing, and a 15-minute chat if you want one.",
+      "Recommendation systems at H&M Group, credit risk scorecards at Dun and Bradstreet.",
+    meta: [site.role, site.location],
   });
 }

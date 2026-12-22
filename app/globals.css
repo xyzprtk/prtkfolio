@@ -3,42 +3,57 @@
 
 /* =============================================================================
    prtkfolio-revamp design tokens
-   Dark only. Geist Mono only. One accent: amber LED.
+   Dark only. Geist for headings, Geist Mono for everything else. One accent,
+   gold, plus brand colour on logos and green on contribution data.
 
    This file is the single source of truth for color. No component may hardcode
-   a hex value. `lib/shiki-theme.ts` is the only other place a hex is allowed,
-   because Shiki needs a literal theme object.
+   a hex value. `lib/tokens.ts` is the only other place a hex is allowed, for
+   the consumers that cannot read CSS variables.
    ============================================================================= */
 
 :root {
   /* Surfaces -----------------------------------------------------------------
-     Never pure black. Depth comes from four steps of near-black, not shadows. */
-  --bg: #08080a;
-  --surface: #0e0e11;
-  --surface-2: #141419;
+     Sampled from the source video: the page background is #111013, and an
+     expanded accordion card is #212121. Never pure black. */
+  --bg: #111013;
+  --surface: #212121;
+  --surface-2: #1a1a1a;
 
   /* Text ---------------------------------------------------------------------
-     --text     ~17:1 on --bg
-     --text-2   ~8.5:1 on --bg  (AAA for body)
-     --text-3   ~5.8:1 on --bg  (AA; never below 13px) */
-  --text: #f2f2f5;
-  --text-2: #a8a8b3;
-  --text-3: #8a8a94;
+     Three tiers, every one of them AA or better on the LIGHTEST surface a tier
+     is allowed to sit on, which is the #212121 card. Tiers are set against the
+     card, not the page: a value that only passes on --bg becomes a landmine the
+     moment someone puts it in a card.
+
+       --text    16.2:1 on --bg   13.8:1 on card   AAA
+       --text-2   7.4:1 on --bg    6.2:1 on card   AAA
+       --text-3   5.6:1 on --bg    4.7:1 on card   AA
+
+     The source video's tertiary grey (#5F5F66) measured 3.0:1 on its own
+     background, so it and the body grey were both lifted to clear AA. */
+  --text: #ededf0;
+  --text-2: #a0a0a8;
+  --text-3: #8b8b93;
 
   /* Lines -------------------------------------------------------------------- */
-  --line: rgba(242, 242, 245, 0.1);
-  --line-strong: rgba(242, 242, 245, 0.18);
+  --line: rgba(237, 237, 240, 0.1);
+  --line-strong: rgba(237, 237, 240, 0.18);
 
   /* Dots ---------------------------------------------------------------------
-     --dot-off is the unlit pixel in the lattice, the glyph engine, and the
-     contribution heatmap. */
-  --dot-off: #1e1e24;
+     --dot-off is an empty day in the contribution grid. */
+  --dot-off: #1e1e1e;
 
-  /* Accent (the only hue) ----------------------------------------------------- */
-  --amber: #ffb000;
-  --amber-bright: #ffd070;
-  --amber-deep: #c77f00;
-  --amber-wash: rgba(255, 176, 0, 0.1);
+  /* Accent -------------------------------------------------------------------
+     Used sparingly: hover and focus states, bullet dots, the three dots in a
+     section heading, prose links, and the primary button. */
+  --gold: #c8a961;
+  --gold-bright: #e0c489;
+  --gold-wash: rgba(200, 169, 97, 0.1);
+
+  /* Data semantics -----------------------------------------------------------
+     GitHub's own green, for the contribution ramp and the repo status labels.
+     This is a data colour, not a second brand hue: nothing decorative is green. */
+  --green: #6fa97c;
 
   /* Functional only. Never decorative. --------------------------------------- */
   --danger: #ff6b6b;
@@ -54,7 +69,7 @@
 }
 
 @theme inline {
-  /* Color utilities: bg-bg, text-ink-2, border-line, text-amber, ... */
+  /* Color utilities: bg-bg, text-ink-2, border-line, text-gold, ... */
   --color-bg: var(--bg);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
@@ -64,42 +79,63 @@
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
   --color-dot-off: var(--dot-off);
-  --color-amber: var(--amber);
-  --color-amber-bright: var(--amber-bright);
-  --color-amber-deep: var(--amber-deep);
-  --color-amber-wash: var(--amber-wash);
+  --color-gold: var(--gold);
+  --color-gold-bright: var(--gold-bright);
+  --color-gold-wash: var(--gold-wash);
+  --color-green: var(--green);
   --color-danger: var(--danger);
 
-  /* One family. font-sans intentionally resolves to Geist Mono so an
-     accidental `font-sans` still lands on brand. */
-  --font-mono: var(--font-geist-mono);
-  --font-sans: var(--font-geist-mono);
+  /* Two families, split by role rather than by default. Geist Sans is the
+     heading voice, Geist Mono is everything else: body copy, meta, nav, code.
+     The split is applied to the heading elements in `@layer base`, so
+     `font-sans` here still means what it says.
 
-  /* Type scale */
-  --text-display: clamp(2.25rem, 6vw, 3.75rem);
-  --text-display--line-height: 1.05;
-  --text-display--letter-spacing: -0.02em;
-  --text-h2: clamp(1.375rem, 2.5vw, 1.75rem);
+     The mono stack repeats the system fallbacks the base layer gives `body`, so
+     `font-mono` and the inherited body font resolve to the same stack. Anything
+     inside a heading has to opt back in with `font-mono`, and it should land on
+     exactly the same family chain as everything else. */
+  --font-sans: var(--font-geist-sans);
+  --font-mono:
+    var(--font-geist-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  /* Type scale ----------------------------------------------------------------
+     Looser than the previous system. The source video pairs muted body copy
+     with a line-height near 1.8 and reserves bright text for names and links.
+
+     The scale carries size and leading only. Tracking belongs to the heading,
+     not to the size, so it lives on the heading elements in `@layer base`.
+     Keeping it off the tokens is what lets article headings get it too: the
+     typography plugin sizes its own h2 and h3, so a `--text-h2` letter-spacing
+     would never reach them.
+
+     The body sizes declare `normal` on purpose. Body-scale text nested inside a
+     heading would otherwise inherit the heading's negative value, which is how
+     the age beside the name on the home page ended up tracked at -0.064em. */
+  --text-display: clamp(1.75rem, 4vw, 2.125rem);
+  --text-display--line-height: 1.15;
+  --text-h2: clamp(1.5rem, 3vw, 1.875rem);
   --text-h2--line-height: 1.2;
-  --text-h2--letter-spacing: -0.01em;
-  --text-h3: 1.125rem;
+  --text-h3: 1.25rem;
   --text-h3--line-height: 1.35;
-  --text-body: 1rem;
-  --text-body--line-height: 1.7;
-  --text-prose: 1.03125rem;
-  --text-prose--line-height: 1.75;
-  --text-sm: 0.875rem;
-  --text-sm--line-height: 1.55;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.8;
+  --text-body--letter-spacing: normal;
+  --text-prose: 1.0625rem;
+  --text-prose--line-height: 1.8;
+  --text-prose--letter-spacing: normal;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.6;
+  --text-sm--letter-spacing: normal;
   --text-meta: 0.8125rem;
   --text-meta--line-height: 1.5;
-  --text-meta--letter-spacing: 0.02em;
-  --text-micro: 0.6875rem;
-  --text-micro--line-height: 1.4;
-  --text-micro--letter-spacing: 0.08em;
+  --text-meta--letter-spacing: normal;
+  --text-micro: 0.75rem;
+  --text-micro--line-height: 1.45;
+  --text-micro--letter-spacing: 0.01em;
 
-  /* One radius scale, sharp. Hardware, not SaaS.
-     rounded-panel -> 2px. Nothing else is allowed. */
-  --radius-panel: 2px;
+  /* One radius for every square corner: tiles, chips, buttons, code blocks.
+     Anything round uses rounded-full. */
+  --radius-panel: 6px;
 
   /* max-w-frame -> var(--frame-max). The outer device width. */
   --container-frame: var(--frame-max);
@@ -121,33 +157,63 @@
   body {
     background-color: var(--bg);
     color: var(--text);
+    /* Everything that is not a heading is mono. */
     font-family:
       var(--font-geist-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
     font-size: var(--text-body);
-    line-height: 1.7;
+    line-height: 1.8;
     font-variant-numeric: tabular-nums;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
 
-  /* Headings never use weight as the only hierarchy cue. */
+  /* Headings take Geist Sans, and tracking that tightens as the type grows. No
+     utility sets a font family or a letter-spacing on a heading, so the base
+     layer is safe here.
+
+     The values step by 0.008. They were picked off a rendered sweep of 0 to
+     -0.048: zero reads slack at every size, and -0.04 and beyond crowds, with
+     the H and the ampersand in "H&M" merging at h3. */
   h1,
   h2,
   h3,
   h4 {
     color: var(--text);
+    font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+    font-weight: 600;
     text-wrap: pretty;
+  }
+
+  h1 {
+    letter-spacing: -0.032em;
+  }
+
+  h2 {
+    letter-spacing: -0.024em;
+  }
+
+  h3,
+  h4 {
+    letter-spacing: -0.016em;
+  }
+
+  code,
+  kbd,
+  pre,
+  samp {
+    font-family:
+      var(--font-geist-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
   }
 
   /* One focus treatment for the whole site. Never `outline: none`. */
   :focus-visible {
-    outline: 2px solid var(--amber);
+    outline: 2px solid var(--gold);
     outline-offset: 2px;
     border-radius: var(--radius-panel);
   }
 
   ::selection {
-    background: var(--amber);
+    background: var(--gold);
     color: var(--bg);
   }
 
@@ -199,39 +265,26 @@
   }
 
   /* GitHub contribution heatmap.
-     Unlit cells are the same dot colour as the glyph lattice, so the panel
-     reads as one more piece of hardware. Lit cells use the amber ramp, which is
-     the only hue on the site. */
+     Unlit cells sit just above the page background, and the lit ramp is
+     GitHub's own green at four steps. The accent stays gold: this is a data
+     colour, and nothing decorative on the page is green. */
   .contrib-cell {
     background-color: var(--dot-off);
   }
   .contrib-cell[data-level="1"] {
-    background-color: color-mix(in oklab, var(--amber) 26%, var(--dot-off));
+    background-color: color-mix(in oklab, var(--green) 26%, var(--bg));
   }
   .contrib-cell[data-level="2"] {
-    background-color: color-mix(in oklab, var(--amber) 48%, var(--dot-off));
+    background-color: color-mix(in oklab, var(--green) 48%, var(--bg));
   }
   .contrib-cell[data-level="3"] {
-    background-color: color-mix(in oklab, var(--amber) 72%, var(--dot-off));
+    background-color: color-mix(in oklab, var(--green) 72%, var(--bg));
   }
   .contrib-cell[data-level="4"] {
-    background-color: var(--amber);
+    background-color: var(--green);
   }
 
-  /* A dotted horizontal rule. Cheaper and crisper than a repeating SVG. */
-  .dot-rule {
-    height: 2px;
-    background-image: radial-gradient(
-      circle,
-      var(--line-strong) 1px,
-      transparent 1.1px
-    );
-    background-size: 7px 2px;
-    background-repeat: repeat-x;
-    background-position: left center;
-  }
-
-  /* A dot-matrix link underline that grows from the left on hover. */
+  /* The dotted link underline, which grows from the left on hover. */
   .dot-link {
     position: relative;
   }
@@ -258,50 +311,51 @@
     transform: scaleX(1);
   }
 
-  /* The blinking block cursor. One per screen, maximum. */
-  .dot-cursor {
-    display: inline-block;
-    width: 0.6em;
-    height: 1em;
-    background: var(--amber);
-    vertical-align: text-bottom;
+  /*
+    Same underline, drawn at rest. The employer name in the identity card is a
+    link before the visitor does anything, so waiting for hover to reveal that
+    would hide the affordance. The animation is the dots sliding instead, which
+    only exists inside the no-preference query.
+  */
+  .dot-link-solid::after {
+    transform: scaleX(1);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .dot-link-solid:hover::after,
+    .dot-link-solid:focus-visible::after {
+      animation: dot-march 600ms linear infinite;
+    }
   }
 
   /*
-    Lit-dot boot reveal.
-    The default state is fully visible, so reduced-motion users and anyone with
-    CSS animations disabled see the final panel immediately. The animation only
-    exists inside the no-preference query.
+    The blinking text cursor: three trailing dots, one lit at a time. One per
+    screen, maximum.
+
+    They are period characters rather than a drawn bar, so each one lands in a
+    character cell and on the baseline with no alignment work at all. The lit
+    dot is gold and the other two sit at low opacity, so the row reads as an
+    ellipsis in every frame. Only the opacity changes while they blink, so the
+    dots never move or resize.
   */
+  .dot-cursor {
+    color: var(--gold);
+  }
+
   @media (prefers-reduced-motion: no-preference) {
-    .dot-boot .dot-px {
-      opacity: 0;
-      animation: dot-boot 380ms ease-out forwards;
-      animation-delay: calc(var(--i) * 4ms);
-    }
+    /*
+      A whole cycle is subtracted from every delay, so all three dots are
+      already running on the first frame and each one keeps its natural slot:
+      the first lights at 0, the second at 350ms, the third at 700ms.
 
-    .dot-cursor {
-      animation: dot-blink 1.05s steps(1, end) infinite;
-    }
-
-    .dot-scan::after {
-      content: "";
-      position: absolute;
-      inset-block: 0;
-      width: 30%;
-      background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(255, 176, 0, 0.14),
-        transparent
-      );
-      mix-blend-mode: screen;
-      animation: dot-scan 8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-    }
-
-    /* Paused when the panel has scrolled out of view or the tab is hidden. */
-    .dot-scan[data-paused="true"]::after {
-      animation-play-state: paused;
+      Without the shift, a dot waiting its turn sits at full opacity instead,
+      and the row opens with three lit dots that then settle. Shifting a
+      partial cycle instead reverses the chase, because a dot that is further
+      ahead in its cycle reaches its lit window sooner.
+    */
+    .dot-cursor-dot {
+      animation: dot-chase 1.05s steps(1, end) infinite;
+      animation-delay: calc(var(--i) * 350ms - 1.05s);
     }
 
     /* Cells only light up once the panel has entered the viewport, so the
@@ -312,11 +366,47 @@
     }
   }
 
+  /* The changelog panel. Closing is a transition rather than a removal:
+     `allow-discrete` keeps the element rendered for the length of the fade, so
+     the exit is seen. A browser without discrete transitions simply gets no
+     exit fade and everything else is unchanged. The open state is the visible
+     state, so reduced motion and anyone with CSS animations disabled sees the
+     whole panel at once. */
+  .changelog-panel {
+    display: none;
+    transition: display 220ms allow-discrete;
+  }
+
+  .changelog-panel[data-open] {
+    display: block;
+  }
+
+  .changelog-shell {
+    transition: opacity 200ms ease-out;
+  }
+
+  .changelog-panel:not([data-open]) .changelog-shell {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .changelog-panel[data-open] [data-stream] {
+      animation: changelog-line 320ms ease-out backwards;
+      animation-delay: calc(var(--i, 0) * 45ms);
+    }
+
+    /* The delay is longer than the label swap above it, so the release tag has
+       landed before the hint arrives. */
+    .tooltip-pop {
+      animation: tooltip-pop 140ms ease-out 200ms backwards;
+    }
+  }
+
   /* Anchor link appended to prose headings. Hidden until the heading is
      hovered or the anchor itself is focused, so it stays keyboard reachable. */
   .heading-anchor {
     margin-left: 0.4em;
-    color: var(--amber);
+    color: var(--gold);
     opacity: 0;
     text-decoration: none;
     transition: opacity 150ms ease-out;
@@ -328,39 +418,20 @@
   }
 }
 
-@keyframes dot-boot {
-  from {
-    opacity: 0;
-    fill: var(--amber-bright);
-  }
-  45% {
-    opacity: 1;
-    fill: var(--amber-bright);
-  }
+@keyframes dot-march {
   to {
-    opacity: 1;
-    fill: currentColor;
+    background-position-x: 5px;
   }
 }
 
-@keyframes dot-blink {
+@keyframes dot-chase {
   0%,
-  49% {
+  33% {
     opacity: 1;
   }
-  50%,
+  33.4%,
   100% {
-    opacity: 0;
-  }
-}
-
-@keyframes dot-scan {
-  0% {
-    transform: translateX(-120%);
-  }
-  55%,
-  100% {
-    transform: translateX(420%);
+    opacity: 0.35;
   }
 }
 
@@ -375,6 +446,20 @@
   }
 }
 
+@keyframes changelog-line {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+}
+
+@keyframes tooltip-pop {
+  from {
+    opacity: 0;
+    transform: translateX(-4px) scale(0.97);
+  }
+}
+
 /* Defensive: values above are gated behind `no-preference` in components, and
    this catches anything third-party that is not. */
 @media (prefers-reduced-motion: reduce) {
@@ -385,6 +470,14 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  /* `Reveal` server-renders its hidden starting style inline, because the
+     server cannot know this preference. `!important` is what beats an inline
+     style, so the content is in its final state from the first paint. */
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
 
@@ -403,15 +496,15 @@
   --tw-prose-body: var(--text-2);
   --tw-prose-headings: var(--text);
   --tw-prose-lead: var(--text-2);
-  --tw-prose-links: var(--amber);
+  --tw-prose-links: var(--gold);
   --tw-prose-bold: var(--text);
   --tw-prose-counters: var(--text-3);
-  --tw-prose-bullets: var(--line-strong);
+  --tw-prose-bullets: var(--gold);
   --tw-prose-hr: var(--line);
   --tw-prose-quotes: var(--text-2);
   --tw-prose-quote-borders: var(--line-strong);
   --tw-prose-captions: var(--text-3);
-  --tw-prose-code: var(--amber);
+  --tw-prose-code: var(--text);
   --tw-prose-pre-code: var(--text-2);
   --tw-prose-pre-bg: transparent;
   --tw-prose-th-borders: var(--line-strong);
@@ -429,12 +522,12 @@
 }
 
 .prose.prose-dot :where(a) {
-  text-decoration-color: color-mix(in oklab, var(--amber) 45%, transparent);
+  text-decoration-color: color-mix(in oklab, var(--gold) 45%, transparent);
   text-underline-offset: 3px;
 }
 
 .prose.prose-dot :where(code):not(:where(pre code)) {
-  background: var(--amber-wash);
+  background: var(--surface-2);
   border: 1px solid var(--line);
   border-radius: var(--radius-panel);
   padding: 0.1em 0.35em;
@@ -448,28 +541,48 @@
   content: none;
 }
 
-/* Headings in prose get a dotted rule above. It is a structure cue, not
-     decoration: it marks where a new section starts. h3 does not get one. */
-.prose.prose-dot :where(h2) {
-  position: relative;
-  margin-top: 3rem;
-  padding-top: 1.5rem;
-  font-weight: 600;
+/* 500 is the heaviest mono weight loaded. The plugin asks for 600, which the
+   browser would fake by smearing the 500. */
+.prose.prose-dot :where(strong, thead th) {
+  font-weight: 500;
 }
 
-.prose.prose-dot :where(h2)::before {
-  content: "";
-  position: absolute;
-  inset-inline: 0;
-  top: 0;
-  height: 2px;
-  background-image: radial-gradient(
-    circle,
-    var(--line-strong) 1px,
-    transparent 1.1px
-  );
-  background-size: 7px 2px;
-  background-repeat: repeat-x;
+/* The scroll wrapper owns the outer margin. Identifiers stay on one line in a
+   cell, and the table scrolls sideways when that makes it too wide. */
+.prose.prose-dot :where(table) {
+  margin: 0;
+  font-size: var(--text-meta);
+  line-height: 1.6;
+}
+
+@media (width >= 40rem) {
+  .prose.prose-dot :where(table) {
+    font-size: var(--text-sm);
+  }
+}
+
+.prose.prose-dot :where(thead th) {
+  color: var(--text-3);
+  font-size: var(--text-meta);
+}
+
+.prose.prose-dot :where(td code) {
+  white-space: nowrap;
+}
+
+/* A quote is set apart by the hairline alone: no italics, no added marks. */
+.prose.prose-dot :where(blockquote) {
+  border-inline-start-width: 1px;
+  font-style: normal;
+  font-weight: 400;
+  quotes: none;
+}
+
+/* Headings in prose are separated by space alone, with no rule above an h2.
+     The h2 takes the larger top margin, so a new section still reads as a break. */
+.prose.prose-dot :where(h2) {
+  margin-top: 3rem;
+  font-weight: 600;
 }
 
 .prose.prose-dot :where(h3) {
@@ -516,6 +629,6 @@
 .prose.prose-dot [data-highlighted-line] {
   margin-inline: -1.25rem;
   padding-inline: 1.25rem;
-  background: var(--amber-wash);
-  box-shadow: inset 2px 0 0 0 var(--amber);
+  background: var(--gold-wash);
+  box-shadow: inset 2px 0 0 0 var(--gold);
 }

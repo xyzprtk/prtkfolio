@@ -13,19 +13,19 @@ const LINKS = [
   {
     href: site.socials.github,
     label: "GitHub",
-    value: site.githubHandle,
+    value: site.handles.github,
     Icon: IconBrandGithub,
   },
   {
     href: site.socials.x,
     label: "X",
-    value: "@xyzprtk",
+    value: site.handles.x,
     Icon: IconBrandX,
   },
   {
     href: site.socials.linkedin,
     label: "LinkedIn",
-    value: "in/xyzprtk",
+    value: site.handles.linkedin,
     Icon: IconBrandLinkedin,
   },
   {
@@ -48,25 +48,22 @@ const LINKS = [
  */
 export function ContactLinks() {
   return (
-    <ul className="divide-line border-line divide-y border-t">
+    <ul className="flex flex-col gap-3">
       {LINKS.map(({ href, label, value, Icon }) => (
-        <li
-          key={label}
-          className="flex flex-wrap items-center gap-x-4 gap-y-2 py-4"
-        >
-          <Icon
-            size={17}
-            stroke={1.5}
+        <li key={label} className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <span
             aria-hidden="true"
-            className="text-amber shrink-0"
-          />
+            className="border-line text-ink-2 rounded-panel inline-flex size-10 shrink-0 items-center justify-center border"
+          >
+            <Icon size={17} stroke={1.5} aria-hidden="true" />
+          </span>
 
           <a
             href={href}
             {...(href.startsWith("mailto")
               ? {}
               : { target: "_blank", rel: "noopener noreferrer" })}
-            className="dot-link text-ink hover:text-amber transition-colors"
+            className="dot-link text-ink hover:text-gold transition-colors"
           >
             {label}
           </a>
@@ -74,12 +71,7 @@ export function ContactLinks() {
           <span className="text-meta text-ink-3">{value}</span>
 
           {label === "Email" ? (
-            <CopyButton
-              text={site.email}
-              label="Copy"
-              copiedLabel="Copied"
-              className="ml-auto"
-            />
+            <CopyButton text={site.email} label="Copy" copiedLabel="Copied" />
           ) : null}
         </li>
       ))}

@@ -1,5 +1,6 @@
 import { getAllPosts, getPostBySlug } from "@/lib/content";
 import { OG_CONTENT_TYPE, OG_SIZE, renderOgImage } from "@/lib/og";
+import { formatDate } from "@/lib/utils";
 
 export const runtime = "nodejs";
 export const alt = "An article on prtx.xyz";
@@ -20,14 +21,14 @@ export default async function Image({ params }: OgProps) {
 
   if (!post) {
     return renderOgImage({
-      eyebrow: "WRITING",
       title: "Post not found",
+      meta: ["Writing"],
     });
   }
 
   return renderOgImage({
-    eyebrow: `WRITING / ${post.readingTime.toUpperCase()}`,
     title: post.title,
     subtitle: post.description,
+    meta: ["Writing", formatDate(post.date), post.readingTime],
   });
 }

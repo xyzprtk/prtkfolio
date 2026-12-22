@@ -1,16 +1,22 @@
 # prtkfolio-revamp
 
-A dot-matrix rebuild of [prtx.xyz](https://prtx.xyz). Dark only, one font, one accent, one signature moment.
+A rebuild of [prtx.xyz](https://prtx.xyz) in an editorial style. Dark only, two
+fonts, one gold accent, and a home page built from plain sections that share one
+layout.
+
+The site started as a dot-matrix design and was redesigned on the
+`redesign/editorial` branch. `AGENTS.md` has the current rules, and `/styleguide`
+renders every shared component.
 
 ## Stack
 
 - Next.js 16 (App Router, React Server Components, Turbopack)
 - pnpm
 - Tailwind v4 with a custom token layer in `app/globals.css`
-- `motion/react` for micro-interactions
-- Geist Mono, the only typeface
+- `motion/react` for scroll reveals and micro-interactions
+- Geist for headings, Geist Mono for everything else
 - Zod-validated MDX content layer
-- Shiki with a custom amber theme for code blocks
+- Shiki with a custom theme for code blocks
 
 ## Commands
 
@@ -21,42 +27,59 @@ pnpm build        # production build
 pnpm start        # serve the production build
 pnpm lint         # eslint
 pnpm typecheck    # tsc --noEmit
-pnpm format       # prettier
-pnpm check        # lint + typecheck + build
+pnpm format       # prettier --write (skips content/)
+pnpm format:check # prettier --check
+pnpm check        # format:check + lint + typecheck + build, same as CI
 ```
 
 ## Measured quality
 
-Lighthouse against `pnpm start` (never `pnpm dev`):
+Lighthouse against `pnpm start` (never `pnpm dev`), measured on the finished
+redesign in December 2026. Accessibility, best practices and SEO are 100 on every
+row.
 
-| Route                         | Preset  | Performance | Accessibility | Best practices | SEO | LCP    |
-| ----------------------------- | ------- | ----------- | ------------- | -------------- | --- | ------ |
-| `/`                           | desktop | 100         | 100           | 100            | 100 | 766 ms |
-| `/`                           | mobile  | 97          | 100           | 100            | 100 | 2.39 s |
-| `/blog`                       | desktop | 100         | 100           | 100            | 100 | 526 ms |
-| `/blog`                       | mobile  | 98          | 100           | 100            | 100 | 2.19 s |
-| `/blog/scorecard-learnings`   | desktop | 100         | 100           | 100            | 100 | 607 ms |
-| `/blog/scorecard-learnings`   | mobile  | 97          | 100           | 100            | 100 | 2.48 s |
-| `/work/credit-risk-scorecard` | desktop | 100         | 100           | 100            | 100 | 605 ms |
-| `/work/credit-risk-scorecard` | mobile  | 99          | 100           | 100            | 100 | 2.04 s |
+| Route                         | Desktop performance | Desktop LCP | Mobile performance | Mobile LCP |
+| ----------------------------- | ------------------- | ----------- | ------------------ | ---------- |
+| `/`                           | 100                 | 0.6 s       | 98                 | 2.4 s      |
+| `/work`                       | 100                 | 0.5 s       | 95                 | 2.6 s      |
+| `/blog`                       | 100                 | 0.5 s       | 97                 | 2.1 s      |
+| `/blog/scorecard-learnings`   | 100                 | 0.6 s       | 98                 | 2.3 s      |
+| `/work/credit-risk-scorecard` | 100                 | 0.5 s       | 97                 | 2.5 s      |
 
-Also verified: zero horizontal scroll on 15 routes at 375 / 390 / 768 / 1024 /
-1440, one `h1` per page with no heading-level skips, and zero animated elements
-under `prefers-reduced-motion: reduce`.
+Also verified on every route: no horizontal scroll at 320 / 375 / 390 / 768 /
+1024 / 1440, one `h1` per page with no heading-level skips, no console errors, and
+every section visible under `prefers-reduced-motion: reduce`.
 
 ## Where things live
 
-| Path                    | Purpose                                                                 |
-| ----------------------- | ----------------------------------------------------------------------- |
-| `app/globals.css`       | The only place color is defined for the UI. Tokens, lattice, prose.     |
-| `lib/tokens.ts`         | JS mirror of the color tokens, for `theme-color`, Shiki, and `next/og`. |
-| `lib/site.ts`           | Person tokens: name, links, tagline, resume, socials.                   |
-| `lib/constants.ts`      | z-index scale, nav height, container widths.                            |
-| `lib/dotfont.ts`        | The 5x7 bitmap font that powers every dot-matrix glyph.                 |
-| `components/dotmatrix/` | Dot-matrix primitives. The visual system.                               |
-| `components/layout/`    | The centered device frame, nav, footer, container, and skip link.       |
-| `content/`              | MDX for blog posts and project case studies.                            |
-| `/styleguide`           | Every primitive in every state. Public but unlinked.                    |
+| Path                  | Purpose                                                                  |
+| --------------------- | ------------------------------------------------------------------------ |
+| `app/globals.css`     | The only place colour is defined for the UI. Tokens, type scale, prose.  |
+| `app/page.tsx`        | The home page and its section order.                                     |
+| `lib/tokens.ts`       | JS mirror of the colour tokens, for `theme-color`, Shiki, and `next/og`. |
+| `lib/site.ts`         | Person tokens: name, employer, links, handles, resume.                   |
+| `lib/experience.ts`   | Work history and education.                                              |
+| `lib/constants.ts`    | z-index scale, nav height, container widths.                             |
+| `components/home/`    | The home sections. The reference for the current style.                  |
+| `components/layout/`  | Nav, footer, container, and skip link.                                   |
+| `components/article/` | The page shape shared by posts and case studies.                         |
+| `components/mdx/`     | Components available inside MDX files.                                   |
+| `components/ui/`      | Small shared parts: buttons, links, tooltip, section dots.               |
+| `content/`            | MDX for blog posts and project case studies.                             |
+| `/styleguide`         | Every shared component, rendered live. Public but unlinked.              |
+
+## Home page
+
+Seven sections, in order: profile card, About, Experience, Selected work,
+Activity, Stack, Elsewhere.
+
+Experience and Selected work share one entry layout: a small square tile, a
+title with a subtitle under it, short values in a right-hand column, then the
+body. Stack and Elsewhere use the same tiles and text sizes. On phones the body
+of each entry runs the full width under its tile.
+
+The age beside the name is a button. It opens a small changelog panel in the
+empty half of the profile card.
 
 ## Project imagery
 
@@ -65,9 +88,9 @@ empty.
 
 The previous assets were v1 card art: a 1200x628 canvas with the project title
 baked into the pixels and a collage of full-colour brand logos. Baked text
-duplicates the heading for screen readers and search, and the collage puts a
-dozen hues into a one-accent design. So the work cards lead with the outcome
-readout panel (real data, `components/work/SpecStrip`) instead.
+duplicates the heading for screen readers and search. Until real screenshots
+exist, each project entry shows an icon tile. The entry itself no longer has an
+image slot; only the project detail page reads the flag.
 
 To re-enable imagery:
 
@@ -79,12 +102,16 @@ the moment the swap happens.
 
 ## Design rules the code follows
 
-1. One accent hue (`--amber`). Nothing else is colored except the functional
-   `--danger`.
-2. One radius (`--radius-panel`, 2px). No soft SaaS corners.
-3. No drop shadows. Hierarchy comes from surface steps and hairlines.
-4. Dot-matrix glyphs appear in exactly five places. See `components/dotmatrix`.
-5. Every dot-matrix visual is `aria-hidden` with a real text equivalent beside it.
+1. One accent, gold, used for hover and focus states, bullet dots, section
+   heading dots, prose links and the primary button.
+2. Other colour is for logos and data only: brand logos keep their colours, the
+   contribution grid is green, and `--danger` is for real errors.
+3. One radius, `--radius-panel` (6px), for tiles, chips, buttons and code blocks.
+   Dots and avatars are fully round.
+4. No drop shadows, no boxed sections, no divider lines between rows on the home
+   page. Hierarchy comes from type size and three text greys.
+5. No bitmap glyphs, LED panels or uppercase labels. The page lattice, the three
+   section dots and the dotted link underline are what stays of the old look.
 6. Motion is opt-in via `prefers-reduced-motion: no-preference` and animates only
    `transform` and `opacity`.
 7. No `window.addEventListener("scroll")`. Continuous values use `useScroll`.

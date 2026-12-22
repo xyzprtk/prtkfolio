@@ -1,584 +1,287 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-
-import { Container } from "@/components/layout/Container";
+import { MDXRemote } from "next-mdx-remote/rsc";
 import {
-  BracketFrame,
-  Cursor,
-  DotDivider,
-  DotHeading,
-  DotProgress,
-  DotText,
-  LedCluster,
-  LedPanel,
-  StatusLine,
-} from "@/components/dotmatrix";
-import { MotionDemo } from "@/components/styleguide/MotionDemo";
+  IconArrowRight,
+  IconBrandGithub,
+  IconChartDots,
+  IconMail,
+} from "@tabler/icons-react";
+
+import { BlogCard } from "@/components/blog/BlogCard";
+import { Cursor } from "@/components/home/Cursor";
+import { HomeSection } from "@/components/home/HomeSection";
+import { Container } from "@/components/layout/Container";
+import { mdxComponents } from "@/components/mdx/mdx-components";
+import { ActionLink } from "@/components/ui/ActionLink";
 import { Button } from "@/components/ui/Button";
-import { Tag } from "@/components/ui/Tag";
-import { Skeleton } from "@/components/ui/Skeleton";
-import { DotExternalLink, DotLink } from "@/components/ui/DotLink";
-import { GLYPH_ORDER, GLYPH_H, GLYPH_W, isRenderable } from "@/lib/dotfont";
-import { tokens } from "@/lib/tokens";
+import { CopyButton } from "@/components/ui/CopyButton";
+import { Tooltip } from "@/components/ui/Tooltip";
+import { ProjectEntry } from "@/components/work/ProjectEntry";
+import { getAllPosts, getFeaturedProjects } from "@/lib/content";
 import { contrastRatio, formatRatio, levelNormal } from "@/lib/contrast";
+import { mdxSerializeOptions } from "@/lib/mdx";
+import { site } from "@/lib/site";
+import { tokens } from "@/lib/tokens";
+import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Styleguide",
   robots: { index: false, follow: false },
 };
 
-const MONO_SAMPLE = "The quick brown fox jumps over 1,234 lazy dogs.";
-
-const OPAQUE_TOKENS: {
+const COLOURS: {
   name: string;
   value: string;
   role: string;
-  kind: "text" | "surface";
+  /** Text colours also print their measured contrast. */
+  text?: boolean;
 }[] = [
-  { name: "--bg", value: tokens.bg, role: "Page void", kind: "surface" },
+  { name: "bg", value: tokens.bg, role: "The page" },
+  { name: "surface", value: tokens.surface, role: "Code blocks, tooltips" },
+  { name: "surface-2", value: tokens.surface2, role: "Tiles and chips" },
+  { name: "line", value: tokens.line, role: "Every border" },
+  { name: "line-strong", value: tokens.lineStrong, role: "Borders on hover" },
+  { name: "dot-off", value: tokens.dotOff, role: "An empty day in Activity" },
+  { name: "ink", value: tokens.text, role: "Titles and names", text: true },
+  { name: "ink-2", value: tokens.text2, role: "Body copy", text: true },
+  { name: "ink-3", value: tokens.text3, role: "Dates and places", text: true },
+  { name: "gold", value: tokens.gold, role: "The one accent", text: true },
   {
-    name: "--surface",
-    value: tokens.surface,
-    role: "Raised panels",
-    kind: "surface",
+    name: "gold-bright",
+    value: tokens.goldBright,
+    role: "Primary button on hover",
+    text: true,
   },
+  { name: "green", value: tokens.green, role: "Contribution data only" },
   {
-    name: "--surface-2",
-    value: tokens.surface2,
-    role: "Inset strips",
-    kind: "surface",
-  },
-  { name: "--text", value: tokens.text, role: "Primary text", kind: "text" },
-  { name: "--text-2", value: tokens.text2, role: "Body copy", kind: "text" },
-  {
-    name: "--text-3",
-    value: tokens.text3,
-    role: "Meta, at 13px and up",
-    kind: "text",
-  },
-  {
-    name: "--dot-off",
-    value: tokens.dotOff,
-    role: "Unlit dot",
-    kind: "surface",
-  },
-  {
-    name: "--amber",
-    value: tokens.amber,
-    role: "The only accent",
-    kind: "text",
-  },
-  {
-    name: "--amber-bright",
-    value: tokens.amberBright,
-    role: "Reveal peak",
-    kind: "text",
-  },
-  {
-    name: "--amber-deep",
-    value: tokens.amberDeep,
-    role: "Ramp low end, graphics only",
-    kind: "surface",
-  },
-  {
-    name: "--danger",
+    name: "danger",
     value: tokens.danger,
-    role: "Functional only",
-    kind: "text",
+    role: "Real errors only",
+    text: true,
   },
-];
-
-const STRUCTURAL_TOKENS = [
-  { name: "--line", value: tokens.line, role: "Hairlines, borders" },
-  { name: "--line-strong", value: tokens.lineStrong, role: "Hover borders" },
 ];
 
 const TYPE_SCALE = [
-  {
-    token: "text-display",
-    className: "text-display",
-    detail: "clamp(2.25rem, 6vw, 3.75rem)",
-    sample: "Display",
-  },
-  {
-    token: "text-h2",
-    className: "text-h2",
-    detail: "clamp(1.375rem, 2.5vw, 1.75rem)",
-    sample: "Section heading",
-  },
-  {
-    token: "text-h3",
-    className: "text-h3",
-    detail: "1.125rem",
-    sample: "Card title",
-  },
-  {
-    token: "text-prose",
-    className: "text-prose",
-    detail: "1.03125rem",
-    sample: MONO_SAMPLE,
-  },
-  {
-    token: "text-body",
-    className: "text-body",
-    detail: "1rem",
-    sample: MONO_SAMPLE,
-  },
-  {
-    token: "text-sm",
-    className: "text-sm",
-    detail: "0.875rem",
-    sample: MONO_SAMPLE,
-  },
-  {
-    token: "text-meta",
-    className: "text-meta",
-    detail: "0.8125rem",
-    sample: "2026-05-24 / 8 min read",
-  },
-  {
-    token: "text-micro",
-    className: "text-micro uppercase",
-    detail: "0.6875rem",
-    sample: "Section marker",
-  },
+  { token: "text-display", className: "text-display", role: "Page title" },
+  { token: "text-h2", className: "text-h2", role: "Section heading" },
+  { token: "text-h3", className: "text-h3", role: "Entry title" },
+  { token: "text-body", className: "text-body", role: "Body copy" },
+  { token: "text-sm", className: "text-sm", role: "Entry body, buttons" },
+  { token: "text-meta", className: "text-meta", role: "Dates, places, links" },
+  { token: "text-micro", className: "text-micro", role: "Fine print" },
 ];
 
-const GLYPH_GROUPS: { label: string; chars: string[] }[] = [
-  { label: "Letters", chars: Array.from("ABCDEFGHIJKLMNOPQRSTUVWXYZ") },
-  { label: "Digits", chars: Array.from("0123456789") },
-  {
-    label: "Punctuation",
-    chars: Array.from(" .,:;-+/%()[]|#*!?&'@><"),
-  },
-];
+const HEADING_SIZES = new Set(["text-display", "text-h2", "text-h3"]);
 
-function Section({
-  title,
-  note,
-  children,
-}: {
-  title: string;
-  note?: string;
-  children: ReactNode;
-}) {
+/** Every article component, run through the same MDX pipeline as a real post. */
+const ARTICLE_SAMPLE = `
+Body copy with **strong text**, a [prose link](/blog), and \`inline_code\`.
+
+- A list item
+- Another one
+
+> A quote sits behind a hairline.
+
+| Feature | Description |
+| --- | --- |
+| \`MonthlyIncome\` | Monthly income in USD |
+| \`DebtRatio\` | Monthly debt payments over gross income |
+
+\`\`\`python
+def score(probability: float) -> int:
+    # Higher is safer.
+    return round(670 - probability * 569)
+\`\`\`
+
+<Callout title="Note">A short aside that would interrupt the paragraph.</Callout>
+
+<MetricGrid>
+  <Metric value="0.867" label="AUC" />
+  <Metric value="0.582" label="KS" />
+</MetricGrid>
+
+<Steps>
+  <Step title="Bin the features">Cut each column into buckets.</Step>
+  <Step title="Fit the model">One coefficient per feature.</Step>
+</Steps>
+`;
+
+/** A labelled row, the same shape the Stack section uses. */
+function Row({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <section className="flex flex-col gap-6 py-12">
-      <div className="flex flex-col gap-2">
-        <h2 className="text-h2 text-ink font-semibold">{title}</h2>
-        {note ? (
-          <p className="text-meta text-ink-3 max-w-[70ch]">{note}</p>
-        ) : null}
-        <DotDivider className="mt-2" />
+    <div className="grid gap-3 md:grid-cols-[12rem_1fr] md:items-center md:gap-5">
+      <h3 className="text-ink text-sm">{label}</h3>
+      <div className="flex min-w-0 flex-wrap items-center gap-x-5 gap-y-3">
+        {children}
       </div>
-      {children}
-    </section>
+    </div>
   );
 }
 
-export default function StyleguidePage() {
+/** Internal reference. Public but unlinked and not indexed. */
+export default async function StyleguidePage() {
+  const [project] = await getFeaturedProjects(1);
+  const [post] = getAllPosts();
+
   return (
-    <Container className="pb-24">
-      <header className="flex flex-col gap-5 pt-14">
-        <p className="text-micro text-amber uppercase">
-          Internal reference / not indexed
-        </p>
-        <DotHeading level={1} text="STYLEGUIDE" dot={6} gap={3} tone="text" />
-        <p className="text-ink-2 max-w-[70ch]">
-          Every token, primitive, and interaction state in the system, rendered
-          from the same source the site uses. If something here looks wrong, it
-          is wrong everywhere.
-        </p>
-        <p className="text-meta text-ink-3">
-          One font: Geist Mono. One accent: amber. One radius: 2px. No shadows.
+    <Container className="pt-12 pb-8 md:pt-16 md:pb-10">
+      <header className="flex flex-col gap-4">
+        <h1 className="text-h2 text-ink md:text-display font-semibold">
+          Styleguide
+        </h1>
+        <p className="text-ink-2 max-w-[62ch]">
+          The parts this site is built from. Everything below is the real
+          component, so if it looks wrong here it is wrong everywhere.
         </p>
       </header>
 
-      <Section
-        title="Palette"
-        note={`Contrast is measured against --bg (${tokens.bg}), not asserted. Any pair that fails AA is a bug in the tokens, not in the page.`}
-      >
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {OPAQUE_TOKENS.map((token) => {
-            const onBg = contrastRatio(token.value, tokens.bg);
-            const onSurface = contrastRatio(token.value, tokens.surface);
-            const level = levelNormal(Math.min(onBg, onSurface));
-            return (
-              <div
-                key={token.name}
-                className="rounded-panel border-line bg-surface flex items-center gap-4 border p-4"
-              >
-                <span
-                  aria-hidden="true"
-                  className="rounded-panel border-line h-12 w-12 shrink-0 border"
-                  style={{ backgroundColor: token.value }}
-                />
-                <div className="min-w-0">
-                  <p className="text-meta text-ink truncate">{token.name}</p>
-                  <p className="text-micro text-ink-3 uppercase">
-                    {token.value}
-                  </p>
-                  <p className="text-micro text-ink-3 mt-1">
-                    {token.kind === "text" ? (
-                      <>
-                        {token.role} / bg {formatRatio(onBg)} / surface{" "}
-                        {formatRatio(onSurface)}{" "}
-                        <span
-                          className={
-                            level === "fail" ? "text-danger" : "text-amber"
-                          }
-                        >
-                          {level}
-                        </span>
-                      </>
-                    ) : (
-                      <>{token.role} / surface, not text</>
-                    )}
-                  </p>
-                </div>
-              </div>
-            );
-          })}
-        </div>
+      <div className="flex flex-col gap-12 pt-12 md:gap-16 md:pt-16">
+        <HomeSection id="colour" title="Colour">
+          <ul className="grid gap-x-12 gap-y-6 sm:grid-cols-2">
+            {COLOURS.map((colour) => {
+              // Measured on the lightest surface text is allowed to sit on.
+              const ratio = colour.text
+                ? contrastRatio(colour.value, tokens.surface)
+                : null;
+              const level = ratio === null ? null : levelNormal(ratio);
 
-        <div className="grid gap-3 sm:grid-cols-2">
-          {STRUCTURAL_TOKENS.map((token) => (
-            <div
-              key={token.name}
-              className="rounded-panel border-line bg-surface flex items-center gap-4 border p-4"
-            >
-              <span
-                aria-hidden="true"
-                className="rounded-panel h-12 w-12 shrink-0"
-                style={{ backgroundColor: token.value }}
-              />
-              <div className="min-w-0">
-                <p className="text-meta text-ink truncate">{token.name}</p>
-                <p className="text-micro text-ink-3 uppercase">{token.value}</p>
-                <p className="text-micro text-ink-3 mt-1">
-                  {token.role} / structural, not used for text
+              return (
+                <li key={colour.name} className="flex items-center gap-3">
+                  <span
+                    aria-hidden="true"
+                    className="border-line rounded-panel size-12 shrink-0 border"
+                    style={{ backgroundColor: colour.value }}
+                  />
+                  <div className="min-w-0">
+                    <p className="text-ink text-sm">{colour.name}</p>
+                    <p className="text-meta text-ink-3">
+                      {colour.role}
+                      {ratio === null ? null : (
+                        <span className={cn(level === "fail" && "text-danger")}>
+                          {" · "}
+                          {formatRatio(ratio)} {level}
+                        </span>
+                      )}
+                    </p>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </HomeSection>
+
+        <HomeSection id="type" title="Type">
+          <div className="flex flex-col gap-6">
+            <p className="text-ink-2 max-w-[68ch]">
+              Geist for headings, Geist Mono for everything else.
+            </p>
+            {TYPE_SCALE.map((size) => (
+              <div
+                key={size.token}
+                className="grid gap-1 md:grid-cols-[12rem_1fr] md:items-baseline md:gap-5"
+              >
+                <p className="text-meta text-ink-3">{size.token}</p>
+                <p
+                  className={cn(
+                    size.className,
+                    HEADING_SIZES.has(size.token)
+                      ? "text-ink font-sans font-semibold tracking-[-0.024em]"
+                      : "text-ink-2",
+                  )}
+                >
+                  {size.role}
                 </p>
               </div>
-            </div>
-          ))}
-        </div>
-      </Section>
+            ))}
+          </div>
+        </HomeSection>
 
-      <Section
-        title="Type scale"
-        note="Geist Mono at four weights. Numbers are always tabular. Headings never rely on weight alone."
-      >
-        <div className="divide-line flex flex-col divide-y">
-          {TYPE_SCALE.map((item) => (
-            <div
-              key={item.token}
-              className="grid gap-3 py-5 md:grid-cols-[180px_1fr] md:items-baseline"
-            >
-              <div>
-                <p className="text-meta text-ink">{item.token}</p>
-                <p className="text-micro text-ink-3">{item.detail}</p>
+        <HomeSection
+          id="entries"
+          title="Entries"
+          action={
+            <ActionLink href="/work">
+              Section action
+              <IconArrowRight size={14} stroke={1.5} aria-hidden="true" />
+            </ActionLink>
+          }
+        >
+          <div className="flex flex-col gap-12">
+            {project ? (
+              <div className="flex gap-3 sm:gap-5">
+                <ProjectEntry project={project} />
               </div>
-              <p className={`${item.className} text-ink`}>{item.sample}</p>
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      <Section
-        title="Glyph sheet"
-        note={`${GLYPH_W}x${GLYPH_H} bitmap font, ${GLYPH_ORDER.length} glyphs. Uppercase only. This sheet is the visual check for a bad bitmap.`}
-      >
-        <div className="text-meta flex flex-wrap gap-2">
-          <Tag>renderable check</Tag>
-          <Tag
-            className={
-              isRenderable("PRATHEEK NISTALA 0123456789")
-                ? "text-amber"
-                : "text-danger"
-            }
-          >
-            {isRenderable("PRATHEEK NISTALA 0123456789")
-              ? "sample passes"
-              : "sample has a missing glyph"}
-          </Tag>
-        </div>
-
-        {GLYPH_GROUPS.map((group) => (
-          <div key={group.label} className="flex flex-col gap-3">
-            <p className="text-micro text-ink-3 uppercase">{group.label}</p>
-            <div className="grid grid-cols-6 gap-2 sm:grid-cols-9 lg:grid-cols-13">
-              {group.chars.map((char) => (
-                <div
-                  key={`${group.label}-${char}`}
-                  className="rounded-panel border-line bg-surface flex flex-col items-center gap-2 border p-3"
-                >
-                  <DotText text={char} dot={3} gap={2} tone="text" />
-                  <span className="text-micro text-ink-3">
-                    {char === " " ? "space" : char}
-                  </span>
-                </div>
-              ))}
-            </div>
+            ) : null}
+            {post ? <BlogCard post={post} heading="h3" /> : null}
           </div>
-        ))}
-      </Section>
+        </HomeSection>
 
-      <Section
-        title="Dot-matrix primitives"
-        note="DotText is always decorative and always paired with a real text equivalent. Nothing here carries meaning on its own."
-      >
-        <div className="grid gap-6 lg:grid-cols-2">
-          <div className="rounded-panel border-line bg-surface flex flex-col gap-4 border p-5">
-            <p className="text-micro text-ink-3 uppercase">DotText / tones</p>
-            <DotText text="AMBER" dot={4} gap={2} tone="amber" />
-            <DotText text="TEXT" dot={4} gap={2} tone="text" />
-            <DotText text="INK 2" dot={4} gap={2} tone="ink-2" />
-            <DotText text="INK 3" dot={4} gap={2} tone="ink-3" />
-          </div>
-
-          <div className="rounded-panel border-line bg-surface flex flex-col gap-4 border p-5">
-            <p className="text-micro text-ink-3 uppercase">
-              DotText / dim lattice
-            </p>
-            <DotText text="DIM ON" dot={4} gap={2} dim tone="amber" />
-            <DotText text="DIM OFF" dot={4} gap={2} tone="amber" />
-          </div>
-
-          <div className="rounded-panel border-line bg-surface flex flex-col gap-4 border p-5">
-            <p className="text-micro text-ink-3 uppercase">
-              DotText / multiline + sizes
-            </p>
-            <DotText text={"SMALL\nDOTS"} dot={3} gap={2} tone="text" />
-            <DotText text={"LARGE\nDOTS"} dot={7} gap={4} tone="text" />
-          </div>
-
-          <div className="rounded-panel border-line bg-surface flex flex-col gap-4 border p-5">
-            <p className="text-micro text-ink-3 uppercase">
-              DotHeading (level 2)
-            </p>
-            <DotHeading level={2} text="REAL HEADING" dot={4} gap={2} />
-            <p className="text-meta text-ink-3">
-              The visible panel is aria-hidden. A real h2 with the same string
-              is in the accessibility tree.
-            </p>
-          </div>
-
-          <div className="rounded-panel border-line bg-surface flex flex-col gap-4 border p-5">
-            <p className="text-micro text-ink-3 uppercase">LedPanel</p>
-            <LedPanel>
-              <StatusLine cluster>panel / plain</StatusLine>
-            </LedPanel>
-            <LedPanel scan>
-              <StatusLine cluster cursor>
-                panel / idle sweep
-              </StatusLine>
-            </LedPanel>
-          </div>
-
-          <div className="rounded-panel border-line bg-surface flex flex-col gap-5 border p-5">
-            <p className="text-micro text-ink-3 uppercase">
-              LedCluster / StatusLine / Cursor
-            </p>
-            <div className="flex flex-wrap items-center gap-4">
-              <LedCluster count={3} tone="amber" />
-              <LedCluster count={3} tone="text" />
-              <LedCluster count={3} tone="ink-3" />
-              <LedCluster count={3} tone="off" />
-              <LedCluster
-                count={5}
-                tone="danger"
-                label="five dots, danger tone"
-              />
-            </div>
-            <StatusLine>status without a cluster</StatusLine>
-            <StatusLine cluster>status with a cluster</StatusLine>
-            <StatusLine cluster cursor>
-              status with a cursor
-            </StatusLine>
-            <p className="text-meta text-ink-2 flex items-center gap-2">
-              standalone cursor <Cursor />
-            </p>
-          </div>
-
-          <div className="rounded-panel border-line bg-surface flex flex-col gap-4 border p-5">
-            <p className="text-micro text-ink-3 uppercase">BracketFrame</p>
-            <BracketFrame className="w-fit p-6">
-              <span className="text-meta text-ink-2">framed content</span>
-            </BracketFrame>
-            <BracketFrame
-              arm={20}
-              className="group w-fit p-6"
-              bracketClassName="group-hover:border-amber"
-            >
-              <span className="text-meta text-ink-2">
-                brackets react to group hover
-              </span>
-            </BracketFrame>
-          </div>
-
-          <div className="rounded-panel border-line bg-surface flex flex-col gap-5 border p-5">
-            <p className="text-micro text-ink-3 uppercase">
-              DotDivider / DotProgress
-            </p>
-            <DotDivider />
-            <DotProgress value={0} label="progress at 0 percent" />
-            <DotProgress value={0.25} label="progress at 25 percent" />
-            <DotProgress value={0.6} label="progress at 60 percent" />
-            <DotProgress value={1} label="progress at 100 percent" />
-            <DotProgress value={0.4} tone="ink-3" label="muted progress" />
-          </div>
-        </div>
-      </Section>
-
-      <Section
-        title="Controls"
-        note="One treatment per component, defined once and reused. Buttons never wrap, never glow, and always show a pressed state."
-      >
-        <div className="grid gap-6 lg:grid-cols-2">
-          <div className="rounded-panel border-line bg-surface flex flex-col gap-5 border p-5">
-            <p className="text-micro text-ink-3 uppercase">Button</p>
-            <div className="flex flex-wrap items-center gap-3">
-              <Button variant="primary">Primary action</Button>
-              <Button variant="secondary">Secondary</Button>
+        <HomeSection id="controls" title="Controls">
+          <div className="flex flex-col gap-6">
+            <Row label="Buttons">
+              <Button variant="primary">Primary</Button>
+              <Button>Secondary</Button>
               <Button variant="ghost">Ghost</Button>
-            </div>
-            <div className="flex flex-wrap items-center gap-3">
+              <Button disabled>Disabled</Button>
+            </Row>
+            <Row label="Small buttons">
               <Button size="sm" variant="primary">
-                Small primary
+                Primary
               </Button>
-              <Button size="sm" variant="secondary">
-                Small secondary
-              </Button>
-            </div>
-            <div className="flex flex-wrap items-center gap-3">
-              <Button variant="primary" disabled>
-                Disabled
-              </Button>
-              <Button variant="secondary" disabled>
-                Disabled
-              </Button>
-            </div>
-            <p className="text-meta text-ink-3">
-              Press states shift by one pixel. Focus uses the global amber ring.
-            </p>
-          </div>
-
-          <div className="rounded-panel border-line bg-surface flex flex-col gap-5 border p-5">
-            <p className="text-micro text-ink-3 uppercase">Links and tags</p>
-            <div className="flex flex-wrap items-center gap-5 text-sm">
-              <DotLink href="/styleguide">Internal dot link</DotLink>
-              <DotExternalLink href="https://github.com/xyzprtk">
-                External dot link
-              </DotExternalLink>
+              <Button size="sm">Secondary</Button>
+              <CopyButton text={site.email} />
+            </Row>
+            <Row label="Links">
+              <ActionLink href={site.socials.github}>
+                <IconBrandGithub size={14} stroke={1.5} aria-hidden="true" />
+                Action link
+              </ActionLink>
               <a
-                href="/styleguide"
-                className="text-ink-2 decoration-line-strong hover:text-amber underline underline-offset-4 transition-colors"
+                href="#controls"
+                className="dot-link text-ink hover:text-gold text-sm transition-colors"
               >
-                Plain underlined link
+                Dotted on hover
               </a>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              <Tag>Python</Tag>
-              <Tag>XGBoost</Tag>
-              <Tag>Credit risk</Tag>
-              <Tag className="text-amber">Featured</Tag>
-            </div>
-          </div>
-
-          <div className="rounded-panel border-line bg-surface flex flex-col gap-4 border p-5">
-            <p className="text-micro text-ink-3 uppercase">
-              Input pattern (reserved)
-            </p>
-            <div className="flex flex-col gap-2">
-              <label htmlFor="sg-input" className="text-meta text-ink-2">
-                Label sits above the field
-              </label>
-              <input
-                id="sg-input"
-                placeholder="you@example.com"
-                className="rounded-panel border-line bg-surface-2 text-ink placeholder:text-ink-3 focus:border-amber h-11 w-full border px-3 text-sm"
-              />
-              <p className="text-micro text-ink-3">
-                Helper text below. No forms ship on this site yet, so this is
-                the documented pattern rather than a live field.
+              <a
+                href="#controls"
+                className="dot-link dot-link-solid text-ink-2 hover:text-gold text-sm transition-colors"
+              >
+                Dotted at rest
+              </a>
+            </Row>
+            <Row label="Tiles">
+              <span className="border-line bg-surface-2 text-ink-2 rounded-panel inline-flex size-12 items-center justify-center border">
+                <IconChartDots size={20} stroke={1.5} aria-hidden="true" />
+              </span>
+              <Tooltip label={site.email}>
+                <a
+                  href={site.socials.email}
+                  aria-label={`Email ${site.email}`}
+                  className="border-line text-ink-2 hover:border-line-strong hover:text-gold rounded-panel inline-flex size-10 items-center justify-center border transition-colors"
+                >
+                  <IconMail size={17} stroke={1.5} aria-hidden="true" />
+                </a>
+              </Tooltip>
+            </Row>
+            <Row label="Cursor">
+              <p className="text-meta text-ink-2">
+                status: stable <Cursor />
               </p>
-            </div>
-            <div className="flex flex-col gap-2">
-              <label htmlFor="sg-input-error" className="text-meta text-ink-2">
-                Error state
-              </label>
-              <input
-                id="sg-input-error"
-                aria-invalid="true"
-                aria-describedby="sg-input-error-msg"
-                defaultValue="not an address"
-                className="rounded-panel border-danger bg-surface-2 text-ink h-11 w-full border px-3 text-sm"
-              />
-              <p id="sg-input-error-msg" className="text-micro text-danger">
-                Error text below the field, always.
-              </p>
-            </div>
+            </Row>
           </div>
+        </HomeSection>
 
-          <div className="rounded-panel border-line bg-surface flex flex-col gap-4 border p-5">
-            <p className="text-micro text-ink-3 uppercase">Skeleton</p>
-            <Skeleton className="h-6 w-2/3" />
-            <Skeleton className="h-4 w-full" />
-            <Skeleton className="h-4 w-5/6" />
-            <div className="grid grid-cols-3 gap-3">
-              <Skeleton className="h-20" />
-              <Skeleton className="h-20" />
-              <Skeleton className="h-20" />
-            </div>
-            <p className="text-meta text-ink-3">
-              Shaped like the content it replaces. No spinners anywhere.
-            </p>
+        <HomeSection id="article" title="Article">
+          <div className="prose prose-dot">
+            <MDXRemote
+              source={ARTICLE_SAMPLE}
+              options={mdxSerializeOptions()}
+              components={mdxComponents}
+            />
           </div>
-        </div>
-      </Section>
-
-      <Section
-        title="Motion"
-        note="Motion is opt-in, motivated, and limited to transform and opacity. The panel below is the only looping animation in the system."
-      >
-        <MotionDemo />
-      </Section>
-
-      <Section
-        title="Accessibility"
-        note="Checks that are easy to break and expensive to notice."
-      >
-        <ul className="text-meta text-ink-2 flex max-w-[70ch] flex-col gap-3">
-          <li>
-            Every dot-matrix visual is{" "}
-            <code className="text-amber">aria-hidden</code> and every one has a
-            real text equivalent. This page exposes real headings for each panel
-            above.
-          </li>
-          <li>
-            One <code className="text-amber">h1</code> per page. Heading levels
-            never skip.
-          </li>
-          <li>
-            Focus is a 2px amber ring with a 2px offset, applied globally. No
-            component removes it.
-          </li>
-          <li>
-            Interactive targets are at least 44x44px on touch viewports, with at
-            least 12px between adjacent targets.
-          </li>
-          <li>
-            The skip link is the first focusable element on every page. Press
-            Tab from the top of this page to see it.
-          </li>
-          <li>
-            <code className="text-amber">--text-3</code> is only used at 13px
-            and above, and it measures{" "}
-            {formatRatio(contrastRatio(tokens.text3, tokens.bg))} against the
-            background.
-          </li>
-        </ul>
-      </Section>
+        </HomeSection>
+      </div>
     </Container>
   );
 }

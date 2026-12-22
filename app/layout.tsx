@@ -1,18 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
 import { site } from "@/lib/site";
 import { tokens } from "@/lib/tokens";
 import { z } from "@/lib/constants";
-import { DotLattice } from "@/components/dotmatrix/DotLattice";
+import { DotLattice } from "@/components/layout/DotLattice";
 import { JsonLd } from "@/components/JsonLd";
 import { Nav } from "@/components/layout/Nav";
 import { Footer } from "@/components/layout/Footer";
 import { SkipLink } from "@/components/layout/SkipLink";
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const geistSans = Geist({
+  variable: "--font-geist-sans",
   subsets: ["latin"],
   // Only the three weights the UI actually uses. A weight nothing renders is a
   // font file the browser may still fetch.
@@ -20,25 +20,33 @@ const geistMono = Geist_Mono({
   display: "swap",
 });
 
+// Everything that is not a heading: body copy, meta, nav and code.
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  display: "swap",
+});
+
 const description =
-  "Data scientist working end to end: credit risk modeling, predictive analytics, and machine learning pipelines. Projects, case studies, and technical writing.";
+  "Machine learning in production: recommendation systems at H&M Group, credit risk scorecards at Dun and Bradstreet, and notes on retrieval and MLOps.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} - Data Scientist | Engineer`,
+    default: `${site.name} - Machine Learning Consultant`,
     template: `%s | ${site.name}`,
   },
   description,
   keywords: [
-    "Data Scientist",
     "Machine Learning",
+    "Recommendation Systems",
+    "Retrieval and Ranking",
+    "MLOps",
     "Credit Risk",
-    "Predictive Analytics",
     "Python",
     "XGBoost",
     "SQL",
-    "Data Engineering",
     "Portfolio",
     "Technical Blog",
   ],
@@ -58,12 +66,12 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: site.url,
     siteName: site.name,
-    title: `${site.name} - Data Scientist | Engineer`,
+    title: `${site.name} - Machine Learning Consultant`,
     description,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} - Data Scientist | Engineer`,
+    title: `${site.name} - Machine Learning Consultant`,
     description,
     creator: "@xyzprtk",
   },
@@ -90,23 +98,23 @@ const personJsonLd = {
   "@type": "Person",
   name: site.name,
   url: site.url,
-  jobTitle: "Data Scientist | Engineer",
+  jobTitle: "Machine Learning Consultant",
   description,
   address: {
     "@type": "PostalAddress",
-    addressLocality: "Hyderabad",
+    addressLocality: "Bangalore",
     addressCountry: "IN",
   },
   sameAs: [site.socials.github, site.socials.linkedin, site.socials.x],
   knowsAbout: [
-    "Credit Risk Modeling",
     "Machine Learning",
-    "Predictive Analytics",
+    "Recommendation Systems",
+    "Retrieval and Ranking",
+    "MLOps",
+    "Credit Risk Modeling",
     "Python",
     "XGBoost",
     "SQL",
-    "Data Engineering",
-    "Retrieval Augmented Generation",
   ],
 };
 
@@ -114,7 +122,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={geistMono.variable}>
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
       <body className="relative min-h-[100dvh]">
         <JsonLd data={personJsonLd} />
         <DotLattice />

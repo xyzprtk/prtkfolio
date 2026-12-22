@@ -2,7 +2,7 @@ import { z } from "zod";
 import fallbackRaw from "./github-fallback.json";
 
 /**
- * GitHub contribution data for the LED heatmap.
+ * GitHub contribution data for the activity grid.
  *
  * Fetched server-side with a daily revalidate. If the third-party API is down,
  * rate limited, or changes shape, we fall back to a committed snapshot so the

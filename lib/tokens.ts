@@ -10,18 +10,19 @@
  * If you change one, change both.
  */
 export const tokens = {
-  bg: "#08080A",
-  surface: "#0E0E11",
-  surface2: "#141419",
-  text: "#F2F2F5",
-  text2: "#A8A8B3",
-  text3: "#8A8A94",
-  line: "rgba(242, 242, 245, 0.10)",
-  lineStrong: "rgba(242, 242, 245, 0.18)",
-  dotOff: "#1E1E24",
-  amber: "#FFB000",
-  amberBright: "#FFD070",
-  amberDeep: "#C77F00",
+  bg: "#111013",
+  surface: "#212121",
+  surface2: "#1A1A1A",
+  text: "#EDEDF0",
+  text2: "#A0A0A8",
+  text3: "#8B8B93",
+  line: "rgba(237, 237, 240, 0.10)",
+  lineStrong: "rgba(237, 237, 240, 0.18)",
+  dotOff: "#1E1E1E",
+  gold: "#C8A961",
+  goldBright: "#E0C489",
+  /** GitHub's own green, for the contribution ramp and repo status labels. */
+  green: "#6FA97C",
   danger: "#FF6B6B",
   /** Used by the Shiki theme, which needs an explicit transparent background. */
   transparent: "#00000000",
