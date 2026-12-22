@@ -25,8 +25,9 @@ pnpm build        # production build
 pnpm start        # serve the production build
 pnpm lint         # eslint
 pnpm typecheck    # tsc --noEmit
-pnpm format       # prettier
-pnpm check        # lint + typecheck + build
+pnpm format       # prettier --write (skips content/)
+pnpm format:check # prettier --check
+pnpm check        # format:check + lint + typecheck + build, same as CI
 ```
 
 There is no test runner. Verification is `pnpm check` plus a look at the page at
