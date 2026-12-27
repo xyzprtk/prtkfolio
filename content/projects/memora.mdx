@@ -1,0 +1,49 @@
+---
+title: 'Memora: ask your documents, see the source'
+name: Memora
+tagline: Answers from your documents, with sources
+date: '2026-06-25'
+description: >-
+  Upload a pile of documents and ask questions in plain language. Every answer
+  comes from the files and points back to where it was found.
+image: /projects/memora.png
+techStack:
+  - Python
+  - LangGraph
+  - LlamaIndex
+  - Qdrant
+  - FastAPI
+  - React
+icon: page
+outcomes:
+  - Cited answers
+  - 5 file types
+  - Built-in evaluation
+github: 'https://github.com/xyzprtk/enterprise-assistant'
+featured: true
+order: 5
+---
+
+## What it does
+
+You drop in PDFs, Word files, CSVs, JSON or plain text, then ask about them. Memora finds the passages that matter, writes an answer from those, and shows which document each part came from.
+
+## Following a question
+
+A LangGraph workflow handles each message in up to three steps:
+
+1. **Route.** Is this about the documents, or just a hello? Small talk skips the search. A real question is rewritten to stand on its own, so "what about the second one?" still finds something.
+2. **Retrieve.** The question becomes an embedding, and Qdrant returns the five closest chunks. Each chunk is 512 tokens and overlaps the next by 64.
+3. **Answer.** The model writes from those chunks and cites them.
+
+The conversation is kept for each session, so follow-up questions work.
+
+## Checking it
+
+A RAG demo is easy to make look good, so the repo has an evaluation script and 24 labelled questions. It measures the two halves separately. Retrieval is scored on whether the right document came back and how high it ranked. Generation is scored on whether the answer cites a source and contains what it should.
+
+That split matters. When an answer is wrong, you want to know if the search missed it or the model ignored it.
+
+## Limits
+
+The document list lives in memory, so it does not survive a restart. The test set covers a small sample of Wikipedia pages. It would need your own questions before you trusted it with your own files.

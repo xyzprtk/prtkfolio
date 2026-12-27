@@ -1,0 +1,52 @@
+---
+title: 'fyn: a money tracker that never leaves your machine'
+name: fyn
+tagline: Bank statements in, spending dashboard out
+date: '2026-07-25'
+description: >-
+  A personal finance tracker that runs entirely on your own computer. Upload a
+  bank statement, fix anything it misread, and see where the money went.
+image: /projects/fyn.png
+techStack:
+  - Next.js
+  - TypeScript
+  - FastAPI
+  - SQLite
+  - Drizzle
+icon: rupee
+outcomes:
+  - Runs locally
+  - PDF, CSV and Excel
+  - 4 Indian banks
+github: 'https://github.com/xyzprtk/fyn'
+featured: true
+order: 4
+---
+
+## Why local
+
+I wanted to see where my money goes without giving a stranger my bank statements. So fyn has no cloud. The database is one SQLite file on your machine, the uploads sit in a folder next to it, and both are kept out of git.
+
+## How it works
+
+You upload a statement as a PDF, CSV or Excel file. A small FastAPI service reads it and returns clean rows. It keeps nothing: file in, rows out. The Next.js app owns the database and everything you see.
+
+Nothing is saved straight away. The rows wait in a review step, where the ones the parser wasn't sure about are flagged. You fix or drop those, then save.
+
+It knows the layouts of SBI, Kotak, IndusInd and Federal Bank, with a generic reader for the rest. Adding another is one new parser file and a test, with no change to the app.
+
+## Making it fast
+
+The dashboard felt slow, so I measured it on a made-up ledger of 50,000 transactions before touching anything:
+
+| | Before | After |
+| --- | --- | --- |
+| Dashboard numbers | 689 ms | 293 ms |
+| First page of transactions | 117 ms | 13 ms |
+| Dashboard JavaScript | 344 kB | 229 kB |
+
+Most of it came from asking the database better questions. The old code loaded every matching row into JavaScript and added it up there. SQLite is much better at that, once it has the right indexes.
+
+## Limits
+
+It is built for one person on one computer. Bank layouts change without warning, which is why the review step stays, however good the parser gets.

@@ -10,7 +10,18 @@ import { extendTailwindMerge } from "tailwind-merge";
 const twMerge = extendTailwindMerge({
   extend: {
     theme: {
-      text: ["display", "h2", "h3", "body", "prose", "meta", "micro"],
+      text: [
+        "statement",
+        "display",
+        "title",
+        "h2",
+        "h3",
+        "body",
+        "prose",
+        "meta",
+        "micro",
+        "note",
+      ],
       radius: ["panel"],
     },
   },
@@ -35,4 +46,17 @@ const dateFormat = new Intl.DateTimeFormat("en-GB", {
 export function formatDate(iso: string): string {
   const [year, month, day] = iso.split("-").map(Number);
   return dateFormat.format(new Date(Date.UTC(year, month - 1, day)));
+}
+
+/** Dated entries under the year they belong to, newest first throughout. */
+export function byYear<T extends { date: string }>(
+  entries: T[],
+): [string, T[]][] {
+  const years = new Map<string, T[]>();
+  const sorted = [...entries].sort((a, b) => b.date.localeCompare(a.date));
+  for (const entry of sorted) {
+    const year = entry.date.slice(0, 4);
+    years.set(year, [...(years.get(year) ?? []), entry]);
+  }
+  return [...years];
 }

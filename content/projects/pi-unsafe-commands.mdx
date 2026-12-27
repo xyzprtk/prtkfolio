@@ -1,0 +1,52 @@
+---
+title: 'pi-unsafe-commands: a seatbelt for coding agents'
+name: pi-unsafe-commands
+tagline: Stops an agent before it runs rm -rf /
+date: '2026-09-26'
+description: >-
+  An extension for the Pi coding agent that reads every shell command before it
+  runs, then lets it through, asks you first, or blocks it.
+image: /projects/pi-unsafe-commands.png
+techStack:
+  - TypeScript
+  - Node.js
+  - Pi extensions
+  - Shell parsing
+icon: stop
+outcomes:
+  - 4 risk levels
+  - Sees through wrappers
+  - Fails closed
+github: 'https://github.com/xyzprtk/pi-unsafe-commands'
+featured: true
+order: 3
+---
+
+## The problem
+
+Coding agents run shell commands on your machine. Nearly all of them are fine. The one that isn't will be fast, confident and hard to undo.
+
+This extension sits between the agent and the shell. Every command gets a risk level, and the level decides what happens:
+
+| Risk | What happens | Example |
+| --- | --- | --- |
+| Low | Runs | `ls` |
+| Medium | Asks you | `sudo` |
+| High | Asks you | `git reset --hard` |
+| Critical | Blocked | `rm -rf /` |
+
+When it asks, it shows the rule that matched, why it matters and a safer command to use. If the answer is no, the agent gets that same reason, so it can try something narrower.
+
+## Seeing through the wrapping
+
+Matching the raw text would be easy to fool by accident. `sudo bash -lc "rm -rf /"` is still `rm -rf /`. So commands are taken apart first: chains are split, wrappers like `sudo`, `env` and `timeout` are peeled off, and nested shells are checked on their own.
+
+It works the other way too. `echo 'rm -rf /' is dangerous` only prints some text, so it is allowed.
+
+## When nobody is watching
+
+In a run with no one to ask, anything that would need a yes is blocked. You can approve a single risky command with `/unsafe-commands allow-once`. The approval is used up immediately and resets with every session, so it can't quietly become permanent.
+
+## What it isn't
+
+It is a guardrail against accidents, not a sandbox. It knows a list of dangerous shapes, and a command that hides well enough will get past it. Keep your permissions and backups.

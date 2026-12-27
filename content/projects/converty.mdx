@@ -1,0 +1,52 @@
+---
+title: 'Converty: JPEG to PNG with nothing but C++'
+name: Converty
+tagline: JPEG to PNG in one C++ file, no libraries
+date: '2025-12-03'
+description: >-
+  A JPEG decoder and a PNG encoder written from scratch in a single C++ file,
+  to find out what is really inside an image.
+image: /projects/converty.png
+techStack:
+  - C++17
+  - Huffman coding
+  - Inverse DCT
+  - PNG
+icon: picture
+outcomes:
+  - One file
+  - Under 700 lines
+  - Zero dependencies
+github: 'https://github.com/xyzprtk/converty'
+featured: true
+order: 6
+---
+
+## Why
+
+Converting an image is one line with a library. I wanted to know what that line does, so I wrote it without one. No libjpeg, no libpng, no zlib.
+
+```bash
+g++ -std=c++17 -O3 converter.cpp -o converty
+./converty photo.jpg photo.png
+```
+
+## Taking a JPEG apart
+
+A JPEG is not a grid of pixels. It is a list of 8 by 8 blocks, each stored as a recipe of waves, then squeezed. Getting the picture back means undoing that in order:
+
+1. Read the markers and load the tables.
+2. Decode the Huffman bits into numbers.
+3. Multiply by the quantization table, which is where the quality setting lives.
+4. Run an inverse DCT to turn waves back into pixels.
+5. Convert from YCbCr to RGB.
+
+## Putting a PNG together
+
+The PNG side is chunks and checksums: a header, the image data, an end marker, a CRC32 on each chunk and an Adler32 over the data.
+
+PNG data has to be in Deflate format, and Deflate is what zlib is for. The way out is that Deflate allows blocks that are not compressed at all. So Converty writes those. The files are valid and open anywhere. They are also large.
+
+## Limits
+
+It reads baseline JPEGs only, not progressive ones, and upscales colour in the simplest way. It is for learning how the formats work. For real images, use the libraries.

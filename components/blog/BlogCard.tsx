@@ -1,50 +1,58 @@
 import Link from "next/link";
+import { IconArrowRight } from "@tabler/icons-react";
 
+import { MorphTitle } from "@/components/ui/MorphTitle";
 import type { Post } from "@/lib/content";
-import { formatDate } from "@/lib/utils";
+import { cn, formatDate } from "@/lib/utils";
 
 /**
- * One post in the writing index.
- *
- * An open entry shaped like `Experience`: a title row with the date and reading
- * time in the fixed right column, then the tags, then the description. There is
- * no box and no hover lift, so the index reads as a list of text.
+ * One post in a list. The title is the only link, and it covers the whole row.
+ * `compact` leaves just the title and the date, for the home page.
  */
 export function BlogCard({
   post,
-  heading: Heading = "h2",
+  compact = false,
 }: {
   post: Post;
-  heading?: "h2" | "h3";
+  compact?: boolean;
 }) {
+  const path = `/blog/${post.slug}`;
+
   return (
-    <article>
-      <div className="grid gap-y-1 sm:grid-cols-[auto_1fr_12rem] sm:items-center sm:gap-x-3">
-        <Heading className="text-h3 text-ink min-w-0 sm:col-start-1 sm:row-start-1">
-          <Link
-            href={`/blog/${post.slug}`}
-            className="dot-link hover:text-gold transition-colors"
-          >
+    <article className="group relative grid gap-x-8 gap-y-2 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-baseline">
+      <MorphTitle path={path}>
+        <h3
+          className={cn(
+            "text-ink group-hover:text-gold w-fit transition-colors",
+            compact
+              ? "text-base font-medium"
+              : "text-h3 max-w-[48ch] text-balance",
+          )}
+        >
+          <Link href={path} className="row-link">
             {post.title}
           </Link>
-        </Heading>
+        </h3>
+      </MorphTitle>
 
-        {post.tags.length > 0 ? (
-          <p className="text-meta text-ink-2 min-w-0 sm:col-start-1 sm:row-start-2">
-            {post.tags.join(" / ")}
+      <p className="text-meta text-ink-3 flex items-center gap-3">
+        <IconArrowRight
+          size={15}
+          stroke={1.5}
+          aria-hidden="true"
+          className="group-hover:text-gold hidden -translate-x-1 opacity-0 transition duration-200 ease-out group-focus-within:translate-x-0 group-focus-within:opacity-100 group-hover:translate-x-0 group-hover:opacity-100 sm:block"
+        />
+        <time dateTime={post.date}>{formatDate(post.date)}</time>
+      </p>
+
+      {compact ? null : (
+        <div className="sm:col-span-2">
+          <p className="text-ink-2 max-w-[62ch]">{post.description}</p>
+          <p className="text-meta text-ink-3 mt-3">
+            {[post.readingTime, ...post.tags.slice(0, 3)].join(" / ")}
           </p>
-        ) : null}
-
-        <p className="text-meta text-ink-3 sm:col-start-3 sm:row-start-1 sm:text-right">
-          <time dateTime={post.date}>{formatDate(post.date)}</time>
-        </p>
-
-        <p className="text-meta text-ink-3 sm:col-start-3 sm:row-start-2 sm:text-right">
-          {post.readingTime}
-        </p>
-      </div>
-
-      <p className="text-ink-2 mt-4 text-sm sm:mt-5">{post.description}</p>
+        </div>
+      )}
     </article>
   );
 }

@@ -1,0 +1,186 @@
+"use client";
+
+import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { IconRefresh } from "@tabler/icons-react";
+
+import { drawFrame } from "@/components/home/descent";
+import { surfaceDots, type Dot } from "@/components/layout/surface";
+import { descend, GLOBAL_LOSS, loss, X_MAX, type Point } from "@/lib/loss";
+
+/** Where the first descent starts: high ground, with a long way to roll. */
+const START: Point = { x: 1.72, y: 0.06 };
+
+/** Playback speed, and how long the ring takes once the ball has stopped. */
+const STEPS_PER_SECOND = 30;
+const SETTLE_MS = 900;
+
+interface Readout {
+  step: number;
+  loss: number;
+  done: boolean;
+}
+
+/**
+ * The banner: a halftone loss surface with gradient descent running on it.
+ *
+ * It runs once when the page opens and again from wherever you click. The line
+ * under it reports the real step count and loss, including when the point gets
+ * stuck in a shallow valley. Nothing animates between runs. Under reduced
+ * motion each run is drawn finished.
+ */
+export function LossSurface() {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const runRef = useRef<(start: Point) => void>(() => {});
+  const [readout, setReadout] = useState<Readout | null>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    const context = canvas?.getContext("2d");
+    if (!canvas || !context) return;
+
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const styles = getComputedStyle(document.documentElement);
+    const colours = {
+      ink: styles.getPropertyValue("--text").trim(),
+      gold: styles.getPropertyValue("--gold-bright").trim(),
+    };
+
+    let frame = 0;
+    let path: Point[] = descend(START);
+    let started = 0;
+    /** How far along the path the ball is, in steps. Not a whole number. */
+    let progress = 0;
+    let dots: Dot[] = [];
+    let width = 0;
+    let height = 0;
+    let ratio = 1;
+
+    function draw(settle: number) {
+      if (!canvas || !context) return;
+      context.setTransform(ratio, 0, 0, ratio, 0, 0);
+      context.clearRect(0, 0, width, height);
+
+      // Whole steps, then the part of the next one the ball has covered.
+      const whole = Math.floor(progress);
+      const steps = path.slice(0, whole + 1);
+      const next = path[whole + 1];
+      if (next && progress > whole) {
+        const from = path[whole];
+        const part = progress - whole;
+        steps.push({
+          x: from.x + (next.x - from.x) * part,
+          y: from.y + (next.y - from.y) * part,
+        });
+      }
+      const placed = steps.map(({ x, y }) => ({
+        x: (x / X_MAX) * width,
+        y: y * height,
+      }));
+      drawFrame(context, dots, placed, colours, settle);
+    }
+
+    function report() {
+      const step = Math.floor(progress);
+      setReadout({
+        step,
+        loss: loss(path[step]),
+        done: step >= path.length - 1,
+      });
+    }
+
+    function tick(now: number) {
+      const last = path.length - 1;
+      const elapsed = Math.max(0, now - started);
+      const travel = (last / STEPS_PER_SECOND) * 1000;
+      const moving = progress < last;
+      progress = Math.min(last, (elapsed / 1000) * STEPS_PER_SECOND);
+      const settle = Math.max(0, Math.min(1, (elapsed - travel) / SETTLE_MS));
+      draw(settle);
+      if (moving) report();
+      if (settle < 1) frame = requestAnimationFrame(tick);
+    }
+
+    runRef.current = (start) => {
+      cancelAnimationFrame(frame);
+      path = descend(start);
+      progress = still.matches ? path.length - 1 : 0;
+      started = performance.now();
+      draw(1);
+      report();
+      if (!still.matches) frame = requestAnimationFrame(tick);
+    };
+
+    const observer = new ResizeObserver(() => {
+      const box = canvas.getBoundingClientRect();
+      if (box.width === width && box.height === height) return;
+      const first = width === 0;
+      width = box.width;
+      height = box.height;
+      ratio = Math.min(2, window.devicePixelRatio || 1);
+      canvas.width = width * ratio;
+      canvas.height = height * ratio;
+      dots = surfaceDots(width, height, "bottom");
+      if (first) runRef.current(START);
+      else draw(1);
+    });
+    observer.observe(canvas);
+
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+    };
+  }, []);
+
+  function onPointerDown(event: PointerEvent<HTMLCanvasElement>) {
+    const box = event.currentTarget.getBoundingClientRect();
+    runRef.current({
+      x: ((event.clientX - box.left) / box.width) * X_MAX,
+      y: (event.clientY - box.top) / box.height,
+    });
+  }
+
+  function dropAnywhere() {
+    runRef.current({
+      x: 0.1 + Math.random() * (X_MAX - 0.2),
+      y: Math.random() * 0.9,
+    });
+  }
+
+  const verdict = !readout
+    ? " "
+    : !readout.done
+      ? `step ${readout.step}, loss ${readout.loss.toFixed(3)}`
+      : readout.loss < GLOBAL_LOSS
+        ? `converged in ${readout.step} steps`
+        : `stuck in a local minimum`;
+
+  return (
+    <div className="bg-bg">
+      <canvas
+        ref={canvasRef}
+        aria-hidden="true"
+        onPointerDown={onPointerDown}
+        className="block h-48 w-full cursor-crosshair sm:h-60"
+      />
+      <div className="text-micro text-ink-3 flex h-7 items-center justify-end px-5 md:px-8">
+        <button
+          type="button"
+          onClick={dropAnywhere}
+          title="Gradient descent on a real loss surface. Click the terrain to pick the start."
+          className="group hover:text-gold inline-flex h-7 cursor-pointer items-center gap-2 whitespace-nowrap transition-colors"
+        >
+          <span className="sr-only">
+            Run gradient descent again, last run:{" "}
+          </span>
+          {verdict}
+          <IconRefresh
+            size={14}
+            stroke={1.5}
+            aria-hidden="true"
+            className="transition-transform duration-300 ease-out group-hover:rotate-90"
+          />
+        </button>
+      </div>
+    </div>
+  );
+}

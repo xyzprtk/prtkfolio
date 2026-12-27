@@ -90,9 +90,7 @@ export function LocalClock({ timeZone }: { timeZone: string }) {
       in `ch` is exact in a mono face, and it is sized for the longest string the
       component can produce ("11:59 PM // 12h 45m ahead"). Without it the
       placeholder is narrower than the real value, so on a phone the meta row
-      fits on one line and then wraps the moment the clock appears, pushing the
-      socials down. The reservation costs nothing on a wide screen because the
-      clock is the last item on its line.
+      fits on one line and then wraps the moment the clock appears.
     */
     <span className="inline-block min-w-[25ch] whitespace-nowrap tabular-nums">
       {time}

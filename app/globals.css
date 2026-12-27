@@ -3,7 +3,7 @@
 
 /* =============================================================================
    prtkfolio-revamp design tokens
-   Dark only. Geist for headings, Geist Mono for everything else. One accent,
+   Dark only. Geist to read, Geist Mono for data, a serif for asides. One accent,
    gold, plus brand colour on logos and green on contribution data.
 
    This file is the single source of truth for color. No component may hardcode
@@ -62,10 +62,10 @@
      The whole site lives inside one centered frame. The inner content measures
      are unchanged; this is the outer device width, and it is the single source
      of truth for the shell, the lattice, and the reading progress track.
-     The rails and the bounded lattice only switch on at the `xl` breakpoint,
-     which is wider than the frame, so the bezel never appears flush against the
-     edge of a tablet screen. */
-  --frame-max: 1240px;
+     The rails switch on at the `lg` breakpoint, which is wider than the frame,
+     so they never sit flush against the edge of a tablet screen. From `xl` the
+     space either side holds the ticks, the contents list and the notes. */
+  --frame-max: 780px;
 }
 
 @theme inline {
@@ -85,18 +85,14 @@
   --color-green: var(--green);
   --color-danger: var(--danger);
 
-  /* Two families, split by role rather than by default. Geist Sans is the
-     heading voice, Geist Mono is everything else: body copy, meta, nav, code.
-     The split is applied to the heading elements in `@layer base`, so
-     `font-sans` here still means what it says.
-
-     The mono stack repeats the system fallbacks the base layer gives `body`, so
-     `font-mono` and the inherited body font resolve to the same stack. Anything
-     inside a heading has to opt back in with `font-mono`, and it should land on
-     exactly the same family chain as everything else. */
-  --font-sans: var(--font-geist-sans);
+  /* Three families, split by role. Geist is headings and sentences. Geist Mono
+     is anything you would read as data: dates, labels, nav keys, code. The two
+     small sizes, `text-meta` and `text-micro`, set it by themselves. Instrument
+     Serif italic is the aside: margin notes, year labels, the closing quote. */
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono:
     var(--font-geist-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
 
   /* Type scale ----------------------------------------------------------------
      Looser than the previous system. The source video pairs muted body copy
@@ -109,19 +105,23 @@
      would never reach them.
 
      The body sizes declare `normal` on purpose. Body-scale text nested inside a
-     heading would otherwise inherit the heading's negative value, which is how
-     the age beside the name on the home page ended up tracked at -0.064em. */
-  --text-display: clamp(1.75rem, 4vw, 2.125rem);
-  --text-display--line-height: 1.15;
+     heading would otherwise inherit the heading's negative value, which
+     is far too tight at that size. */
+  --text-statement: clamp(1.75rem, 4.6vw, 2.5rem);
+  --text-statement--line-height: 1.16;
+  --text-display: clamp(2rem, 5vw, 2.75rem);
+  --text-display--line-height: 1.1;
+  --text-title: clamp(1.75rem, 4vw, 2.375rem);
+  --text-title--line-height: 1.15;
   --text-h2: clamp(1.5rem, 3vw, 1.875rem);
   --text-h2--line-height: 1.2;
   --text-h3: 1.25rem;
   --text-h3--line-height: 1.35;
-  --text-body: 1.0625rem;
-  --text-body--line-height: 1.8;
+  --text-body: 1rem;
+  --text-body--line-height: 1.7;
   --text-body--letter-spacing: normal;
   --text-prose: 1.0625rem;
-  --text-prose--line-height: 1.8;
+  --text-prose--line-height: 1.75;
   --text-prose--letter-spacing: normal;
   --text-sm: 0.9375rem;
   --text-sm--line-height: 1.6;
@@ -132,6 +132,10 @@
   --text-micro: 0.75rem;
   --text-micro--line-height: 1.45;
   --text-micro--letter-spacing: 0.01em;
+  /* Serif italic: the notes in the margin and the quote at the end. */
+  --text-note: 1.1875rem;
+  --text-note--line-height: 1.25;
+  --text-note--letter-spacing: normal;
 
   /* One radius for every square corner: tiles, chips, buttons, code blocks.
      Anything round uses rounded-full. */
@@ -149,6 +153,9 @@
   html {
     color-scheme: dark;
     scroll-behavior: smooth;
+    /* The height of the sticky nav, so nothing scrolled to lands behind it. That
+       includes the top of a new page, which Next.js scrolls to itself. */
+    scroll-padding-top: 64px;
     -webkit-text-size-adjust: 100%;
     scrollbar-width: thin;
     scrollbar-color: var(--line-strong) transparent;
@@ -157,11 +164,9 @@
   body {
     background-color: var(--bg);
     color: var(--text);
-    /* Everything that is not a heading is mono. */
-    font-family:
-      var(--font-geist-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
+    font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
     font-size: var(--text-body);
-    line-height: 1.8;
+    line-height: 1.7;
     font-variant-numeric: tabular-nums;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
@@ -184,6 +189,11 @@
     text-wrap: pretty;
   }
 
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
   h1 {
     letter-spacing: -0.032em;
   }
@@ -201,8 +211,7 @@
   kbd,
   pre,
   samp {
-    font-family:
-      var(--font-geist-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
+    font-family: var(--font-mono);
   }
 
   /* One focus treatment for the whole site. Never `outline: none`. */
@@ -217,9 +226,9 @@
     color: var(--bg);
   }
 
-  /* Anchors land below the sticky nav. */
+  /* A little air above an anchor, on top of the nav height set on `html`. */
   [id] {
-    scroll-margin-top: 88px;
+    scroll-margin-top: 24px;
   }
 
   main {
@@ -244,24 +253,145 @@
 }
 
 @layer components {
+  /* Small print is mono, everywhere. In this layer so `font-sans` can undo it. */
+  .text-meta,
+  .text-micro {
+    font-family: var(--font-mono);
+  }
+
   /* The page background: one fixed dot lattice, one vignette.
      Both are pointer-events-none and never sit on a scrolling container. */
   .dot-lattice {
     background-image: radial-gradient(
       circle,
-      rgba(242, 242, 245, 0.055) 1px,
+      rgba(242, 242, 245, 0.1) 1px,
       transparent 1px
     );
     background-size: 22px 22px;
     background-position: center center;
   }
 
+  /* The lattice is strongest beside the column and gone by the screen edge. */
   .dot-vignette {
-    background: radial-gradient(
-      120% 90% at 50% 0%,
-      transparent 35%,
-      var(--bg) 100%
+    background: linear-gradient(
+      to right,
+      var(--bg),
+      transparent calc(50% - 26rem),
+      transparent calc(50% + 26rem),
+      var(--bg)
     );
+  }
+
+  /* The same lattice, lit in gold and masked to a circle around the pointer.
+     `LatticeGlow` writes --glow-x and --glow-y and toggles `data-lit`. */
+  .dot-lattice-glow {
+    background-image: radial-gradient(
+      circle,
+      color-mix(in oklab, var(--gold) 62%, transparent) 1px,
+      transparent 1px
+    );
+    background-size: 22px 22px;
+    background-position: center center;
+    -webkit-mask-image: radial-gradient(
+      200px circle at var(--glow-x, 50%) var(--glow-y, 0),
+      black,
+      transparent
+    );
+    mask-image: radial-gradient(
+      200px circle at var(--glow-x, 50%) var(--glow-y, 0),
+      black,
+      transparent
+    );
+    opacity: 0;
+    transition: opacity 500ms ease-out;
+  }
+  .dot-lattice-glow[data-lit] {
+    opacity: 1;
+  }
+
+  /* A list of rows where pointing at one quiets the others. Hover only: focus
+     already has its own outline, and touch has no resting pointer. */
+  @media (hover: hover) {
+    .quiet-list > * {
+      transition: opacity 200ms ease-out;
+    }
+    .quiet-list:has(> :hover) > :not(:hover) {
+      opacity: 0.45;
+    }
+  }
+
+  /* A trailing arrow leans the way it points. Leading icons stay still. */
+  .action-link > svg:last-child {
+    transition: transform 200ms ease-out;
+  }
+  .action-link:hover > svg:last-child {
+    transform: translateX(3px);
+  }
+
+  /* Makes a whole row the target of the one link in its title. Uses ::before
+     because `.dot-link` already owns ::after. The row must be `relative`. */
+  .row-link::before {
+    content: "";
+    position: absolute;
+    inset: -1rem 0;
+  }
+
+  /* A native range input laid over a row of dots. The dots are the track, so
+     the input only draws its thumb. */
+  .dot-range {
+    appearance: none;
+    background: transparent;
+    cursor: grab;
+    margin: 0;
+    touch-action: pan-y;
+  }
+  .dot-range:active {
+    cursor: grabbing;
+  }
+  .dot-range::-webkit-slider-thumb {
+    appearance: none;
+    width: 16px;
+    height: 32px;
+    border: 5px solid var(--bg);
+    border-radius: 999px;
+    background: var(--gold);
+    transition: background-color 150ms ease-out;
+  }
+  .dot-range::-moz-range-thumb {
+    box-sizing: border-box;
+    width: 16px;
+    height: 32px;
+    border: 5px solid var(--bg);
+    border-radius: 999px;
+    background: var(--gold);
+    transition: background-color 150ms ease-out;
+  }
+  .dot-range:hover::-webkit-slider-thumb {
+    background: var(--gold-bright);
+  }
+  .dot-range:hover::-moz-range-thumb {
+    background: var(--gold-bright);
+  }
+
+  /* The search dialog. */
+  .command-menu::backdrop {
+    background: color-mix(in oklab, var(--bg) 78%, transparent);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .command-menu[open] {
+      animation: menu-in 160ms ease-out;
+    }
+    .command-menu[open]::backdrop {
+      animation: fade-in 160ms ease-out;
+    }
+
+    /* Replays the ghinit output one line at a time. Only applied after the
+       visitor presses the button, so the output is there from the start. */
+    .run-line {
+      animation: fade-in 120ms ease-out backwards;
+      animation-delay: calc(var(--i) * 260ms);
+    }
   }
 
   /* GitHub contribution heatmap.
@@ -270,6 +400,10 @@
      colour, and nothing decorative on the page is green. */
   .contrib-cell {
     background-color: var(--dot-off);
+  }
+  .contrib-cell[data-date]:hover {
+    outline: 1px solid var(--text-2);
+    outline-offset: 1px;
   }
   .contrib-cell[data-level="1"] {
     background-color: color-mix(in oklab, var(--green) 26%, var(--bg));
@@ -328,77 +462,12 @@
     }
   }
 
-  /*
-    The blinking text cursor: three trailing dots, one lit at a time. One per
-    screen, maximum.
-
-    They are period characters rather than a drawn bar, so each one lands in a
-    character cell and on the baseline with no alignment work at all. The lit
-    dot is gold and the other two sit at low opacity, so the row reads as an
-    ellipsis in every frame. Only the opacity changes while they blink, so the
-    dots never move or resize.
-  */
-  .dot-cursor {
-    color: var(--gold);
-  }
-
   @media (prefers-reduced-motion: no-preference) {
-    /*
-      A whole cycle is subtracted from every delay, so all three dots are
-      already running on the first frame and each one keeps its natural slot:
-      the first lights at 0, the second at 350ms, the third at 700ms.
-
-      Without the shift, a dot waiting its turn sits at full opacity instead,
-      and the row opens with three lit dots that then settle. Shifting a
-      partial cycle instead reverses the chase, because a dot that is further
-      ahead in its cycle reaches its lit window sooner.
-    */
-    .dot-cursor-dot {
-      animation: dot-chase 1.05s steps(1, end) infinite;
-      animation-delay: calc(var(--i) * 350ms - 1.05s);
-    }
-
     /* Cells only light up once the panel has entered the viewport, so the
        stagger is seen rather than having already finished off-screen. */
     .reveal-active .contrib-cell {
       animation: contrib-in 420ms ease-out backwards;
       animation-delay: calc(var(--i) * 3ms);
-    }
-  }
-
-  /* The changelog panel. Closing is a transition rather than a removal:
-     `allow-discrete` keeps the element rendered for the length of the fade, so
-     the exit is seen. A browser without discrete transitions simply gets no
-     exit fade and everything else is unchanged. The open state is the visible
-     state, so reduced motion and anyone with CSS animations disabled sees the
-     whole panel at once. */
-  .changelog-panel {
-    display: none;
-    transition: display 220ms allow-discrete;
-  }
-
-  .changelog-panel[data-open] {
-    display: block;
-  }
-
-  .changelog-shell {
-    transition: opacity 200ms ease-out;
-  }
-
-  .changelog-panel:not([data-open]) .changelog-shell {
-    opacity: 0;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .changelog-panel[data-open] [data-stream] {
-      animation: changelog-line 320ms ease-out backwards;
-      animation-delay: calc(var(--i, 0) * 45ms);
-    }
-
-    /* The delay is longer than the label swap above it, so the release tag has
-       landed before the hint arrives. */
-    .tooltip-pop {
-      animation: tooltip-pop 140ms ease-out 200ms backwards;
     }
   }
 
@@ -418,20 +487,42 @@
   }
 }
 
-@keyframes dot-march {
-  to {
-    background-position-x: 5px;
+/* Page transitions: a title in a list travels to become the page heading. The
+   nav is named so it stays put while everything under it changes. */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-group(.morph) {
+  animation-duration: 380ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+::view-transition-group(site-nav) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(site-nav) {
+  display: none;
+}
+::view-transition-new(site-nav) {
+  animation: none;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
   }
 }
 
-@keyframes dot-chase {
-  0%,
-  33% {
-    opacity: 1;
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
   }
-  33.4%,
-  100% {
-    opacity: 0.35;
+}
+
+@keyframes dot-march {
+  to {
+    background-position-x: 5px;
   }
 }
 
@@ -446,20 +537,6 @@
   }
 }
 
-@keyframes changelog-line {
-  from {
-    opacity: 0;
-    transform: translateY(3px);
-  }
-}
-
-@keyframes tooltip-pop {
-  from {
-    opacity: 0;
-    transform: translateX(-4px) scale(0.97);
-  }
-}
-
 /* Defensive: values above are gated behind `no-preference` in components, and
    this catches anything third-party that is not. */
 @media (prefers-reduced-motion: reduce) {
@@ -470,6 +547,13 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
   }
 
   /* `Reveal` server-renders its hidden starting style inline, because the
@@ -510,11 +594,19 @@
   --tw-prose-th-borders: var(--line-strong);
   --tw-prose-td-borders: var(--line);
 
-  max-width: 68ch;
   font-size: var(--text-prose);
   line-height: 1.75;
   /* Long tokens (file names, URLs) must not push the page sideways. */
   overflow-wrap: break-word;
+}
+
+.prose.prose-dot > :first-child {
+  margin-top: 0;
+}
+
+/* Text keeps a reading measure. Code and tables use the whole column. */
+.prose.prose-dot > :where(p, ul, ol, blockquote, h2, h3, h4) {
+  max-width: 42rem;
 }
 
 .prose.prose-dot :where(p, li) {
@@ -541,8 +633,7 @@
   content: none;
 }
 
-/* 500 is the heaviest mono weight loaded. The plugin asks for 600, which the
-   browser would fake by smearing the 500. */
+/* A step below the headings, so bold text in a paragraph does not read as one. */
 .prose.prose-dot :where(strong, thead th) {
   font-weight: 500;
 }

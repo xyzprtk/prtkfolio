@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { IconArrowLeft } from "@tabler/icons-react";
 
 import { getAllPosts } from "@/lib/content";
-import { Container } from "@/components/layout/Container";
-import { ActionLink } from "@/components/ui/ActionLink";
 import { BlogCard } from "@/components/blog/BlogCard";
+import { PageHeader } from "@/components/layout/PageHeader";
+import { Section, SectionStack } from "@/components/layout/Section";
+import { byYear } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Writing",
@@ -14,34 +14,37 @@ export const metadata: Metadata = {
 };
 
 export default function BlogPage() {
-  const posts = getAllPosts();
+  const years = byYear(getAllPosts());
 
   return (
-    <Container className="pt-12 pb-8 md:pt-16 md:pb-10">
-      <header className="flex flex-col gap-4">
-        <h1 className="text-h2 text-ink md:text-display font-semibold">
-          Writing
-        </h1>
-        <p className="text-ink-2 max-w-[62ch]">
-          Things I&apos;ve figured out, and a few things I&apos;m still working
-          through. Mostly machine learning, sometimes Linux.
-        </p>
-      </header>
+    <>
+      <PageHeader title="Writing">
+        Notes from building things. Mostly machine learning, some Linux, and a
+        fair amount of getting it wrong first.
+      </PageHeader>
 
-      <div className="mt-10 flex flex-col gap-12">
-        {posts.length > 0 ? (
-          posts.map((post) => <BlogCard key={post.slug} post={post} />)
-        ) : (
-          <p className="text-ink-3">No posts published yet.</p>
-        )}
-      </div>
-
-      <div className="mt-10">
-        <ActionLink href="/">
-          <IconArrowLeft size={16} stroke={1.5} aria-hidden="true" />
-          Home
-        </ActionLink>
-      </div>
-    </Container>
+      {years.length > 0 ? (
+        <SectionStack>
+          {years.map(([year, posts]) => (
+            <Section
+              key={year}
+              id={`y${year}`}
+              title={year}
+              className="p-0 md:p-0"
+            >
+              <div className="quiet-list divide-line divide-y">
+                {posts.map((post) => (
+                  <div key={post.slug} className="px-5 py-8 md:px-8">
+                    <BlogCard post={post} />
+                  </div>
+                ))}
+              </div>
+            </Section>
+          ))}
+        </SectionStack>
+      ) : (
+        <p className="text-ink-3 px-5 py-8 md:px-8">Nothing here yet.</p>
+      )}
+    </>
   );
 }

@@ -10,7 +10,7 @@ import { NAV_HEIGHT, z } from "@/lib/constants";
  * One scroll-linked motion value drives a transform, outside the React render
  * cycle. Decorative: the page already reports position through the scrollbar.
  *
- * Fixed and viewport-centered, but clamped to the frame width from `xl` up so
+ * Fixed and viewport-centered, but clamped to the frame width from `lg` up so
  * the line starts and ends at the rails rather than the screen edges.
  */
 export function ReadingProgress() {
@@ -19,7 +19,7 @@ export function ReadingProgress() {
   return (
     <div
       aria-hidden="true"
-      className="xl:max-w-frame pointer-events-none fixed left-1/2 h-px w-full -translate-x-1/2"
+      className="lg:max-w-frame pointer-events-none fixed left-1/2 h-px w-full -translate-x-1/2"
       style={{ top: NAV_HEIGHT - 1, zIndex: z.progress }}
     >
       <motion.div
