@@ -12,7 +12,8 @@
     "dupes": "jscpd app components lib",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm deadcode && pnpm dupes && pnpm build"
+    "check": "pnpm check:fast && pnpm build",
+    "check:fast": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm deadcode && pnpm dupes"
   },
   "dependencies": {
     "@tabler/icons-react": "^3.48.0",

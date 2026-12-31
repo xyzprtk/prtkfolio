@@ -29,7 +29,8 @@ pnpm deadcode     # knip: unused files, exports, dependencies, import cycles
 pnpm dupes        # jscpd: copy-pasted blocks
 pnpm format       # prettier --write (skips content/)
 pnpm format:check # prettier --check
-pnpm check        # all of the above plus build, same as CI
+pnpm check:fast   # all of the above, no build
+pnpm check        # the same plus build, same as CI
 ```
 
 There is no test runner. Verification is `pnpm check` plus a look at the page at
@@ -44,9 +45,11 @@ Lighthouse must run against `pnpm start`, never `pnpm dev`.
   `eslint.config.mjs`, `tsconfig.json`, `knip.json` or `.jscpd.json` to get past
   a failure without asking the owner first.
 - An `eslint-disable` needs a reason after `--`, on one line, for one named rule.
-- Do not delete a guard only because lint calls it unnecessary. Array access is
-  not checked yet, so `items[0]` claims to always exist. Use `.at(0)`, which
-  keeps the guard honest.
+- `items[0]` may be `undefined`, and the compiler says so. Restructure so the
+  value is known, or guard it. Never write `!`.
+- In Claude Code, `.claude/hooks/` lints each file as it is edited and runs
+  `pnpm check:fast` before a turn ends. Editing the check configs asks first. CI
+  is still the real gate.
 - `style={{ "--i": 1 }}` needs no cast. `types/css.d.ts` allows custom properties.
 - Lint also covers rules 1, 8 and 9 below for `.ts` and `.tsx` files. It does not
   read `content/` or CSS.

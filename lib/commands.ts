@@ -32,7 +32,7 @@ const ACTIONS: CommandItem[] = [
 export function getCommands(): CommandItem[] {
   return [
     ...site.nav.map((item) => ({
-      label: item.name[0].toUpperCase() + item.name.slice(1),
+      label: item.name.charAt(0).toUpperCase() + item.name.slice(1),
       kind: "Page",
       href: item.href,
     })),

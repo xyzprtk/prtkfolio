@@ -27,8 +27,8 @@ function linearize(channel: number): number {
 }
 
 function relativeLuminance(hex: string): number {
-  const [r, g, b] = parseHex(hex).map(linearize);
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  const [r, g, b] = parseHex(hex);
+  return 0.2126 * linearize(r) + 0.7152 * linearize(g) + 0.0722 * linearize(b);
 }
 
 export function contrastRatio(a: string, b: string): number {

@@ -19,12 +19,14 @@ const STEP = 5;
 /** The median score on the training data. */
 const MEDIAN = 460;
 
+const LOWEST_TIER = { from: 0, label: "Very high risk" };
+
 const TIERS = [
   { from: 500, label: "Very low risk" },
   { from: 460, label: "Low risk" },
   { from: 420, label: "Medium risk" },
   { from: 380, label: "High risk" },
-  { from: 0, label: "Very high risk" },
+  LOWEST_TIER,
 ];
 
 const THRESHOLDS = [380, 420, 460, 500];
@@ -49,7 +51,7 @@ function defaultRate(score: number): string {
 export function ScoreScale() {
   const [score, setScore] = useState(MEDIAN);
 
-  const tier = TIERS.find((item) => score >= item.from) ?? TIERS[4];
+  const tier = TIERS.find((item) => score >= item.from) ?? LOWEST_TIER;
   const rate = defaultRate(score);
 
   return (

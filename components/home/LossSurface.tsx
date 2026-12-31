@@ -72,9 +72,9 @@ export function LossSurface() {
       // Whole steps, then the part of the next one the ball has covered.
       const whole = Math.floor(progress);
       const steps = path.slice(0, whole + 1);
-      const next = path.at(whole + 1);
-      if (next && progress > whole) {
-        const from = path[whole];
+      const from = steps.at(-1);
+      const next = path[whole + 1];
+      if (from && next && progress > whole) {
         const part = progress - whole;
         steps.push({
           x: from.x + (next.x - from.x) * part,
@@ -90,9 +90,11 @@ export function LossSurface() {
 
     function report() {
       const step = Math.floor(progress);
+      const point = path[step];
+      if (!point) return;
       setReadout({
         step,
-        loss: loss(path[step]),
+        loss: loss(point),
         done: step >= path.length - 1,
       });
     }

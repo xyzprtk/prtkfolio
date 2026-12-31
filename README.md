@@ -30,7 +30,8 @@ pnpm deadcode     # knip: unused files, exports, dependencies, import cycles
 pnpm dupes        # jscpd: copy-pasted blocks
 pnpm format       # prettier --write (skips content/)
 pnpm format:check # prettier --check
-pnpm check        # all of the above plus build, same as CI
+pnpm check:fast   # all of the above, no build
+pnpm check        # the same plus build, same as CI
 ```
 
 ## Measured quality

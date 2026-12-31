@@ -44,8 +44,7 @@ const dateFormat = new Intl.DateTimeFormat("en-GB", {
  * UTC so the day cannot shift with the build machine's timezone.
  */
 export function formatDate(iso: string): string {
-  const [year, month, day] = iso.split("-").map(Number);
-  return dateFormat.format(new Date(Date.UTC(year, month - 1, day)));
+  return dateFormat.format(new Date(`${iso}T00:00:00Z`));
 }
 
 /** Dated entries under the year they belong to, newest first throughout. */
