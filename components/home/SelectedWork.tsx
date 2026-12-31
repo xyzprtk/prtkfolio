@@ -12,8 +12,8 @@ import { ProjectEntry } from "@/components/work/ProjectEntry";
  * A portfolio where the work needs two clicks to reach is a broken portfolio,
  * so this is a real list of real projects, not a teaser.
  */
-export async function SelectedWork() {
-  const projects = await getFeaturedProjects(2);
+export function SelectedWork() {
+  const projects = getFeaturedProjects(2);
   if (projects.length === 0) return null;
 
   return (

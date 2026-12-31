@@ -34,4 +34,4 @@ export const CONTAINER_MAX = "1200px";
  *
  * Set this to true after dropping real screenshots at the same paths.
  */
-export const SHOW_PROJECT_IMAGES = false;
+export const SHOW_PROJECT_IMAGES: boolean = false;

@@ -1,12 +1,12 @@
 "use client";
 
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 
 import { Cursor } from "@/components/home/Cursor";
 import { site } from "@/lib/site";
 
 /** Referenced by the trigger's `aria-controls`. */
-export const CHANGELOG_PANEL_ID = "year-changelog";
+const CHANGELOG_PANEL_ID = "year-changelog";
 
 /**
  * The hover hint on the age. It is a joke, so it says the opposite of what it
@@ -46,7 +46,7 @@ function Line({ i, children }: { i: number; children: ReactNode }) {
     <li
       data-stream
       className="grid grid-cols-[auto_1fr] gap-2"
-      style={{ "--i": i } as CSSProperties}
+      style={{ "--i": i }}
     >
       <span
         aria-hidden="true"
@@ -70,11 +70,7 @@ function Category({
 }) {
   return (
     <div>
-      <p
-        data-stream
-        className="text-ink-3"
-        style={{ "--i": index } as CSSProperties}
-      >
+      <p data-stream className="text-ink-3" style={{ "--i": index }}>
         {label}
       </p>
       <ul className="mt-1.5 flex flex-col gap-1">{children}</ul>
@@ -169,27 +165,15 @@ export function ChangelogPanel({ open }: { open: boolean }) {
     >
       <div className="changelog-shell changelog-stream text-meta">
         <div className="flex items-baseline justify-between gap-4">
-          <p
-            data-stream
-            className="text-ink-3"
-            style={{ "--i": 0 } as CSSProperties}
-          >
+          <p data-stream className="text-ink-3" style={{ "--i": 0 }}>
             prtk / changelog
           </p>
-          <p
-            data-stream
-            className="text-gold"
-            style={{ "--i": 1 } as CSSProperties}
-          >
+          <p data-stream className="text-gold" style={{ "--i": 1 }}>
             v{site.age}.0
           </p>
         </div>
 
-        <p
-          data-stream
-          className="text-ink-3 mt-1"
-          style={{ "--i": 2 } as CSSProperties}
-        >
+        <p data-stream className="text-ink-3 mt-1" style={{ "--i": 2 }}>
           {SUBTITLE}
         </p>
 
@@ -203,7 +187,7 @@ export function ChangelogPanel({ open }: { open: boolean }) {
               <p
                 data-stream
                 className="text-ink-2 flex items-baseline gap-0.5"
-                style={{ "--i": 7 } as CSSProperties}
+                style={{ "--i": 7 }}
               >
                 {/*
                   Text and cursor are two flex items, so the gap between them
@@ -237,11 +221,7 @@ export function ChangelogPanel({ open }: { open: boolean }) {
             label="improved"
             index={8}
             footer={
-              <p
-                data-stream
-                className="text-ink-3"
-                style={{ "--i": 12 } as CSSProperties}
-              >
+              <p data-stream className="text-ink-3" style={{ "--i": 12 }}>
                 * results may vary
               </p>
             }

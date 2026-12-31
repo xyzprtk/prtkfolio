@@ -25,11 +25,13 @@ pnpm install
 pnpm dev          # dev server
 pnpm build        # production build
 pnpm start        # serve the production build
-pnpm lint         # eslint
-pnpm typecheck    # tsc --noEmit
+pnpm lint         # eslint, type-aware, zero warnings
+pnpm typecheck    # next typegen + tsc --noEmit
+pnpm deadcode     # knip: unused files, exports, dependencies, import cycles
+pnpm dupes        # jscpd: copy-pasted blocks
 pnpm format       # prettier --write (skips content/)
 pnpm format:check # prettier --check
-pnpm check        # format:check + lint + typecheck + build, same as CI
+pnpm check        # all of the above plus build, same as CI
 ```
 
 ## Measured quality

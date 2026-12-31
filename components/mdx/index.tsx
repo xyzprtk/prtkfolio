@@ -13,7 +13,7 @@ const CALLOUT_TONE: Record<CalloutTone, { label: string; dot: string }> = {
   result: { label: "Result", dot: "bg-gold-bright" },
 };
 
-export function Callout({
+function Callout({
   tone = "note",
   title,
   children,
@@ -48,7 +48,7 @@ export function Callout({
  * A single outcome readout. The number is real text in tabular mono, so it is
  * selectable, searchable, and readable by assistive tech.
  */
-export function Metric({
+function Metric({
   value,
   label,
   detail,
@@ -71,7 +71,7 @@ export function Metric({
 }
 
 /** A responsive row of metrics. */
-export function MetricGrid({ children }: { children: ReactNode }) {
+function MetricGrid({ children }: { children: ReactNode }) {
   return (
     <div className="my-6 grid grid-cols-2 gap-x-5 gap-y-6 sm:grid-cols-3">
       {children}
@@ -83,7 +83,7 @@ export function MetricGrid({ children }: { children: ReactNode }) {
 /* Figure                                                                     */
 /* -------------------------------------------------------------------------- */
 
-export function Figure({
+function Figure({
   src,
   alt,
   caption,
@@ -98,7 +98,7 @@ export function Figure({
 }) {
   return (
     <figure className="my-6">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
+      {/* eslint-disable-next-line @next/next/no-img-element -- Posts may omit width and height, which next/image requires. */}
       <img
         src={src}
         alt={alt}
@@ -125,17 +125,11 @@ export function Figure({
  * An ordered sequence, drawn with the same bullet dots as the Experience
  * entries. It stays an `ol`, so assistive tech still announces the position.
  */
-export function Steps({ children }: { children: ReactNode }) {
+function Steps({ children }: { children: ReactNode }) {
   return <ol className="my-6 flex list-none flex-col gap-4 p-0">{children}</ol>;
 }
 
-export function Step({
-  title,
-  children,
-}: {
-  title: string;
-  children?: ReactNode;
-}) {
+function Step({ title, children }: { title: string; children?: ReactNode }) {
   return (
     <li className="m-0 grid grid-cols-[auto_1fr] gap-3 p-0">
       <span
