@@ -83,6 +83,26 @@ function fillTrail(
   context.fill();
 }
 
+/** How much of a dot is left beside the trail: 1 is untouched, 0 is gone. */
+function trailScale(dot: Dot, line: Position[]): number {
+  let nearest = TRAIL_GAP;
+  let at = 0;
+  // Every other point is 4px apart at most, which is finer than the grid.
+  for (let i = 0; i < line.length; i += 2) {
+    const away = Math.hypot(dot.x - line[i].x, dot.y - line[i].y);
+    if (away < nearest) {
+      nearest = away;
+      at = i / line.length;
+    }
+  }
+  if (nearest >= TRAIL_GAP) return 1;
+
+  // The channel opens gradually, the same way the line fades in.
+  const open = smooth(at / 0.35);
+  const kept = smooth((nearest - 1.5) / (TRAIL_GAP - 1.5));
+  return 1 - open * (1 - kept);
+}
+
 /**
  * One frame. The dots near the trail and the ball shrink out of the way, so the
  * line runs through a clear channel instead of being outlined over them.
@@ -115,22 +135,7 @@ export function drawFrame(
     if (fromBall < BALL_GAP) scale = smooth((fromBall - 6) / (BALL_GAP - 6));
 
     if (dot.x > minX && dot.x < maxX && dot.y > minY && dot.y < maxY) {
-      let nearest = TRAIL_GAP;
-      let at = 0;
-      // Every other point is 4px apart at most, which is finer than the grid.
-      for (let i = 0; i < line.length; i += 2) {
-        const away = Math.hypot(dot.x - line[i].x, dot.y - line[i].y);
-        if (away < nearest) {
-          nearest = away;
-          at = i / line.length;
-        }
-      }
-      if (nearest < TRAIL_GAP) {
-        // The channel opens gradually, the same way the line fades in.
-        const open = smooth(at / 0.35);
-        const kept = smooth((nearest - 1.5) / (TRAIL_GAP - 1.5));
-        scale = Math.min(scale, 1 - open * (1 - kept));
-      }
+      scale = Math.min(scale, trailScale(dot, line));
     }
 
     if (ring >= 0) {

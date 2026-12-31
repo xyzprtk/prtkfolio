@@ -65,5 +65,3 @@ export const site = {
     { name: "blog", href: "/blog", key: "b" },
   ],
 } as const;
-
-export type Site = typeof site;

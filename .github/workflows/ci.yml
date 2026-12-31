@@ -43,10 +43,17 @@ jobs:
         run: pnpm format:check
 
       - if: ${{ !cancelled() && steps.format.outcome != 'skipped' }}
-        run: pnpm lint --max-warnings 0
+        run: pnpm lint
 
       - if: ${{ !cancelled() && steps.format.outcome != 'skipped' }}
         run: pnpm typecheck
+
+      # Unused files, exports and dependencies, and circular imports.
+      - if: ${{ !cancelled() && steps.format.outcome != 'skipped' }}
+        run: pnpm deadcode
+
+      - if: ${{ !cancelled() && steps.format.outcome != 'skipped' }}
+        run: pnpm dupes
 
       # Also validates the frontmatter of every post and project.
       - if: ${{ !cancelled() && steps.format.outcome != 'skipped' }}

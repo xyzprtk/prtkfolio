@@ -23,9 +23,8 @@ export function ContributionReadout({
   const [day, setDay] = useState<{ date: string; count: number } | null>(null);
 
   function read(event: PointerEvent<HTMLDivElement>) {
-    const cell = (event.target as HTMLElement).closest<HTMLElement>(
-      "[data-date]",
-    );
+    if (!(event.target instanceof Element)) return;
+    const cell = event.target.closest<HTMLElement>("[data-date]");
     // Between two cells the last day stays, so the line does not flicker.
     if (!cell?.dataset.date) return;
     if (cell.dataset.date === day?.date) return;

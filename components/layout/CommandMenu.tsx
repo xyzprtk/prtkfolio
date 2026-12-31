@@ -45,10 +45,11 @@ export function CommandMenu({ items }: { items: CommandItem[] }) {
 
   useEffect(() => {
     function onKeyDown(event: globalThis.KeyboardEvent) {
-      const target = event.target as HTMLElement | null;
+      const { target } = event;
       const typing =
-        target?.isContentEditable ||
-        /^(INPUT|TEXTAREA|SELECT)$/.test(target?.tagName ?? "");
+        target instanceof HTMLElement &&
+        (target.isContentEditable ||
+          /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
 
       const slash =
         event.key === "/" &&

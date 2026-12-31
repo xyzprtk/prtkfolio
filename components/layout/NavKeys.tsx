@@ -24,8 +24,8 @@ export function NavKeys() {
       if (event.metaKey || event.ctrlKey || event.altKey) return;
       if (event.repeat) return;
 
-      const target = event.target as HTMLElement | null;
-      if (target) {
+      const { target } = event;
+      if (target instanceof HTMLElement) {
         if (target.isContentEditable) return;
         if (/^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName)) return;
       }

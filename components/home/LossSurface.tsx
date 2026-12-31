@@ -20,6 +20,15 @@ interface Readout {
   done: boolean;
 }
 
+/** The line under the terrain. A space holds its place before the first run. */
+function verdict(readout: Readout | null): string {
+  if (!readout) return " ";
+  const { step, loss: value, done } = readout;
+  if (!done) return `step ${step}, loss ${value.toFixed(3)}`;
+  if (value < GLOBAL_LOSS) return `converged in ${step} steps`;
+  return "stuck in a local minimum";
+}
+
 /**
  * The banner: a halftone loss surface with gradient descent running on it.
  *
@@ -63,7 +72,7 @@ export function LossSurface() {
       // Whole steps, then the part of the next one the ball has covered.
       const whole = Math.floor(progress);
       const steps = path.slice(0, whole + 1);
-      const next = path[whole + 1];
+      const next = path.at(whole + 1);
       if (next && progress > whole) {
         const from = path[whole];
         const part = progress - whole;
@@ -146,14 +155,6 @@ export function LossSurface() {
     });
   }
 
-  const verdict = !readout
-    ? " "
-    : !readout.done
-      ? `step ${readout.step}, loss ${readout.loss.toFixed(3)}`
-      : readout.loss < GLOBAL_LOSS
-        ? `converged in ${readout.step} steps`
-        : `stuck in a local minimum`;
-
   return (
     <div className="bg-bg">
       <canvas
@@ -172,7 +173,7 @@ export function LossSurface() {
           <span className="sr-only">
             Run gradient descent again, last run:{" "}
           </span>
-          {verdict}
+          {verdict(readout)}
           <IconRefresh
             size={14}
             stroke={1.5}

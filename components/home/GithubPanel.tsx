@@ -1,4 +1,3 @@
-import type { CSSProperties } from "react";
 import { IconBrandGithub } from "@tabler/icons-react";
 
 import { ContributionReadout } from "@/components/home/ContributionReadout";
@@ -103,9 +102,7 @@ export async function GithubPanel() {
                       data-date={day.date}
                       data-count={day.count}
                       // Position in the grid, used only to offset the stagger.
-                      style={
-                        { "--i": weekIndex * 7 + dayIndex } as CSSProperties
-                      }
+                      style={{ "--i": weekIndex * 7 + dayIndex }}
                     />
                   ) : (
                     <span

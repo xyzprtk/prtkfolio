@@ -140,8 +140,8 @@ function Row({ label, children }: { label: string; children: ReactNode }) {
 
 /** Internal reference. Public but unlinked and not indexed. */
 export default function StyleguidePage() {
-  const [project] = getFeaturedProjects();
-  const [post] = getAllPosts();
+  const project = getFeaturedProjects().at(0);
+  const post = getAllPosts().at(0);
 
   return (
     <>

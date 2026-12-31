@@ -98,7 +98,7 @@ const RUPEE = [
 const rupee: Glyph = (x, y, t) => {
   const turn = Math.cos(ease(t) * TAU);
   const from = x / (Math.abs(turn) < 0.12 ? 0.12 : turn);
-  const row = RUPEE[y + REACH];
+  const row = RUPEE.at(y + REACH);
   const left = Math.floor(from);
   const at = (column: number) => (row?.[column + REACH] === "#" ? 1 : 0);
   const size = at(left) * (left + 1 - from) + at(left + 1) * (from - left);

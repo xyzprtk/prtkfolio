@@ -27,4 +27,4 @@ export const NAV_HEIGHT = 64;
  *
  * Set this to true after dropping real screenshots at the same paths.
  */
-export const SHOW_PROJECT_IMAGES = false;
+export const SHOW_PROJECT_IMAGES: boolean = false;

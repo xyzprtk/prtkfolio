@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useState, type CSSProperties } from "react";
+import { Fragment, useState } from "react";
 import { IconPlayerPlay } from "@tabler/icons-react";
 
 import { CopyButton } from "@/components/ui/CopyButton";
@@ -30,7 +30,7 @@ export function GhinitRun() {
 
   const line = (index: number) => ({
     className: cn(runs > 0 && "run-line"),
-    style: { "--i": index } as CSSProperties,
+    style: { "--i": index },
   });
 
   return (

@@ -21,7 +21,8 @@ function token(name: string): Colour {
   const hex = getComputedStyle(document.documentElement)
     .getPropertyValue(name)
     .trim();
-  return [1, 3, 5].map((at) => parseInt(hex.slice(at, at + 2), 16)) as Colour;
+  const channel = (at: number) => parseInt(hex.slice(at, at + 2), 16);
+  return [channel(1), channel(3), channel(5)];
 }
 
 function mix(from: Colour, to: Colour, amount: number): string {
