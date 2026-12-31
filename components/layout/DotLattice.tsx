@@ -1,25 +1,27 @@
+import { LatticeGlow } from "@/components/layout/LatticeGlow";
 import { z } from "@/lib/constants";
 
 /**
  * The page background.
  *
- * Two fixed, pointer-events-none layers: a dot lattice and an edge vignette.
+ * Fixed, pointer-events-none layers: a dot lattice, an edge vignette, and the
+ * same lattice again in gold, lit only around the pointer.
  * This is deliberately a single fixed element rather than a background on the
  * scrolling container, so the browser never repaints it during scroll.
  *
- * Centered and clamped to the frame width from `xl` up, so the dots stop at the
- * rails instead of running to the edge of the screen. Below `xl` the frame is
- * the viewport, so it stays full-bleed.
+ * It fills the window. The column on top of it is solid, so the dots show beside
+ * the rails and through the gaps between sections.
  */
 export function DotLattice() {
   return (
     <div
       aria-hidden="true"
-      className="xl:max-w-frame pointer-events-none fixed inset-y-0 left-1/2 w-full -translate-x-1/2 overflow-hidden"
+      className="pointer-events-none fixed inset-0 overflow-hidden"
       style={{ zIndex: z.lattice }}
     >
       <div className="dot-lattice absolute inset-0" />
       <div className="dot-vignette absolute inset-0" />
+      <LatticeGlow />
     </div>
   );
 }

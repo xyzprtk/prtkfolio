@@ -10,19 +10,12 @@ export const z = {
   content: 10,
   nav: 40,
   progress: 45,
+  dialog: 60,
   skipLink: 70,
 } as const;
 
 /** Height of the sticky nav, used for scroll offsets. */
 export const NAV_HEIGHT = 64;
-
-/**
- * The page container width.
- *
- * The outer device width lives in globals.css as `--frame-max` (exposed as the
- * `max-w-frame` utility) because the shell, the fixed lattice, and the fixed
- * progress track all need it and none of them can read a TS constant. */
-export const CONTAINER_MAX = "1200px";
 
 /**
  * Project imagery is off.

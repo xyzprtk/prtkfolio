@@ -23,7 +23,7 @@ export function ActionLink({
   children: ReactNode;
 }) {
   const classes = cn(
-    "text-meta text-ink-2 hover:text-gold -my-1 inline-flex items-center gap-1.5 py-1 transition-colors",
+    "text-meta text-ink-2 hover:text-gold action-link -my-1 inline-flex items-center gap-1.5 py-1 transition-colors",
     className,
   );
 

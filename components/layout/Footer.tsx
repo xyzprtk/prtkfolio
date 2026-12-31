@@ -1,22 +1,23 @@
+import { SurfaceEdge } from "@/components/layout/SurfaceEdge";
 import { site } from "@/lib/site";
-import { Container } from "./Container";
 
 export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-line mt-16 border-t border-dashed py-8">
-      <Container className="text-meta text-ink-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-        <p>
-          <span aria-hidden="true">&ldquo;</span>
+    <footer className="bg-bg border-line mt-9 border-t text-center md:mt-12">
+      <figure className="px-5 pt-16 md:pt-20">
+        <blockquote className="text-h2 text-ink font-serif italic">
           {site.quote.text}
-          <span aria-hidden="true">&rdquo;</span>{" "}
-          <span className="whitespace-nowrap">- {site.quote.attribution}</span>
-        </p>
-        <p>
-          Built by {site.name} / {year}
-        </p>
-      </Container>
+        </blockquote>
+        <figcaption className="text-meta text-ink-3 mt-3">
+          {site.quote.attribution}
+        </figcaption>
+      </figure>
+      <p className="text-micro text-ink-3 mt-10">
+        {site.name}, {year}
+      </p>
+      <SurfaceEdge />
     </footer>
   );
 }

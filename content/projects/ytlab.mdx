@@ -1,0 +1,60 @@
+---
+title: 'ytlab: free YouTube research for agents'
+name: ytlab
+tagline: YouTube research for agents, no API key
+date: '2026-11-16'
+description: >-
+  A command line tool and MCP server that lets an agent read YouTube properly:
+  channels, transcripts, comments, and the videos that beat their channel's
+  usual numbers.
+image: /projects/ytlab.png
+techStack:
+  - Python
+  - yt-dlp
+  - MCP
+  - SQLite
+  - OpenCV
+icon: play
+outcomes:
+  - CLI and MCP server
+  - 19 tools
+  - No API key
+github: 'https://github.com/xyzprtk/ytlab'
+featured: true
+order: 1
+---
+
+## Why it exists
+
+Most YouTube research tools sell you credits. The facts underneath are public: view counts, uploads, transcripts, comments. ytlab reads those with [yt-dlp](https://github.com/yt-dlp/yt-dlp) and hands them to an agent as JSON. There is no key, no account and nothing to top up.
+
+It ships two ways. `ytlab` is a command line tool for any agent that can run a shell. `ytlab-mcp` is a local MCP server that uses the same tool names as TubeLab's hosted one, so existing setups can point at it without changes.
+
+```bash
+ytlab get-channel-videos @DhruvRathee --limit 50
+ytlab get-video-transcript V2fgXzoj0xg --text
+ytlab search-outliers "indian mythology explained" --min-ratio 2
+```
+
+## Finding outliers
+
+A million views means little on a channel that always gets a million. So every video is scored against its own channel:
+
+```text
+ratio  = video views / channel average
+zScore = (video views - channel average) / standard deviation
+```
+
+The average comes from the channel's last 50 long uploads. With fewer than five there is no fair baseline, so the ratio comes back empty instead of wrong.
+
+## Saying "I don't know"
+
+YouTube does not publish a competitor's audience age, gender or income. ytlab returns `null` for all three, with a confidence of `"none"`. It does estimate where interest comes from, using Google Trends, comment languages and caption languages, and it names the method each time.
+
+Labels like "faceless channel" work the same way. They come from face detection on thumbnails, or on real frames if you ask for a deeper look, and the output calls them signals.
+
+## Limits
+
+- It crawls live YouTube, so a big scan takes minutes, not seconds.
+- YouTube can slow it down. It retries and caches, but a hosted index will always be faster.
+- It is not on PyPI yet. For now you install it from the repo.

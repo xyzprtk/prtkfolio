@@ -1,6 +1,5 @@
 import type { ElementType, ReactNode } from "react";
 import { cn } from "@/lib/utils";
-import { CONTAINER_MAX } from "@/lib/constants";
 
 interface ContainerProps {
   children: ReactNode;
@@ -8,18 +7,11 @@ interface ContainerProps {
   className?: string;
 }
 
-/** Page gutter and max width. Every top-level section sits inside one. */
+/** The page gutter. The width comes from the shell in `app/layout.tsx`. */
 export function Container({
   children,
   as: Tag = "div",
   className,
 }: ContainerProps) {
-  return (
-    <Tag
-      className={cn("mx-auto w-full px-5 md:px-8", className)}
-      style={{ maxWidth: CONTAINER_MAX }}
-    >
-      {children}
-    </Tag>
-  );
+  return <Tag className={cn("w-full px-5 md:px-8", className)}>{children}</Tag>;
 }

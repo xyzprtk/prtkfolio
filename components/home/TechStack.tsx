@@ -3,9 +3,8 @@ import Image from "next/image";
 import { cn } from "@/lib/utils";
 
 /**
- * The stack, as rows: a category on the left, its tools as chips on the right.
- * No surrounding box and no dividers, so the rows sit on the page like the
- * other sections.
+ * The stack, as ruled rows: a quiet category on the left, its tools on the
+ * right. No chips: sixteen small boxes were the busiest thing on the page.
  *
  * Every logo is the brand's own colour rather than a masked silhouette. The
  * monochrome-mask approach kept a strict single-accent rule, but it made sixteen
@@ -13,10 +12,10 @@ import { cn } from "@/lib/utils";
  * a logo readable at this size.
  *
  * Two per-item flags exist because not every brand mark survives being scaled
- * to a chip:
+ * to icon size:
  *
  * - `lift` brightens a dark mark. devicon's Bash and Pandas logos are both
- *   near-black, and near-black disappears against the chip background.
+ *   near-black, and near-black disappears against the page.
  * - `wordmark` gives the icon a wider box. XGBoost's only mark is its logotype,
  *   and squeezing a 2.9:1 wordmark into a square leaves an unreadable smear.
  */
@@ -34,13 +33,17 @@ const GROUPS: {
     items: [
       { name: "Python", src: "/tech/Python.svg" },
       { name: "SQL", src: "/tech/SQL.svg" },
-      { name: "Bash", src: "/tech/Bash.svg", lift: "brightness-[2.2]" },
+      { name: "Bash", src: "/tech/Bash.svg", lift: "brightness-[3]" },
     ],
   },
   {
     label: "Modeling",
     items: [
-      { name: "Pandas", src: "/tech/pandas.svg", lift: "brightness-[2.2]" },
+      {
+        name: "Pandas",
+        src: "/tech/pandas.svg",
+        lift: "brightness-[3.4] saturate-[.6]",
+      },
       { name: "Scikit-learn", src: "/tech/scikit-learn.svg" },
       { name: "XGBoost", src: "/tech/xgboost.svg", wordmark: true },
       { name: "Jupyter", src: "/tech/Jupyter.svg" },
@@ -74,19 +77,21 @@ const GROUPS: {
 
 export function TechStack() {
   return (
-    <div className="flex flex-col gap-6">
+    <div className="divide-line divide-y">
       {GROUPS.map((group) => (
         <div
           key={group.label}
-          className="grid gap-3 md:grid-cols-[12rem_1fr] md:items-center md:gap-5"
+          className="grid gap-3 px-5 py-5 md:grid-cols-[10rem_1fr] md:items-center md:gap-8 md:px-8"
         >
-          <h3 className="text-ink text-sm font-semibold">{group.label}</h3>
+          <h3 className="text-meta text-ink-3 font-mono font-normal">
+            {group.label}
+          </h3>
 
-          <ul className="flex flex-wrap gap-2">
+          <ul className="flex flex-wrap gap-x-7 gap-y-4">
             {group.items.map((item) => (
               <li
                 key={item.name}
-                className="border-line bg-surface-2 text-ink-2 text-meta rounded-panel inline-flex items-center gap-2 border py-1.5 pr-3 pl-2"
+                className="text-ink-2 inline-flex items-center gap-2.5 text-sm"
               >
                 <span
                   aria-hidden="true"

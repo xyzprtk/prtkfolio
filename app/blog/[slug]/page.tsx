@@ -71,6 +71,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     <>
       <JsonLd data={jsonLd} />
       <Article
+        path={`/blog/${slug}`}
         back={{ href: "/blog", label: "All writing" }}
         meta={
           <>

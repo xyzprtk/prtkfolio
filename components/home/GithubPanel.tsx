@@ -1,16 +1,38 @@
 import { IconBrandGithub } from "@tabler/icons-react";
 
+import { ContributionReadout } from "@/components/home/ContributionReadout";
 import { ActionLink } from "@/components/ui/ActionLink";
-import { getContributions, toWeeks } from "@/lib/github";
+import { getContributions, toWeeks, type ContributionWeek } from "@/lib/github";
 import { site } from "@/lib/site";
+import { cn } from "@/lib/utils";
 
-const LEVEL_LABEL = [
-  "no contributions",
-  "1 to 3 contributions",
-  "4 to 7 contributions",
-  "8 to 11 contributions",
-  "12 or more contributions",
-];
+const monthFormat = new Intl.DateTimeFormat("en-GB", {
+  month: "short",
+  timeZone: "UTC",
+});
+
+/** One label per month, on the first week that starts in it. */
+function monthLabels(weeks: ContributionWeek[]) {
+  const labels: { month: string; column: number }[] = [];
+  let last = "";
+
+  weeks.forEach((week, index) => {
+    const first = week.days.find((day) => day !== null);
+    if (!first) return;
+    const month = monthFormat.format(new Date(first.date));
+    // The first column is usually a sliver of a month, and the last two have no
+    // room to the right for a label.
+    if (month !== last && index > 0 && index < weeks.length - 2) {
+      labels.push({ month, column: index + 1 });
+    }
+    last = month;
+  });
+
+  return labels;
+}
+
+/** Shared by the cells and the month labels, so the two line up. */
+const COLUMNS = "grid gap-x-[3px] lg:gap-x-1";
 
 /**
  * GitHub activity as a grid of dots.
@@ -19,93 +41,81 @@ const LEVEL_LABEL = [
  * back to a committed snapshot, so this grid never renders empty and never
  * breaks a build. Cells stagger in via CSS once the grid enters the viewport.
  *
- * The grid fills its column. It was previously `w-max` with fixed 10px cells,
- * which pinned it at 686px and left dead space to the right. Columns are now
- * `minmax(0, 1fr)` so the cells scale with the container. A 28rem minimum width
- * keeps them legible on phones, where the grid scrolls horizontally instead.
+ * Columns are `minmax(0, 1fr)`, so the cells scale with the container. A 34rem
+ * minimum width keeps them legible on phones, where the grid scrolls sideways.
  * The scroller is `rtl` and the grid inside it `ltr`, so it opens on the most
  * recent weeks without any script.
  *
- * The grid sits directly on the page with no box around it. The unlit cells
- * (the `--dot-off` token) keep the empty days visible, so the grid still reads
- * as a lattice.
- *
- * The grid is decorative for assistive tech: the same information is exposed as
- * a real sentence, and the link under the grid goes to the profile.
+ * The grid is decorative for assistive tech: the total is a real sentence, and
+ * the link under the grid goes to the profile.
  */
 export async function GithubPanel() {
   const { total, days, source } = await getContributions("xyzprtk");
   const weeks = toWeeks(days);
+  const columns = {
+    gridTemplateColumns: `repeat(${weeks.length}, minmax(0, 1fr))`,
+  };
 
   return (
     <div className="flex flex-col gap-5">
-      <div dir="rtl" className="overflow-x-auto">
-        <div
-          dir="ltr"
-          className="grid w-full min-w-[28rem] [grid-auto-columns:minmax(0,1fr)] grid-flow-col grid-rows-7 gap-[3px] lg:gap-[5px]"
-        >
-          {weeks.map((week, weekIndex) =>
-            week.days.map((day, dayIndex) => {
-              // Linear position in the grid, used only to offset the stagger.
-              const index = weekIndex * 7 + dayIndex;
-
-              if (!day) {
-                return (
-                  <span
-                    key={`${weekIndex}-${dayIndex}-empty`}
-                    aria-hidden="true"
-                    className="aspect-square w-full rounded-full"
-                  />
-                );
-              }
-
-              return (
+      <ContributionReadout
+        total={total}
+        aside={
+          <ActionLink href={site.socials.github}>
+            <IconBrandGithub size={15} stroke={1.5} aria-hidden="true" />
+            <span>{site.githubHandle}</span>
+          </ActionLink>
+        }
+      >
+        {/* The padding leaves room for the outline on a hovered edge cell. */}
+        <div dir="rtl" className="-m-0.5 overflow-x-auto p-0.5">
+          <div dir="ltr" aria-hidden="true" className="min-w-[34rem]">
+            <div
+              className={cn(COLUMNS, "text-micro text-ink-3 mb-2")}
+              style={columns}
+            >
+              {monthLabels(weeks).map(({ month, column }) => (
                 <span
-                  key={day.date}
-                  aria-hidden="true"
-                  className="contrib-cell aspect-square w-full rounded-full"
-                  data-level={day.level}
-                  style={{ "--i": index }}
-                  title={`${day.count} contribution${day.count === 1 ? "" : "s"} on ${day.date}`}
-                />
-              );
-            }),
-          )}
+                  key={`${month}-${column}`}
+                  className="w-0 whitespace-nowrap"
+                  style={{ gridColumn: column, gridRow: 1 }}
+                >
+                  {month}
+                </span>
+              ))}
+            </div>
+
+            <div
+              className={cn(
+                COLUMNS,
+                "grid-flow-col grid-rows-7 gap-y-[3px] lg:gap-y-1",
+              )}
+              style={columns}
+            >
+              {weeks.map((week, weekIndex) =>
+                week.days.map((day, dayIndex) =>
+                  day ? (
+                    <span
+                      key={day.date}
+                      className="contrib-cell aspect-square w-full rounded-full"
+                      data-level={day.level}
+                      data-date={day.date}
+                      data-count={day.count}
+                      // Position in the grid, used only to offset the stagger.
+                      style={{ "--i": weekIndex * 7 + dayIndex }}
+                    />
+                  ) : (
+                    <span
+                      key={`${weekIndex}-${dayIndex}-empty`}
+                      className="aspect-square w-full"
+                    />
+                  ),
+                ),
+              )}
+            </div>
+          </div>
         </div>
-      </div>
-
-      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-        <p className="text-meta text-ink-2">
-          {total.toLocaleString("en-US")} contributions in the last year
-        </p>
-
-        <div className="text-meta text-ink-3 flex items-center gap-2">
-          <span>Less</span>
-          <span aria-hidden="true" className="flex items-center gap-1">
-            {[0, 1, 2, 3, 4].map((level) => (
-              <span
-                key={level}
-                className="contrib-cell size-2.5 rounded-full"
-                data-level={level}
-                title={LEVEL_LABEL[level]}
-              />
-            ))}
-          </span>
-          <span>More</span>
-        </div>
-
-        <ActionLink href={site.socials.github}>
-          <IconBrandGithub size={15} stroke={1.5} aria-hidden="true" />
-          {site.githubHandle}
-        </ActionLink>
-      </div>
-
-      <p className="sr-only">
-        {total.toLocaleString("en-US")} contributions in the last year.
-        {source === "fallback"
-          ? " Showing a saved snapshot because the GitHub API was unavailable."
-          : ""}
-      </p>
+      </ContributionReadout>
 
       {source === "fallback" ? (
         <p className="text-micro text-ink-3">

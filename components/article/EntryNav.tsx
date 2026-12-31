@@ -27,17 +27,17 @@ export function EntryNav({
   if (!previous && !next) return null;
 
   return (
-    <nav aria-label={label} className="grid gap-6 sm:grid-cols-2 sm:gap-4">
+    <nav aria-label={label} className="grid gap-10 sm:grid-cols-2 sm:gap-8">
       {previous ? (
         <Link
           href={previous.href}
-          className="group flex flex-col items-start gap-1"
+          className="group flex flex-col items-start gap-2"
         >
           <span className="text-meta text-ink-3 flex items-center gap-1.5">
             <IconArrowLeft size={13} stroke={1.5} aria-hidden="true" />
             {previous.label}
           </span>
-          <span className="text-ink group-hover:text-gold text-sm transition-colors">
+          <span className="text-h3 text-ink group-hover:text-gold max-w-[24ch] font-sans font-semibold tracking-[-0.016em] transition-colors">
             {previous.title}
           </span>
         </Link>
@@ -47,7 +47,7 @@ export function EntryNav({
         <Link
           href={next.href}
           className={cn(
-            "group flex flex-col items-start gap-1",
+            "group flex flex-col items-start gap-2",
             previous && "sm:col-start-2 sm:items-end sm:text-right",
           )}
         >
@@ -55,7 +55,7 @@ export function EntryNav({
             {next.label}
             <IconArrowRight size={13} stroke={1.5} aria-hidden="true" />
           </span>
-          <span className="text-ink group-hover:text-gold text-sm transition-colors">
+          <span className="text-h3 text-ink group-hover:text-gold max-w-[24ch] font-sans font-semibold tracking-[-0.016em] transition-colors">
             {next.title}
           </span>
         </Link>

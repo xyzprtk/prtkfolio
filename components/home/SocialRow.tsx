@@ -22,7 +22,7 @@ import { site } from "@/lib/site";
  * they may not have configured.
  *
  * The resume is deliberately not here. It keeps its places in the nav and in
- * the Elsewhere section, so the row stays the four social squares.
+ * the contact table, so the row stays the four social squares.
  */
 export function SocialRow() {
   const [copied, setCopied] = useState(false);

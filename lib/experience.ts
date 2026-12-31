@@ -10,6 +10,7 @@ export interface ExperienceItem {
   period: string;
   location?: string;
   logo: string;
+  /** `**like this**` is drawn in bright text, so a skim still lands on it. */
   bullets: string[];
 }
 
@@ -31,23 +32,22 @@ export const experience: ExperienceItem[] = [
     location: "Bangalore, hybrid",
     logo: "/hm.svg",
     bullets: [
-      "Build the models behind recommendations: candidate generation and retrieval, embeddings, two-tower architectures, and the ranking that decides what someone sees first.",
-      "Design the evaluation, from offline metrics that filter out weak ideas through to A/B tests on live traffic before anything reaches production.",
-      "Look after the MLOps side of the system. That means serving, CI/CD, data drift monitoring, and checkpointing so a misbehaving model can be rolled back.",
+      "**Picking what people see.** Two-tower models and embeddings find the candidates, then a ranker puts them in order.",
+      "**Proving it works.** Offline metrics throw out the weak ideas. A/B tests on live traffic decide the rest.",
+      "**Keeping it alive.** Serving, CI/CD, drift checks, and a checkpoint to roll back to when a model misbehaves.",
     ],
   },
   {
     company: "Dun and Bradstreet",
     companyUrl: "https://www.dnb.com/",
-    role: "Data Science Apprentice, Risk Analysis and Modeling",
+    role: "Data Science Apprentice, risk modeling",
     period: "June 2025 to June 2026",
     location: "Chennai, hybrid",
     logo: "/dnb.svg",
     bullets: [
-      "Led feature engineering for a delinquency score model. The XGBoost output went into a 101 to 670 score band split across five risk classes, lifting AUC by 4 points and KS by 7.",
-      "Built scorecard-style models that turn a probability into a number a credit team can act on.",
-      "Ran the SQL-heavy exploration and data quality checks, usually across datasets with 50M+ records.",
-      "Checked external vendor data against internal risk models.",
+      "Led feature engineering on an XGBoost delinquency score. **AUC went up 4 points and KS went up 7.**",
+      "Turned raw probabilities into a 101 to 670 score with five risk classes, so a credit team had **a number they could act on**.",
+      "Wrote a lot of SQL against **tables of 50M+ records**, mostly to check the data before trusting it. Vendor data got the same treatment.",
     ],
   },
 ];

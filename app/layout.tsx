@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 
 import { site } from "@/lib/site";
@@ -20,12 +20,23 @@ const geistSans = Geist({
   display: "swap",
 });
 
-// Everything that is not a heading: body copy, meta, nav and code.
+// Dates, labels, nav and code.
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
   weight: ["400", "500"],
   display: "swap",
+});
+
+// Margin notes, year labels and the closing quote. Italic only, and never above
+// the fold on a phone, so it is not worth preloading.
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-instrument-serif",
+  subsets: ["latin"],
+  weight: "400",
+  style: "italic",
+  display: "swap",
+  preload: false,
 });
 
 const description =
@@ -122,14 +133,20 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
+    // The attribute lets Next.js jump to the top on navigation, while links
+    // within a page still scroll smoothly.
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable}`}
+    >
       <body className="relative min-h-[100dvh]">
         <JsonLd data={personJsonLd} />
         <DotLattice />
         <SkipLink />
 
         <div
-          className="xl:max-w-frame xl:border-line relative mx-auto flex min-h-[100dvh] w-full flex-col xl:border-x"
+          className="lg:max-w-frame lg:border-line relative mx-auto flex min-h-[100dvh] w-full flex-col lg:border-x"
           style={{ zIndex: z.content }}
         >
           <Nav />

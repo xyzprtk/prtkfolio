@@ -1,0 +1,57 @@
+---
+title: 'pi-auto-compact: tidy the context before it hurts'
+name: pi-auto-compact
+tagline: Trims an agent's context before it gets slow
+date: '2026-09-26'
+description: >-
+  An extension for the Pi coding agent that summarises a long session early,
+  based on how big the model's context window really is.
+image: /projects/pi-auto-compact.png
+techStack:
+  - TypeScript
+  - Node.js
+  - Pi extensions
+  - GitHub Actions
+  - npm
+icon: squeeze
+outcomes:
+  - On npm
+  - Tested against real Pi
+  - Model-aware limits
+github: 'https://github.com/xyzprtk/pi-auto-compact'
+live: 'https://www.npmjs.com/package/pi-auto-compact-threshold'
+featured: true
+order: 2
+---
+
+## The problem
+
+A model with a one million token window does not think equally well across all of it. Long before the window is full, answers get worse and every turn costs more. [Pi](https://pi.dev) compacts a session when it has to. I wanted it to happen earlier, while the model is still sharp.
+
+```bash
+pi install npm:pi-auto-compact-threshold
+```
+
+## How it decides
+
+The first version used one rule: compact at 30%. That was wrong for almost every model, so it lasted a day. Now the threshold depends on the window:
+
+| Context window | Compacts above |
+| --- | --- |
+| Below 500K | 50% |
+| 500K to 1M | 55% |
+| 1M or larger | 40% |
+
+Small windows also get a floor of 22K tokens, because below that there is nothing old enough to summarise.
+
+## Staying out of the way
+
+The check only runs once an agent has finished its turn, so it can never cut off work in progress. If Pi is busy, or already compacting, it waits. After a compaction it does nothing until usage drops and climbs back over the line.
+
+One case took a second look. Sometimes the context is over the limit but too young to compact, and Pi refuses. Early versions treated that as a failure and tried again every turn, which printed an error every turn. Now it counts as a normal answer and the extension waits.
+
+`/auto-compact-status` tells you what it is about to do, without doing it.
+
+## Testing it
+
+The end-to-end test starts the real Pi with a fake model behind it, pushes usage over the threshold, and checks that exactly one compaction happens. Releases go to npm from GitHub Actions with a short-lived token, so there is no secret to leak.

@@ -19,7 +19,7 @@ export const site = {
 
   name: "Pratheek Nistala",
   shortName: "PRTK",
-  age: "23",
+  age: "24",
   role: "Machine Learning Consultant",
   /**
    * The employer, split out so the identity card can draw the role line with the
@@ -61,7 +61,7 @@ export const site = {
 
   nav: [
     { name: "home", href: "/", key: "h" },
-    { name: "work", href: "/work", key: "w" },
+    { name: "projects", href: "/work", key: "p" },
     { name: "blog", href: "/blog", key: "b" },
   ],
 } as const;

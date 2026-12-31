@@ -9,16 +9,18 @@ import {
 } from "@tabler/icons-react";
 
 import { BlogCard } from "@/components/blog/BlogCard";
-import { Cursor } from "@/components/home/Cursor";
-import { HomeSection } from "@/components/home/HomeSection";
-import { Container } from "@/components/layout/Container";
+import { PageHeader } from "@/components/layout/PageHeader";
+import { Section, SectionStack } from "@/components/layout/Section";
 import { mdxComponents } from "@/components/mdx/mdx-components";
+import { GhinitRun } from "@/components/showcase/GhinitRun";
+import { ScoreScale } from "@/components/showcase/ScoreScale";
 import { ActionLink } from "@/components/ui/ActionLink";
 import { Button } from "@/components/ui/Button";
 import { CopyButton } from "@/components/ui/CopyButton";
 import { Tooltip } from "@/components/ui/Tooltip";
 import { ProjectEntry } from "@/components/work/ProjectEntry";
-import { getAllPosts, getFeaturedProjects } from "@/lib/content";
+import { ProjectGlyph } from "@/components/work/ProjectGlyph";
+import { getAllPosts, getFeaturedProjects, PROJECT_ICONS } from "@/lib/content";
 import { contrastRatio, formatRatio, levelNormal } from "@/lib/contrast";
 import { mdxSerializeOptions } from "@/lib/mdx";
 import { site } from "@/lib/site";
@@ -42,7 +44,7 @@ const COLOURS: {
   { name: "surface-2", value: tokens.surface2, role: "Tiles and chips" },
   { name: "line", value: tokens.line, role: "Every border" },
   { name: "line-strong", value: tokens.lineStrong, role: "Borders on hover" },
-  { name: "dot-off", value: tokens.dotOff, role: "An empty day in Activity" },
+  { name: "dot-off", value: tokens.dotOff, role: "An empty day on GitHub" },
   { name: "ink", value: tokens.text, role: "Titles and names", text: true },
   { name: "ink-2", value: tokens.text2, role: "Body copy", text: true },
   { name: "ink-3", value: tokens.text3, role: "Dates and places", text: true },
@@ -63,16 +65,33 @@ const COLOURS: {
 ];
 
 const TYPE_SCALE = [
-  { token: "text-display", className: "text-display", role: "Page title" },
+  {
+    token: "text-statement",
+    className: "text-statement",
+    role: "One large sentence",
+  },
+  { token: "text-display", className: "text-display", role: "Index title" },
+  { token: "text-title", className: "text-title", role: "Article title" },
   { token: "text-h2", className: "text-h2", role: "Section heading" },
   { token: "text-h3", className: "text-h3", role: "Entry title" },
   { token: "text-body", className: "text-body", role: "Body copy" },
   { token: "text-sm", className: "text-sm", role: "Entry body, buttons" },
   { token: "text-meta", className: "text-meta", role: "Dates, places, links" },
+  {
+    token: "text-note",
+    className: "text-note font-serif italic",
+    role: "Margin notes",
+  },
   { token: "text-micro", className: "text-micro", role: "Fine print" },
 ];
 
-const HEADING_SIZES = new Set(["text-display", "text-h2", "text-h3"]);
+const HEADING_SIZES = new Set([
+  "text-statement",
+  "text-display",
+  "text-title",
+  "text-h2",
+  "text-h3",
+]);
 
 /** Every article component, run through the same MDX pipeline as a real post. */
 const ARTICLE_SAMPLE = `
@@ -121,23 +140,18 @@ function Row({ label, children }: { label: string; children: ReactNode }) {
 
 /** Internal reference. Public but unlinked and not indexed. */
 export default function StyleguidePage() {
-  const project = getFeaturedProjects(1).at(0);
+  const project = getFeaturedProjects().at(0);
   const post = getAllPosts().at(0);
 
   return (
-    <Container className="pt-12 pb-8 md:pt-16 md:pb-10">
-      <header className="flex flex-col gap-4">
-        <h1 className="text-h2 text-ink md:text-display font-semibold">
-          Styleguide
-        </h1>
-        <p className="text-ink-2 max-w-[62ch]">
-          The parts this site is built from. Everything below is the real
-          component, so if it looks wrong here it is wrong everywhere.
-        </p>
-      </header>
+    <>
+      <PageHeader title="Styleguide">
+        The parts this site is built from. Everything below is the real
+        component, so if it looks wrong here it is wrong everywhere.
+      </PageHeader>
 
-      <div className="flex flex-col gap-12 pt-12 md:gap-16 md:pt-16">
-        <HomeSection id="colour" title="Colour">
+      <SectionStack>
+        <Section id="colour" title="Colour">
           <ul className="grid gap-x-12 gap-y-6 sm:grid-cols-2">
             {COLOURS.map((colour) => {
               // Measured on the lightest surface text is allowed to sit on.
@@ -169,12 +183,12 @@ export default function StyleguidePage() {
               );
             })}
           </ul>
-        </HomeSection>
+        </Section>
 
-        <HomeSection id="type" title="Type">
+        <Section id="type" title="Type">
           <div className="flex flex-col gap-6">
             <p className="text-ink-2 max-w-[68ch]">
-              Geist for headings, Geist Mono for everything else.
+              Geist to read, Geist Mono for data, Instrument Serif for asides.
             </p>
             {TYPE_SCALE.map((size) => (
               <div
@@ -195,9 +209,9 @@ export default function StyleguidePage() {
               </div>
             ))}
           </div>
-        </HomeSection>
+        </Section>
 
-        <HomeSection
+        <Section
           id="entries"
           title="Entries"
           action={
@@ -208,16 +222,30 @@ export default function StyleguidePage() {
           }
         >
           <div className="flex flex-col gap-12">
-            {project ? (
-              <div className="flex gap-3 sm:gap-5">
-                <ProjectEntry project={project} />
-              </div>
-            ) : null}
-            {post ? <BlogCard post={post} heading="h3" /> : null}
+            {project ? <ProjectEntry project={project} /> : null}
+            {post ? <BlogCard post={post} /> : null}
           </div>
-        </HomeSection>
+        </Section>
 
-        <HomeSection id="controls" title="Controls">
+        <Section id="marks" title="Project marks">
+          <ul className="grid grid-cols-3 gap-x-4 gap-y-8 sm:grid-cols-4">
+            {PROJECT_ICONS.map((icon) => (
+              <li key={icon} data-glyph-row="" className="flex flex-col gap-3">
+                <ProjectGlyph icon={icon} className="size-20" />
+                <span className="text-meta text-ink-3">{icon}</span>
+              </li>
+            ))}
+          </ul>
+        </Section>
+
+        <Section id="showcase" title="Showcase">
+          <div className="flex flex-col gap-14">
+            <ScoreScale />
+            <GhinitRun />
+          </div>
+        </Section>
+
+        <Section id="controls" title="Controls">
           <div className="flex flex-col gap-6">
             <Row label="Buttons">
               <Button variant="primary">Primary</Button>
@@ -264,15 +292,10 @@ export default function StyleguidePage() {
                 </a>
               </Tooltip>
             </Row>
-            <Row label="Cursor">
-              <p className="text-meta text-ink-2">
-                status: stable <Cursor />
-              </p>
-            </Row>
           </div>
-        </HomeSection>
+        </Section>
 
-        <HomeSection id="article" title="Article">
+        <Section id="article" title="Article">
           <div className="prose prose-dot">
             <MDXRemote
               source={ARTICLE_SAMPLE}
@@ -280,8 +303,8 @@ export default function StyleguidePage() {
               components={mdxComponents}
             />
           </div>
-        </HomeSection>
-      </div>
-    </Container>
+        </Section>
+      </SectionStack>
+    </>
   );
 }

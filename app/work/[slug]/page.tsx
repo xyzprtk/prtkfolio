@@ -1,4 +1,3 @@
-import { Fragment } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Image from "next/image";
@@ -13,6 +12,7 @@ import { SHOW_PROJECT_IMAGES } from "@/lib/constants";
 import { Article } from "@/components/article/Article";
 import { JsonLd } from "@/components/JsonLd";
 import { ColdStartNote } from "@/components/work/ColdStartNote";
+import { ProjectGlyph } from "@/components/work/ProjectGlyph";
 import { ProjectLinks } from "@/components/work/ProjectLinks";
 import { site } from "@/lib/site";
 import { formatDate } from "@/lib/utils";
@@ -74,7 +74,11 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
     <>
       <JsonLd data={jsonLd} />
       <Article
-        back={{ href: "/work", label: "All work" }}
+        path={`/work/${slug}`}
+        back={{ href: "/work", label: "All projects" }}
+        mark={
+          <ProjectGlyph icon={project.icon} className="size-24 sm:size-28" />
+        }
         meta={
           <span className="flex items-center gap-1.5">
             <IconCalendar size={15} stroke={1.5} aria-hidden="true" />
@@ -85,27 +89,27 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         description={project.description}
         source={project.content}
         nav={{
-          label: "More work",
+          label: "More projects",
           previous: previous && {
             href: `/work/${previous.slug}`,
             label: "Previous",
-            title: previous.title,
+            title: previous.name,
           },
           next: next && {
             href: `/work/${next.slug}`,
             label: "Next",
-            title: next.title,
+            title: next.name,
           },
         }}
       >
-        <p className="text-meta text-ink-2">
-          {project.outcomes.map((outcome, index) => (
-            <Fragment key={outcome}>
-              {index > 0 ? <span aria-hidden="true"> · </span> : null}
-              {outcome}
-            </Fragment>
+        <ul
+          aria-label="Outcomes"
+          className="text-h3 text-ink flex flex-wrap gap-x-10 gap-y-2 font-sans font-semibold tracking-[-0.016em]"
+        >
+          {project.outcomes.map((outcome) => (
+            <li key={outcome}>{outcome}</li>
           ))}
-        </p>
+        </ul>
 
         <p className="text-meta text-ink-3">{project.techStack.join(" / ")}</p>
 

@@ -34,22 +34,27 @@ const postSchema = z.object({
 });
 
 /**
- * The glyph in a project's tile. Projects have no logos, so each one names the
- * closest generic icon. `components/work/ProjectEntry.tsx` maps the name to the
- * component.
+ * The marks a project can use. Each is drawn for one project in
+ * `components/work/glyphs.ts`, so a new project needs a new drawing there.
  */
-const PROJECT_ICONS = [
-  "chart",
-  "scale",
-  "terminal",
-  "cart",
-  "brain",
-  "message",
-  "card",
+export const PROJECT_ICONS = [
+  "play",
+  "squeeze",
+  "stop",
+  "rupee",
+  "page",
+  "gauge",
+  "branch",
+  "picture",
+  "bubble",
 ] as const;
 
 const projectSchema = z.object({
   title: z.string().min(1),
+  /** What it is called, on its own. Used wherever projects are listed. */
+  name: z.string().min(1),
+  /** What it does, in a few words. Sits on one line beside the name. */
+  tagline: z.string().min(1).max(48, "keep it to 48 characters"),
   date: isoDate,
   description: z.string().min(1),
   image: z.string().startsWith("/", "expected a path under /public"),
@@ -64,7 +69,7 @@ const projectSchema = z.object({
   featured: z.boolean().default(false),
   order: z.number().int().default(99),
   coldStart: z.boolean().default(false),
-  icon: z.enum(PROJECT_ICONS).default("chart"),
+  icon: z.enum(PROJECT_ICONS),
   draft: z.boolean().default(false),
 });
 
@@ -149,13 +154,12 @@ export const getAllProjects = cache((): Project[] => {
   return readDir(PROJECTS_DIR)
     .map(parseProject)
     .filter((project) => INCLUDE_DRAFTS || !project.draft)
-    .sort((a, b) => a.order - b.order);
+    .sort((a, b) => b.date.localeCompare(a.date) || a.order - b.order);
 });
 
-export const getFeaturedProjects = cache((limit = 2): Project[] => {
-  return getAllProjects()
-    .filter((project) => project.featured)
-    .slice(0, limit);
+/** The projects listed on the home page. The rest are only on `/work`. */
+export const getFeaturedProjects = cache((): Project[] => {
+  return getAllProjects().filter((project) => project.featured);
 });
 
 export const getPostBySlug = cache((slug: string): Post | null => {

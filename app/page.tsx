@@ -1,80 +1,121 @@
 import { IconArrowRight } from "@tabler/icons-react";
 
-import { Container } from "@/components/layout/Container";
 import { Reveal } from "@/components/Reveal";
-import { ActionLink } from "@/components/ui/ActionLink";
-import { HomeSection } from "@/components/home/HomeSection";
-import { Identity } from "@/components/home/Identity";
-import { About } from "@/components/home/About";
-import { SelectedWork } from "@/components/home/SelectedWork";
-import { Experience } from "@/components/home/Experience";
+import { Contact } from "@/components/home/Contact";
 import { GithubPanel } from "@/components/home/GithubPanel";
+import { Hero } from "@/components/home/Hero";
+import { LatestWriting } from "@/components/home/LatestWriting";
+import { LossSurface } from "@/components/home/LossSurface";
+import { OffTheClock } from "@/components/home/OffTheClock";
+import { ProjectIndex } from "@/components/home/ProjectIndex";
 import { TechStack } from "@/components/home/TechStack";
-import { ChatCta } from "@/components/home/ChatCta";
-import { ContactLinks } from "@/components/home/ContactLinks";
+import { TryThem } from "@/components/home/TryThem";
+import { Work } from "@/components/home/Work";
+import { Section, SectionStack } from "@/components/layout/Section";
+import { SectionTicks } from "@/components/layout/SectionTicks";
+import { ActionLink } from "@/components/ui/ActionLink";
+import { getFeaturedProjects } from "@/lib/content";
+
+/** The ids and names of the sections below, for the ticks in the margin. */
+const SECTIONS = [
+  { id: "work", title: "Work" },
+  { id: "projects", title: "Projects" },
+  { id: "try", title: "Try them" },
+  { id: "writing", title: "Writing" },
+  { id: "github", title: "On GitHub" },
+  { id: "off-the-clock", title: "Off the clock" },
+  { id: "stack", title: "Stack" },
+  { id: "contact", title: "Say hi" },
+];
 
 export default function HomePage() {
   return (
-    <Container className="py-8 md:py-10">
-      <Identity />
+    <div className="relative">
+      <SectionTicks sections={SECTIONS} />
 
-      {/*
-        The hero is followed by whitespace rather than a divider, so the gap is
-        set to match the section-to-section rhythm below it.
-      */}
-      <div className="flex flex-col gap-12 pt-12 md:gap-16 md:pt-16">
+      <LossSurface />
+      <Hero />
+
+      <SectionStack>
         {/*
-          The first section is deliberately not wrapped in `Reveal`. It sits
-          inside the initial viewport, so fading it in from `opacity: 0` made
-          the About paragraph the LCP element and pushed paint out by ~900ms.
-          Below-the-fold sections keep the reveal, where it costs nothing.
+          The first section is deliberately not wrapped in `Reveal`. On a tall
+          screen it sits inside the initial viewport, and fading it in from
+          `opacity: 0` would delay the first full paint.
         */}
-        <HomeSection id="about" title="About">
-          <About />
-        </HomeSection>
+        <Section id="work" title="Work" className="p-0 md:p-0">
+          <Work />
+        </Section>
 
         <Reveal>
-          <HomeSection id="experience" title="Experience">
-            <Experience />
-          </HomeSection>
-        </Reveal>
-
-        <Reveal>
-          <HomeSection
-            id="work"
-            title="Selected work"
+          <Section
+            id="projects"
+            title="Projects"
+            note="every one has a write-up"
             action={
               <ActionLink href="/work">
-                All work
+                All projects
                 <IconArrowRight size={14} stroke={1.5} aria-hidden="true" />
               </ActionLink>
             }
           >
-            <SelectedWork />
-          </HomeSection>
+            <ProjectIndex projects={getFeaturedProjects()} />
+          </Section>
+        </Reveal>
+
+        <Reveal>
+          <Section
+            id="try"
+            title="Try them"
+            note="go on, drag it"
+            className="p-0 md:p-0"
+          >
+            <TryThem />
+          </Section>
+        </Reveal>
+
+        <Reveal>
+          <Section
+            id="writing"
+            title="Writing"
+            action={
+              <ActionLink href="/blog">
+                All posts
+                <IconArrowRight size={14} stroke={1.5} aria-hidden="true" />
+              </ActionLink>
+            }
+          >
+            <LatestWriting />
+          </Section>
         </Reveal>
 
         <Reveal stagger>
-          <HomeSection id="activity" title="Activity">
+          <Section
+            id="github"
+            title="On GitHub"
+            note="point at a dot to see the day"
+          >
             <GithubPanel />
-          </HomeSection>
+          </Section>
         </Reveal>
 
         <Reveal>
-          <HomeSection id="stack" title="Stack">
+          <Section id="off-the-clock" title="Off the clock">
+            <OffTheClock />
+          </Section>
+        </Reveal>
+
+        <Reveal>
+          <Section id="stack" title="Stack" className="p-0 md:p-0">
             <TechStack />
-          </HomeSection>
+          </Section>
         </Reveal>
 
         <Reveal>
-          <HomeSection id="contact" title="Elsewhere">
-            <div className="flex flex-col gap-12">
-              <ChatCta />
-              <ContactLinks />
-            </div>
-          </HomeSection>
+          <Section id="contact" title="Say hi" className="p-0 md:p-0">
+            <Contact />
+          </Section>
         </Reveal>
-      </div>
-    </Container>
+      </SectionStack>
+    </div>
   );
 }
