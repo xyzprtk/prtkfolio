@@ -120,9 +120,9 @@ function Row({ label, children }: { label: string; children: ReactNode }) {
 }
 
 /** Internal reference. Public but unlinked and not indexed. */
-export default async function StyleguidePage() {
-  const [project] = await getFeaturedProjects(1);
-  const [post] = getAllPosts();
+export default function StyleguidePage() {
+  const project = getFeaturedProjects(1).at(0);
+  const post = getAllPosts().at(0);
 
   return (
     <Container className="pt-12 pb-8 md:pt-16 md:pb-10">

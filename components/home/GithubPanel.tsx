@@ -65,7 +65,7 @@ export async function GithubPanel() {
                   aria-hidden="true"
                   className="contrib-cell aspect-square w-full rounded-full"
                   data-level={day.level}
-                  style={{ ["--i" as string]: index } as React.CSSProperties}
+                  style={{ "--i": index }}
                   title={`${day.count} contribution${day.count === 1 ? "" : "s"} on ${day.date}`}
                 />
               );

@@ -7,13 +7,12 @@
  * success for a no-op.
  */
 export async function writeToClipboard(text: string): Promise<boolean> {
-  if (typeof navigator !== "undefined" && navigator.clipboard) {
-    try {
-      await navigator.clipboard.writeText(text);
-      return true;
-    } catch {
-      // Fall through to the legacy path.
-    }
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    // Denied, or missing altogether on an insecure origin, where the types still
+    // claim it exists. Fall through to the legacy path.
   }
 
   if (typeof document === "undefined") return false;
@@ -29,6 +28,7 @@ export async function writeToClipboard(text: string): Promise<boolean> {
 
   try {
     area.select();
+    // eslint-disable-next-line @typescript-eslint/no-deprecated -- The only copy that works where the async API is missing.
     return document.execCommand("copy");
   } catch {
     return false;

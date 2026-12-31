@@ -23,16 +23,33 @@ gone. The home page is the reference.
 pnpm dev          # dev server
 pnpm build        # production build
 pnpm start        # serve the production build
-pnpm lint         # eslint
-pnpm typecheck    # tsc --noEmit
+pnpm lint         # eslint, type-aware, zero warnings
+pnpm typecheck    # next typegen + tsc --noEmit
+pnpm deadcode     # knip: unused files, exports, dependencies, import cycles
+pnpm dupes        # jscpd: copy-pasted blocks
 pnpm format       # prettier --write (skips content/)
 pnpm format:check # prettier --check
-pnpm check        # format:check + lint + typecheck + build, same as CI
+pnpm check        # all of the above plus build, same as CI
 ```
 
 There is no test runner. Verification is `pnpm check` plus a look at the page at
 375 / 390 / 768 / 1024 / 1440 with and without `prefers-reduced-motion: reduce`.
 Lighthouse must run against `pnpm start`, never `pnpm dev`.
+
+## Quality gate
+
+- Run `pnpm check` before calling a change done. It has to pass with zero
+  warnings.
+- Fix the code, not the check. Do not raise a threshold, add an ignore, or edit
+  `eslint.config.mjs`, `tsconfig.json`, `knip.json` or `.jscpd.json` to get past
+  a failure without asking the owner first.
+- An `eslint-disable` needs a reason after `--`, on one line, for one named rule.
+- Do not delete a guard only because lint calls it unnecessary. Array access is
+  not checked yet, so `items[0]` claims to always exist. Use `.at(0)`, which
+  keeps the guard honest.
+- `style={{ "--i": 1 }}` needs no cast. `types/css.d.ts` allows custom properties.
+- Lint also covers rules 1, 8 and 9 below for `.ts` and `.tsx` files. It does not
+  read `content/` or CSS.
 
 ## Architecture in one screen
 

@@ -27,5 +27,3 @@ export const tokens = {
   /** Used by the Shiki theme, which needs an explicit transparent background. */
   transparent: "#00000000",
 } as const;
-
-export type Tokens = typeof tokens;

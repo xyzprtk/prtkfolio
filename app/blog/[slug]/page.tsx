@@ -12,7 +12,7 @@ interface BlogPostPageProps {
   params: Promise<{ slug: string }>;
 }
 
-export async function generateStaticParams() {
+export function generateStaticParams() {
   return getAllPosts().map((post) => ({ slug: post.slug }));
 }
 

@@ -1,4 +1,3 @@
-import type { CSSProperties } from "react";
 import { cn } from "@/lib/utils";
 
 const DOTS = [0, 1, 2];
@@ -16,11 +15,7 @@ export function Cursor({ className }: { className?: string }) {
   return (
     <span aria-hidden="true" className={cn("dot-cursor", className)}>
       {DOTS.map((i) => (
-        <span
-          key={i}
-          className="dot-cursor-dot"
-          style={{ "--i": i } as CSSProperties}
-        >
+        <span key={i} className="dot-cursor-dot" style={{ "--i": i }}>
           .
         </span>
       ))}

@@ -1,0 +1,5 @@
+{
+  "minTokens": 50,
+  "threshold": 1,
+  "reporters": ["console"]
+}

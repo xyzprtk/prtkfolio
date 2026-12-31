@@ -21,7 +21,7 @@ interface ProjectPageProps {
   params: Promise<{ slug: string }>;
 }
 
-export async function generateStaticParams() {
+export function generateStaticParams() {
   return getAllProjects().map((project) => ({ slug: project.slug }));
 }
 

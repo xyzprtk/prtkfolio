@@ -45,7 +45,8 @@ export function Identity() {
 
     function onPointerDown(event: PointerEvent) {
       const card = cardRef.current;
-      if (card && !card.contains(event.target as Node)) setChangelogOpen(false);
+      if (!card || !(event.target instanceof Node)) return;
+      if (!card.contains(event.target)) setChangelogOpen(false);
     }
 
     window.addEventListener("keydown", onKeyDown);
