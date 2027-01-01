@@ -1,6 +1,6 @@
 import { loss, X_MAX } from "@/lib/loss";
 
-/** The spacing of the halftone grid, in pixels. */
+/** The spacing of the halftone grid, in pixels. A dot at rest fits inside it. */
 const CELL = 7;
 const MIN_RADIUS = 0.6;
 const MAX_RADIUS = 2.7;
@@ -82,6 +82,11 @@ export function surfaceDots(
     }
   }
   return dots;
+}
+
+/** Wipes one dot without touching the ones around it. */
+export function clearDot(context: CanvasRenderingContext2D, dot: Dot) {
+  context.clearRect(dot.x - CELL / 2, dot.y - CELL / 2, CELL, CELL);
 }
 
 export function drawDot(

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { IconRefresh } from "@tabler/icons-react";
 
 import { drawFrame } from "@/components/home/descent";
-import { surfaceDots, type Dot } from "@/components/layout/surface";
+import { drawDot, surfaceDots, type Dot } from "@/components/layout/surface";
 import { descend, GLOBAL_LOSS, loss, X_MAX, type Point } from "@/lib/loss";
 
 /** Where the first descent starts: high ground, with a long way to roll. */
@@ -54,6 +54,9 @@ export function LossSurface() {
       gold: styles.getPropertyValue("--gold-bright").trim(),
     };
 
+    // Every dot at rest, painted once per size and copied in under each frame.
+    const rest = document.createElement("canvas");
+
     let frame = 0;
     let path: Point[] = descend(START);
     let started = 0;
@@ -66,8 +69,11 @@ export function LossSurface() {
 
     function draw(settle: number) {
       if (!canvas || !context) return;
+      context.setTransform(1, 0, 0, 1, 0, 0);
+      context.globalAlpha = 1;
+      context.clearRect(0, 0, canvas.width, canvas.height);
+      context.drawImage(rest, 0, 0);
       context.setTransform(ratio, 0, 0, ratio, 0, 0);
-      context.clearRect(0, 0, width, height);
 
       // Whole steps, then the part of the next one the ball has covered.
       const whole = Math.floor(progress);
@@ -86,6 +92,16 @@ export function LossSurface() {
         y: y * height,
       }));
       drawFrame(context, dots, placed, colours, settle);
+    }
+
+    function paintRest() {
+      const layer = rest.getContext("2d");
+      if (!canvas || !layer) return;
+      // Setting the size also clears the layer.
+      rest.width = canvas.width;
+      rest.height = canvas.height;
+      layer.scale(ratio, ratio);
+      for (const dot of dots) drawDot(layer, dot);
     }
 
     function report() {
@@ -131,6 +147,7 @@ export function LossSurface() {
       canvas.width = width * ratio;
       canvas.height = height * ratio;
       dots = surfaceDots(width, height, "bottom");
+      paintRest();
       if (first) runRef.current(START);
       else draw(1);
     });

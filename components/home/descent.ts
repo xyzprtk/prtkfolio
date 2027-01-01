@@ -1,4 +1,4 @@
-import { drawDot, type Dot } from "@/components/layout/surface";
+import { clearDot, drawDot, type Dot } from "@/components/layout/surface";
 
 export interface Position {
   x: number;
@@ -107,9 +107,20 @@ function trailScale(dot: Dot, line: Position[]): number {
   return 1 - open * (1 - kept);
 }
 
+/** How hard the ring lifts a dot at this distance: 0 is not at all. */
+function ringPush(fromBall: number, settle: number): number {
+  if (settle <= 0 || settle >= 1) return 0;
+  const ring = smooth(settle) * RING_REACH;
+  return smooth(1 - Math.abs(fromBall - ring) / RING_WIDTH) * (1 - settle);
+}
+
 /**
- * One frame. The dots near the trail and the ball shrink out of the way, so the
- * line runs through a clear channel instead of being outlined over them.
+ * One frame, over a canvas that already shows every dot at rest. Only the dots
+ * that differ are wiped and redrawn: painting all of them, every frame, is slow
+ * enough to drop frames on a phone.
+ *
+ * The dots near the trail and the ball shrink out of the way, so the line runs
+ * through a clear channel instead of being outlined over them.
  *
  * `settle` runs from 0 to 1 after the ball stops and drives the ring.
  */
@@ -123,7 +134,6 @@ export function drawFrame(
   const ball = steps.at(-1);
   if (!ball) return;
   const line = curve(steps);
-  const ring = settle > 0 && settle < 1 ? smooth(settle) * RING_REACH : -1;
 
   const xs = line.map((point) => point.x);
   const ys = line.map((point) => point.y);
@@ -132,9 +142,9 @@ export function drawFrame(
   const minY = Math.min(...ys) - TRAIL_GAP;
   const maxY = Math.max(...ys) + TRAIL_GAP;
 
+  const changed: { dot: Dot; scale: number; lift: number }[] = [];
   for (const dot of dots) {
     let scale = 1;
-    let lift = 0;
 
     const fromBall = Math.hypot(dot.x - ball.x, dot.y - ball.y);
     if (fromBall < BALL_GAP) scale = smooth((fromBall - 6) / (BALL_GAP - 6));
@@ -143,15 +153,15 @@ export function drawFrame(
       scale = Math.min(scale, trailScale(dot, line));
     }
 
-    if (ring >= 0) {
-      const wave = 1 - Math.abs(fromBall - ring) / RING_WIDTH;
-      if (wave > 0) {
-        const strength = smooth(wave) * (1 - settle);
-        scale *= 1 + 0.55 * strength;
-        lift = 0.5 * strength;
-      }
-    }
+    const push = ringPush(fromBall, settle);
+    scale *= 1 + 0.55 * push;
+    const lift = 0.5 * push;
+    if (scale !== 1 || lift > 0) changed.push({ dot, scale, lift });
+  }
 
+  // Wiped first, because a dot the ring has swollen can reach past its cell.
+  for (const { dot } of changed) clearDot(context, dot);
+  for (const { dot, scale, lift } of changed) {
     drawDot(context, dot, scale, lift);
   }
 

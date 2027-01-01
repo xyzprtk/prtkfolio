@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import { motion } from "motion/react";
+import { domAnimation, LazyMotion } from "motion/react";
+import * as m from "motion/react-m";
 import { cn } from "@/lib/utils";
 
 export interface RevealProps {
@@ -36,16 +37,18 @@ export function Reveal({
   const [shown, setShown] = useState(false);
 
   return (
-    <motion.div
-      data-reveal=""
-      className={cn(className, stagger && shown && "reveal-active")}
-      initial={{ opacity: 0, y: 12 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.5, delay, ease: [0.16, 1, 0.3, 1] }}
-      onViewportEnter={() => setShown(true)}
-    >
-      {children}
-    </motion.div>
+    <LazyMotion features={domAnimation}>
+      <m.div
+        data-reveal=""
+        className={cn(className, stagger && shown && "reveal-active")}
+        initial={{ opacity: 0, y: 12 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.5, delay, ease: [0.16, 1, 0.3, 1] }}
+        onViewportEnter={() => setShown(true)}
+      >
+        {children}
+      </m.div>
+    </LazyMotion>
   );
 }

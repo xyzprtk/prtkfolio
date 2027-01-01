@@ -12,7 +12,8 @@
     "dupes": "jscpd app components lib",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "check": "pnpm check:fast && pnpm build",
+    "size": "node scripts/check-js-size.mjs",
+    "check": "pnpm check:fast && pnpm build && pnpm size",
     "check:fast": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm deadcode && pnpm dupes"
   },
   "dependencies": {

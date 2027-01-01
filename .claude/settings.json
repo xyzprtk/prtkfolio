@@ -6,6 +6,7 @@
       "Edit(/tsconfig.json)",
       "Edit(/knip.json)",
       "Edit(/.jscpd.json)",
+      "Edit(/scripts/check-js-size.mjs)",
       "Edit(/.claude/**)"
     ]
   },
