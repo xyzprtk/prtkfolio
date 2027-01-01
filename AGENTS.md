@@ -30,7 +30,8 @@ pnpm dupes        # jscpd: copy-pasted blocks
 pnpm format       # prettier --write (skips content/)
 pnpm format:check # prettier --check
 pnpm check:fast   # all of the above, no build
-pnpm check        # the same plus build, same as CI
+pnpm size         # JavaScript per built page against its limit, run after build
+pnpm check        # check:fast, build and size, same as CI
 ```
 
 There is no test runner. Verification is `pnpm check` plus a look at the page at
@@ -42,7 +43,8 @@ Lighthouse must run against `pnpm start`, never `pnpm dev`.
 - Run `pnpm check` before calling a change done. It has to pass with zero
   warnings.
 - Fix the code, not the check. Do not raise a threshold, add an ignore, or edit
-  `eslint.config.mjs`, `tsconfig.json`, `knip.json` or `.jscpd.json` to get past
+  `eslint.config.mjs`, `tsconfig.json`, `knip.json`, `.jscpd.json` or the limits
+  in `scripts/check-js-size.mjs` to get past
   a failure without asking the owner first.
 - An `eslint-disable` needs a reason after `--`, on one line, for one named rule.
 - `items[0]` may be `undefined`, and the compiler says so. Restructure so the
@@ -165,6 +167,9 @@ and under reduced motion.
    share the `data-rehype-pretty-code-figure` attribute but inline code carries it
    on a `span`. Keep the inline guard in `globals.css`.
 8. **No `window.addEventListener("scroll")`.** Use `useScroll` from `motion/react`.
+   For animated elements use `m` from `motion/react-m` inside
+   `<LazyMotion features={domAnimation}>`, as `Reveal` does: `motion.div` adds
+   12 kB to the page. Layout animations and dragging need `domMax` instead.
 9. **Sentence case** for headings and buttons. No em-dashes anywhere in
    `app/`, `components/`, `lib/`, or `content/`.
 10. **The whole site lives in one centered frame.** `--frame-max` in

@@ -56,5 +56,10 @@ jobs:
         run: pnpm dupes
 
       # Also validates the frontmatter of every post and project.
-      - if: ${{ !cancelled() && steps.format.outcome != 'skipped' }}
+      - id: build
+        if: ${{ !cancelled() && steps.format.outcome != 'skipped' }}
         run: pnpm build
+
+      # How much JavaScript each built page ships.
+      - if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: pnpm size

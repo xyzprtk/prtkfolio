@@ -12,7 +12,7 @@ renders every shared component.
 - Next.js 16 (App Router, React Server Components, Turbopack)
 - pnpm
 - Tailwind v4 with a custom token layer in `app/globals.css`
-- `motion/react` for scroll reveals and micro-interactions
+- `motion` (`m` with `LazyMotion`) for scroll reveals and micro-interactions
 - Geist to read, Geist Mono for data, Instrument Serif italic for asides
 - Zod-validated MDX content layer
 - Shiki with a custom theme for code blocks
@@ -31,7 +31,8 @@ pnpm dupes        # jscpd: copy-pasted blocks
 pnpm format       # prettier --write (skips content/)
 pnpm format:check # prettier --check
 pnpm check:fast   # all of the above, no build
-pnpm check        # the same plus build, same as CI
+pnpm size         # JavaScript per built page against its limit, run after build
+pnpm check        # check:fast, build and size, same as CI
 ```
 
 ## Measured quality

@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useScroll } from "motion/react";
+import { domAnimation, LazyMotion, useScroll } from "motion/react";
+import * as m from "motion/react-m";
 import { NAV_HEIGHT, z } from "@/lib/constants";
 
 /**
@@ -22,10 +23,12 @@ export function ReadingProgress() {
       className="lg:max-w-frame pointer-events-none fixed left-1/2 h-px w-full -translate-x-1/2"
       style={{ top: NAV_HEIGHT - 1, zIndex: z.progress }}
     >
-      <motion.div
-        style={{ scaleX: scrollYProgress }}
-        className="bg-ink-3 h-full origin-left"
-      />
+      <LazyMotion features={domAnimation}>
+        <m.div
+          style={{ scaleX: scrollYProgress }}
+          className="bg-ink-3 h-full origin-left"
+        />
+      </LazyMotion>
     </div>
   );
 }
