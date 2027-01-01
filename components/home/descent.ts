@@ -22,11 +22,15 @@ const smooth = (t: number) => {
 function curve(points: Position[]): Position[] {
   if (points.length < 3) return points;
   const result: Position[] = [];
-  for (let i = 0; i < points.length - 1; i++) {
-    const a = points[Math.max(0, i - 1)];
-    const b = points[i];
+  for (const [i, b] of points.entries()) {
     const c = points[i + 1];
-    const d = points[Math.min(points.length - 1, i + 2)];
+    if (!c) {
+      result.push(b);
+      break;
+    }
+    // The ends have no neighbour on one side, so they stand in for it.
+    const a = points[i - 1] ?? b;
+    const d = points[i + 2] ?? c;
     const parts = Math.max(1, Math.ceil(Math.hypot(c.x - b.x, c.y - b.y) / 2));
     for (let part = 0; part < parts; part++) {
       const t = part / parts;
@@ -39,7 +43,6 @@ function curve(points: Position[]): Position[] {
       result.push({ x: at(a.x, b.x, c.x, d.x), y: at(a.y, b.y, c.y, d.y) });
     }
   }
-  result.push(points[points.length - 1]);
   return result;
 }
 
@@ -50,15 +53,14 @@ function fillTrail(
   ink: string,
 ) {
   const start = line[0];
-  const end = line[line.length - 1];
-  if (line.length < 3 || Math.hypot(end.x - start.x, end.y - start.y) < 1) {
-    return;
-  }
+  const end = line.at(-1);
+  if (!start || !end || line.length < 3) return;
+  if (Math.hypot(end.x - start.x, end.y - start.y) < 1) return;
 
   const sides: [Position[], Position[]] = [[], []];
   line.forEach((point, index) => {
-    const before = line[Math.max(0, index - 1)];
-    const after = line[Math.min(line.length - 1, index + 1)];
+    const before = line[index - 1] ?? point;
+    const after = line[index + 1] ?? point;
     const length = Math.hypot(after.x - before.x, after.y - before.y) || 1;
     const half = 0.3 + 0.75 * (index / (line.length - 1));
     const nx = (-(after.y - before.y) / length) * half;
@@ -89,7 +91,9 @@ function trailScale(dot: Dot, line: Position[]): number {
   let at = 0;
   // Every other point is 4px apart at most, which is finer than the grid.
   for (let i = 0; i < line.length; i += 2) {
-    const away = Math.hypot(dot.x - line[i].x, dot.y - line[i].y);
+    const point = line[i];
+    if (!point) break;
+    const away = Math.hypot(dot.x - point.x, dot.y - point.y);
     if (away < nearest) {
       nearest = away;
       at = i / line.length;
@@ -116,8 +120,9 @@ export function drawFrame(
   colours: { ink: string; gold: string },
   settle: number,
 ) {
+  const ball = steps.at(-1);
+  if (!ball) return;
   const line = curve(steps);
-  const ball = steps[steps.length - 1];
   const ring = settle > 0 && settle < 1 ? smooth(settle) * RING_REACH : -1;
 
   const xs = line.map((point) => point.x);

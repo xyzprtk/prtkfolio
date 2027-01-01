@@ -225,7 +225,7 @@ export function glyphPaths(name: GlyphName, t: number): string[] {
       // The tiny nudge keeps the server and the browser rounding the same way.
       const step = Math.round(clamp(size) * STEPS + 1e-6);
       const index = step === 0 ? 0 : step + (gold ? STEPS : 0);
-      paths[index] += `M${x} ${y}h0`;
+      paths[index] = `${paths[index] ?? ""}M${x} ${y}h0`;
     }
   }
   return paths;

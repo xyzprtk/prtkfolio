@@ -27,8 +27,8 @@ function token(name: string): Colour {
 
 function mix(from: Colour, to: Colour, amount: number): string {
   const t = Math.max(0, Math.min(1, amount));
-  const channels = from.map((c, i) => Math.round(c + (to[i] - c) * t));
-  return `rgb(${channels.join(" ")})`;
+  const channel = (i: 0 | 1 | 2) => Math.round(from[i] + (to[i] - from[i]) * t);
+  return `rgb(${channel(0)} ${channel(1)} ${channel(2)})`;
 }
 
 /**

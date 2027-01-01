@@ -53,7 +53,7 @@ export function ProjectGlyph({
 
     function draw(t: number) {
       glyphPaths(icon, t).forEach((d, index) => {
-        svg?.children[index].setAttribute("d", d);
+        svg?.children[index]?.setAttribute("d", d);
       });
     }
 
@@ -74,7 +74,7 @@ export function ProjectGlyph({
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (!entry.isIntersecting) return;
+        if (!entry?.isIntersecting) return;
         observer.disconnect();
         play();
       },
@@ -92,6 +92,7 @@ export function ProjectGlyph({
   }, [icon]);
 
   const size = REACH * 2 + 1;
+  const paths = glyphPaths(icon, 0);
 
   return (
     <svg
@@ -102,12 +103,12 @@ export function ProjectGlyph({
       strokeLinecap="round"
       className={cn("size-12 shrink-0", className)}
     >
-      {glyphPaths(icon, 0).map((d, index) => (
+      {paint.map((stroke, index) => (
         <path
           key={index}
-          d={d}
-          strokeWidth={paint[index].width}
-          className={paint[index].className}
+          d={paths[index]}
+          strokeWidth={stroke.width}
+          className={stroke.className}
         />
       ))}
     </svg>

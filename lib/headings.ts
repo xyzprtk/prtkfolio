@@ -45,11 +45,11 @@ export function extractHeadings(markdown: string): Heading[] {
     }
     if (inFence) continue;
 
-    const match = /^(#{1,6})\s+(.+?)\s*$/.exec(line);
-    if (!match) continue;
+    const [, marks, label] = /^(#{1,6})\s+(.+?)\s*$/.exec(line) ?? [];
+    if (!marks || !label) continue;
 
-    const depth = match[1].length;
-    const text = plainText(match[2]);
+    const depth = marks.length;
+    const text = plainText(label);
     if (!text) continue;
 
     const id = slugger.slug(text);
